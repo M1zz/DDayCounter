@@ -16,7 +16,7 @@ struct DDayCounterApp: App {
             ContentView()
                 .environmentObject(store)
                 .sheet(isPresented: Binding(
-                    get: { !store.hasChosenCalendarMode },
+                    get: { store.showsOnboarding },
                     set: { _ in }
                 )) {
                     CalendarModeOnboardingView()
