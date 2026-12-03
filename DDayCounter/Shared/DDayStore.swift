@@ -163,6 +163,10 @@ final class DDayStore: ObservableObject {
         }
         // 디데이가 이미 있는 기존 사용자는 온보딩을 본 것으로 둔다
         hasChosenCalendarMode = defaults.bool(forKey: AppGroup.calendarModeChosenKey) || !items.isEmpty
+        #if DEBUG
+        // `-ForceOnboarding`: 쓰던 사람이어도 안내를 띄운다. 출시 빌드에는 없다.
+        if ProcessInfo.processInfo.arguments.contains("-ForceOnboarding") { hasChosenCalendarMode = false }
+        #endif
     }
 
     /// 첫 실행 온보딩을 띄울지. 스크린샷 · 데모 · 테스트로 켠 실행에서는 띄우지 않는다(저장은 안 건드림)
