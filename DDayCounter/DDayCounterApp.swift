@@ -22,6 +22,8 @@ struct DDayCounterApp: App {
                     CalendarModeOnboardingView()
                         .environmentObject(store)
                 }
+                // 라이트 모드에서도 밤하늘이다. 시스템 고르개 · 자판도 어두운 쪽으로 맞춘다
+                .preferredColorScheme(.dark)
         }
     }
 }

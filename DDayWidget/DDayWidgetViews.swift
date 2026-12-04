@@ -40,7 +40,7 @@ struct HomeSmallView: View {
         if let item = entry.item {
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
-                    Text(item.symbol).font(.title3)
+                    MoonView(lunarDay: item.moonDay(reference: entry.date), size: 30)
                     Spacer()
                     if !item.relation.isEmpty {
                         WidgetRelationTag(item: item)
@@ -49,20 +49,17 @@ struct HomeSmallView: View {
                 Spacer()
                 Text(item.title)
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(.white)
                     .lineLimit(1)
-                Text(item.countText(reference: entry.date))
-                    .font(.system(size: 34, weight: .heavy, design: .rounded))
-                    .foregroundStyle(item.color)
-                    .minimumScaleFactor(0.6)
-                    .lineLimit(1)
-                Text(item.dateText(reference: entry.date))
+                WidgetCount(item: item, reference: entry.date, size: 34)
+                Text(item.shortDateLine(reference: entry.date))
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Night.starlight)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .containerBackground(for: .widget) { item.color.opacity(0.10) }
+            .containerBackground(for: .widget) { Night.sky }
         } else {
             EmptyWidgetView()
         }
@@ -77,12 +74,7 @@ struct HomeMediumView: View {
     var body: some View {
         if let item = entry.item {
             HStack(spacing: 16) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 20, style: .continuous)
-                        .fill(item.color.opacity(0.18))
-                    Text(item.symbol).font(.system(size: 40))
-                }
-                .frame(width: 92, height: 92)
+                MoonView(lunarDay: item.moonDay(reference: entry.date), size: 84)
 
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 6) {
@@ -91,22 +83,20 @@ struct HomeMediumView: View {
                         }
                         Text(item.title)
                             .font(.headline)
+                            .foregroundStyle(.white)
                             .lineLimit(1)
                     }
-                    Text(item.countText(reference: entry.date))
-                        .font(.system(size: 42, weight: .heavy, design: .rounded))
-                        .foregroundStyle(item.color)
-                        .minimumScaleFactor(0.6)
-                        .lineLimit(1)
+                    WidgetCount(item: item, reference: entry.date, size: 42)
                     Text(item.dateText(reference: entry.date))
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Night.starlight)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-            .containerBackground(for: .widget) { item.color.opacity(0.10) }
+            .containerBackground(for: .widget) { Night.sky }
         } else {
             EmptyWidgetView()
         }
@@ -123,7 +113,7 @@ struct LockCircularView: View {
             ZStack {
                 AccessoryWidgetBackground()
                 VStack(spacing: 0) {
-                    Text(item.symbol).font(.system(size: 13))
+                    LockMoon(item: item, reference: entry.date, size: 13)
                     Text(shortCount(item))
                         .font(.system(size: 15, weight: .bold, design: .rounded))
                         .minimumScaleFactor(0.5)
@@ -149,7 +139,7 @@ struct LockRectangularView: View {
     var body: some View {
         if let item = entry.item {
             HStack(spacing: 8) {
-                Text(item.symbol).font(.title3)
+                LockMoon(item: item, reference: entry.date, size: 22)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(item.title)
                         .font(.headline)
@@ -194,12 +184,52 @@ struct WidgetRelationTag: View {
     var body: some View {
         Text(item.relation)
             .font(.caption2.weight(.semibold))
-            .foregroundStyle(item.color)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(Capsule().fill(item.color.opacity(0.18)))
+            .foregroundStyle(Night.starlight)
             .lineLimit(1)
             .fixedSize()
+    }
+}
+
+// MARK: - 남은 날 숫자 · 잠금 화면 달
+
+/// 산호색 큰 숫자와 흰 단위 (예: 9 일 남음)
+struct WidgetCount: View {
+    let item: DDayItem
+    let reference: Date
+    let size: CGFloat
+
+    var body: some View {
+        let count = item.countParts(reference: reference)
+        HStack(alignment: .firstTextBaseline, spacing: 3) {
+            Text(count.number)
+                .font(.system(size: size, weight: .black))
+                .foregroundStyle(Night.coral)
+            Text(count.unit)
+                .font(.system(size: size * 0.36, weight: .semibold))
+                .foregroundStyle(.white)
+        }
+        .minimumScaleFactor(0.6)
+        .lineLimit(1)
+    }
+}
+
+/// 잠금 화면용 달: 한 가지 색으로 그려지므로 밝은 쪽만 채우고 테두리를 두른다
+struct LockMoon: View {
+    let item: DDayItem
+    let reference: Date
+    let size: CGFloat
+
+    var body: some View {
+        ZStack {
+            Circle().strokeBorder(lineWidth: 1)
+            if let day = item.moonDay(reference: reference) {
+                MoonPhaseShape(lunarDay: day)
+            } else {
+                Text("양").font(.system(size: size * 0.5, weight: .heavy))
+            }
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
     }
 }
 
@@ -208,15 +238,13 @@ struct WidgetRelationTag: View {
 struct EmptyWidgetView: View {
     var body: some View {
         VStack(spacing: 6) {
-            Image(systemName: "calendar.badge.plus")
-                .font(.title2)
-                .foregroundStyle(.secondary)
+            MoonView(lunarDay: 3, size: 34)
             Text("앱에서 디데이를\n추가하세요")
                 .font(.caption2)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Night.starlight)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .containerBackground(for: .widget) { Color(.systemBackground) }
+        .containerBackground(for: .widget) { Night.sky }
     }
 }

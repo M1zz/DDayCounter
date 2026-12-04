@@ -43,7 +43,7 @@ struct DDayEditorView: View {
         // 편집이면 기존 값, 새로 추가면 전역 달력 모드를 기본값으로 사용
         _isLunar = State(initialValue: item?.isLunar ?? DDayStore.shared.calendarMode.isLunar)
         _relation = State(initialValue: item?.relation ?? "")
-        _pinToWidget = State(initialValue: false)
+        _pinToWidget = State(initialValue: item != nil && DDayStore.shared.pinnedID == item?.id)
 
         // 음력 선택 상태를 date로부터 초기화
         let lunar = KoreanLunar.components(from: initialDate)
@@ -63,271 +63,253 @@ struct DDayEditorView: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    TextField("제목 (예: 수능, 우리 기념일)", text: $title)
-                    Picker("달력", selection: $isLunar) {
-                        Text("양력").tag(false)
-                        Text("음력").tag(true)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    titleField
+                    calendarSwitch
+                        .padding(.top, 14)
+                    dateFace
+                        .padding(.top, 18)
+                    datePickers
+                        .padding(.top, 12)
+                        .padding(.bottom, 18)
+
+                    line("누구의 날") {
+                        TextField("", text: $relation,
+                                  prompt: Text("엄마, 친구…").foregroundColor(Night.starlight))
+                            .multilineTextAlignment(.trailing)
+                            .font(.body.weight(.semibold))
+                            .accessibilityLabel("누구의 날")
                     }
-                    .pickerStyle(.segmented)
-                    .onChange(of: isLunar) { _, nowLunar in
-                        if nowLunar { syncLunarStateFromDate() }
-                    }
-
-                    if isLunar {
-                        lunarDatePickers
-                    } else {
-                        DatePicker("날짜", selection: $date, displayedComponents: .date)
-                            .environment(\.locale, Locale(identifier: "ko_KR"))
-                    }
-
-                    Toggle("매년 반복 (생일·기념일)", isOn: $repeatsYearly)
-
-                    nextOccurrenceRow
-                } header: {
-                    Text("정보")
-                } footer: {
-                    if isLunar {
-                        Text("음력 날짜로 저장돼요.\n매년 반복을 켜면 매해 같은 음력 날짜에 맞춰\n자동으로 계산돼요. (양력 날짜는 매년 달라져요)")
-                            .fixedSize(horizontal: false, vertical: true)
-                            .lineSpacing(3)
-                    }
-                }
-
-                relationSection
-
-                Section("카운트 방식") {
-                    Picker("방식", selection: $style) {
-                        ForEach(DDayCountStyle.allCases) { s in
-                            Text(s.title).tag(s)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    Text(previewText)
-                        .font(.system(size: 28, weight: .bold, design: .rounded))
-                        .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.vertical, 4)
-                }
-
-                Section("아이콘") {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 12) {
-                            ForEach(DDayPalette.symbols, id: \.self) { s in
-                                Text(s)
-                                    .font(.system(size: 26))
-                                    .frame(width: 44, height: 44)
-                                    .background(
-                                        Circle().fill(symbol == s
-                                                      ? (Color(hex: colorHex) ?? .accentColor).opacity(0.2)
-                                                      : Color.gray.opacity(0.1))
-                                    )
-                                    .overlay(
-                                        Circle().stroke(symbol == s
-                                                        ? (Color(hex: colorHex) ?? .accentColor)
-                                                        : .clear, lineWidth: 2)
-                                    )
-                                    .onTapGesture { symbol = s }
+                    line("세는 방식") {
+                        Picker("세는 방식", selection: $style) {
+                            ForEach(DDayCountStyle.allCases) { s in
+                                Text(s.title).tag(s)
                             }
                         }
-                        .padding(.vertical, 4)
+                        .pickerStyle(.menu)
+                        .tint(.white)
                     }
-                }
-
-                Section("색상") {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 12) {
-                            ForEach(DDayPalette.colors, id: \.self) { hex in
-                                Circle()
-                                    .fill(Color(hex: hex) ?? .accentColor)
-                                    .frame(width: 34, height: 34)
-                                    .overlay(
-                                        Circle().stroke(.primary, lineWidth: colorHex == hex ? 3 : 0)
-                                            .padding(2)
-                                    )
-                                    .onTapGesture { colorHex = hex }
-                            }
-                        }
-                        .padding(.vertical, 4)
+                    line("매년 돌아오는 날") {
+                        Toggle("매년 돌아오는 날", isOn: $repeatsYearly)
+                            .labelsHidden()
                     }
-                }
+                    line("위젯에 고정") {
+                        Toggle("위젯에 고정", isOn: $pinToWidget)
+                            .labelsHidden()
+                    }
+                    Rectangle().fill(Night.hairline).frame(height: 1)
 
-                Section {
-                    Toggle("위젯에 이 디데이 고정", isOn: $pinToWidget)
-                } footer: {
-                    Text("켜면 홈·잠금 화면 위젯의 기본 표시가 이 디데이로 설정됩니다.")
-                }
-
-                if isEditing {
-                    Section {
-                        Button(role: .destructive) {
+                    if isEditing {
+                        Button {
                             if let item { store.delete(item) }
                             dismiss()
                         } label: {
-                            Label("삭제", systemImage: "trash")
-                                .frame(maxWidth: .infinity, alignment: .center)
+                            Text("이 날 지우기")
+                                .font(.footnote.weight(.bold))
+                                .foregroundStyle(Night.coral)
+                                .frame(maxWidth: .infinity, minHeight: 44)
                         }
+                        .padding(.top, 36)
                     }
                 }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
+                .foregroundStyle(.white)
             }
-            .navigationTitle(isEditing ? "디데이 편집" : "디데이 추가")
+            .scrollDismissesKeyboard(.interactively)
+            .background(NightSkyBackground())
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(Night.sky, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("취소") { dismiss() }
+                        .tint(Night.starlight)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("저장") { save() }
+                        .fontWeight(.bold)
                         .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
         }
+        .tint(Night.moon)
     }
 
-    // MARK: - 다음 생일 안내
+    // MARK: - 이름
 
-    /// 입력한 생년월일(또는 음력 월일)로 계산한 다음 생일을 바로 보여준다
-    @ViewBuilder
-    private var nextOccurrenceRow: some View {
-        let preview = previewItem
-        if repeatsYearly {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack {
-                    Text(nextOccurrenceLabel)
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Text(preview.countText())
-                        .font(.headline)
-                        .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
-                }
-                Text(preview.solarDateText())
-                    .font(.body.weight(.semibold))
-                if let detail = nextOccurrenceDetail(preview) {
-                    Text(detail)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .padding(.vertical, 2)
-            .accessibilityElement(children: .combine)
-        } else if preview.dayDifference() < 0 {
-            Text("지난 날짜예요. 생일이라면 매년 반복을 켜면 다음 생일을 알려드려요.")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+    private var titleField: some View {
+        VStack(spacing: 6) {
+            TextField("", text: $title,
+                      prompt: Text("이름 (예: 엄마 생신)").foregroundColor(Night.starlight))
+                .font(.title2.bold())
+                .accessibilityLabel("이름")
+            Rectangle().fill(.white).frame(height: 2)
         }
     }
 
-    private var nextOccurrenceLabel: String {
-        let t = title
-        return (t.contains("생일") || t.contains("생신")) ? "다음 생일" : "다음 돌아오는 날"
-    }
+    // MARK: - 음력 · 양력
 
-    /// 예: "음력 3월 5일 · 67번째"
-    private func nextOccurrenceDetail(_ preview: DDayItem) -> String? {
-        var parts: [String] = []
-        if let lunar = preview.lunarText() { parts.append(lunar) }
-        if let n = preview.nextAnniversaryCount() { parts.append("\(n)번째") }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
-    }
-
-    // MARK: - 관계 선택 UI
-
-    private var relationSection: some View {
-        Section {
-            TextField("직접 입력 (예: 엄마, 친구)", text: $relation)
-            ForEach(DDayRelation.groups) { group in
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(group.title)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(group.relations, id: \.self) { r in
-                                relationChip(r)
-                            }
-                        }
-                        .padding(.vertical, 2)
-                    }
-                }
-            }
-        } header: {
-            Text("관계")
-        } footer: {
-            Text("누구와 관련된 날인지 적어두면 목록과 위젯에 함께 표시돼요. 비워두면 표시하지 않아요.")
+    private var calendarSwitch: some View {
+        HStack(spacing: 0) {
+            calendarOption("음력", lunar: true)
+            calendarOption("양력", lunar: false)
         }
+        .overlay(Rectangle().strokeBorder(.white, lineWidth: 1))
     }
 
-    private func relationChip(_ r: String) -> some View {
-        let selected = relation.trimmingCharacters(in: .whitespaces) == r
-        let tint = Color(hex: colorHex) ?? .accentColor
+    private func calendarOption(_ label: String, lunar: Bool) -> some View {
+        let on = isLunar == lunar
         return Button {
-            // 선택된 칩을 다시 누르면 해제
-            relation = selected ? "" : r
+            guard isLunar != lunar else { return }
+            isLunar = lunar
+            if lunar { syncLunarStateFromDate() }
         } label: {
-            Text(r)
-                .font(.subheadline)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(Capsule().fill(selected ? tint.opacity(0.2) : Color.gray.opacity(0.1)))
-                .overlay(Capsule().stroke(selected ? tint : .clear, lineWidth: 1.5))
-                .foregroundStyle(selected ? tint : .primary)
+            Text(label)
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(on ? Night.sky : .white)
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .background(on ? Color.white : Color.clear)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 
-    // MARK: - 음력 날짜 선택 UI
+    // MARK: - 그날의 달과 올해 · 내년 날짜
 
-    @ViewBuilder
-    private var lunarDatePickers: some View {
-        Picker("음력 연도", selection: $lunarYear) {
-            ForEach(lunarYearRange, id: \.self) { y in
-                Text("\(String(y))년").tag(y)
+    /// 음력 날짜를 넣으면 달 모양과 "올해는 12월 11일 금요일, 내년은 11월 30일 화요일" 이 바로 나온다
+    private var dateFace: some View {
+        let preview = previewItem
+        let count = preview.countParts()
+        return HStack(alignment: .center, spacing: 14) {
+            MoonView(lunarDay: isLunar ? lunarDay : nil, size: 60)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(faceDateText)
+                    .font(.title3.bold())
+                ForEach(Array(comingLines(preview).enumerated()), id: \.offset) { i, text in
+                    Text(text)
+                        .font(.subheadline.weight(i == 0 ? .bold : .regular))
+                        .foregroundStyle(i == 0 ? Night.moon : Night.starlight)
+                }
             }
-        }
-        .onChange(of: lunarYear) { _, _ in recomputeDateFromLunar() }
-
-        Picker("음력 월", selection: $lunarMonth) {
-            ForEach(1...12, id: \.self) { m in
-                Text("\(m)월").tag(m)
+            Spacer(minLength: 8)
+            VStack(alignment: .trailing, spacing: 0) {
+                Text(count.number)
+                    .font(.title.weight(.black))
+                    .monospacedDigit()
+                    .foregroundStyle(Night.coral)
+                Text(count.unit)
+                    .font(.caption.weight(.semibold))
             }
+            .lineLimit(1)
         }
-        .onChange(of: lunarMonth) { _, _ in
-            // 월이 바뀌면 윤달 존재 여부를 다시 확인
-            if lunarIsLeap && !KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-                lunarIsLeap = false
-            }
-            recomputeDateFromLunar()
-        }
-
-        Picker("음력 일", selection: $lunarDay) {
-            ForEach(1...30, id: \.self) { d in
-                Text("\(d)일").tag(d)
-            }
-        }
-        .onChange(of: lunarDay) { _, _ in recomputeDateFromLunar() }
-
-        if KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-            Toggle("윤달", isOn: $lunarIsLeap)
-                .onChange(of: lunarIsLeap) { _, _ in recomputeDateFromLunar() }
-        }
-
-        HStack {
-            Text("양력")
-                .foregroundStyle(.secondary)
-            Spacer()
-            Text(solarDateString)
-                .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
-        }
-        .font(.subheadline)
+        .accessibilityElement(children: .combine)
     }
 
-    private var solarDateString: String {
+    /// 달 옆의 큰 날짜 (예: "11월 3일", 윤달이면 "윤4월 3일")
+    private var faceDateText: String {
+        if isLunar { return "\(lunarIsLeap ? "윤" : "")\(lunarMonth)월 \(lunarDay)일" }
+        let c = Calendar.current.dateComponents([.month, .day], from: date)
+        return "\(c.month ?? 1)월 \(c.day ?? 1)일"
+    }
+
+    /// 다가오는 날 두 번 (예: ["올해는 12월 11일 금요일 · 65번째", "내년은 11월 30일 화요일"])
+    private func comingLines(_ preview: DDayItem) -> [String] {
+        let cal = Calendar.current
         let f = DateFormatter()
         f.locale = Locale(identifier: "ko_KR")
-        f.dateFormat = "yyyy년 M월 d일 (E)"
-        return f.string(from: date)
+        guard repeatsYearly else {
+            f.dateFormat = "yyyy년 M월 d일 EEEE"
+            var lines = [f.string(from: date)]
+            if preview.dayDifference() < 0 {
+                lines.append("지난 날짜예요. 매년 돌아오는 날이면 아래에서 켜 주세요.")
+            }
+            return lines
+        }
+        f.dateFormat = "M월 d일 EEEE"
+        let thisYear = cal.component(.year, from: Date())
+        func label(_ d: Date) -> String {
+            switch cal.component(.year, from: d) - thisYear {
+            case 0: return "올해는"
+            case 1: return "내년은"
+            default: return "\(cal.component(.year, from: d))년은"
+            }
+        }
+        let next = preview.effectiveDate()
+        var first = "\(label(next)) \(f.string(from: next))"
+        if let n = preview.nextAnniversaryCount() { first += " · \(n)번째" }
+        guard let dayAfter = cal.date(byAdding: .day, value: 1, to: next) else { return [first] }
+        let following = preview.effectiveDate(reference: dayAfter)
+        return [first, "\(label(following)) \(f.string(from: following))"]
+    }
+
+    // MARK: - 날짜 고르기
+
+    @ViewBuilder
+    private var datePickers: some View {
+        if isLunar {
+            HStack(spacing: 0) {
+                Picker("음력 연도", selection: $lunarYear) {
+                    ForEach(lunarYearRange, id: \.self) { y in
+                        Text("\(String(y))년").tag(y)
+                    }
+                }
+                .onChange(of: lunarYear) { _, _ in recomputeDateFromLunar() }
+
+                Picker("음력 월", selection: $lunarMonth) {
+                    ForEach(1...12, id: \.self) { m in
+                        Text("\(m)월").tag(m)
+                    }
+                }
+                .onChange(of: lunarMonth) { _, _ in
+                    // 월이 바뀌면 윤달 존재 여부를 다시 확인
+                    if lunarIsLeap && !KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
+                        lunarIsLeap = false
+                    }
+                    recomputeDateFromLunar()
+                }
+
+                Picker("음력 일", selection: $lunarDay) {
+                    ForEach(1...30, id: \.self) { d in
+                        Text("\(d)일").tag(d)
+                    }
+                }
+                .onChange(of: lunarDay) { _, _ in recomputeDateFromLunar() }
+
+                Spacer(minLength: 0)
+
+                if KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
+                    Toggle("윤달", isOn: $lunarIsLeap)
+                        .fixedSize()
+                        .font(.subheadline)
+                        .onChange(of: lunarIsLeap) { _, _ in recomputeDateFromLunar() }
+                }
+            }
+            .pickerStyle(.menu)
+            .tint(.white)
+            .padding(.leading, -12)
+        } else {
+            DatePicker("날짜", selection: $date, displayedComponents: .date)
+                .environment(\.locale, Locale(identifier: "ko_KR"))
+                .labelsHidden()
+        }
+    }
+
+    /// 가는 줄로 나눈 한 줄: 왼쪽은 무엇인지, 오른쪽은 값
+    private func line<Value: View>(_ label: String, @ViewBuilder value: () -> Value) -> some View {
+        VStack(spacing: 0) {
+            Rectangle().fill(Night.hairline).frame(height: 1)
+            HStack {
+                Text(label)
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Night.starlight)
+                Spacer(minLength: 12)
+                value()
+            }
+            .frame(minHeight: 52)
+        }
     }
 
     /// 음력 선택값 → 양력 date 로 변환하여 저장
@@ -353,8 +335,6 @@ struct DDayEditorView: View {
                  repeatsYearly: repeatsYearly, isLunar: isLunar)
     }
 
-    private var previewText: String { previewItem.countText() }
-
     private func save() {
         let trimmed = title.trimmingCharacters(in: .whitespaces)
         let trimmedRelation = relation.trimmingCharacters(in: .whitespaces)
@@ -371,7 +351,12 @@ struct DDayEditorView: View {
             updated.isLunar = isLunar
             updated.relation = trimmedRelation
             store.update(updated)
-            if pinToWidget { store.pinnedID = updated.id }
+            if pinToWidget {
+                store.pinnedID = updated.id
+            } else if store.pinnedID == updated.id {
+                // 고정을 끄면 위젯은 가장 가까운 날을 보인다
+                store.pinnedID = nil
+            }
         } else {
             let newItem = DDayItem(title: trimmed, date: date, style: style,
                                    colorHex: colorHex, symbol: symbol,

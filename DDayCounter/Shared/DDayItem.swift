@@ -19,32 +19,10 @@ enum DDayCountStyle: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .dday: return "디데이 (D-day)"
-        case .cumulative: return "누적일 (며칠째)"
+        case .dday: return "남은 날 (D-day)"
+        case .cumulative: return "지난 날 (며칠째)"
         }
     }
-}
-
-/// 디데이에 붙일 수 있는 관계 프리셋 (직접 입력도 가능)
-enum DDayRelation {
-    struct Group: Identifiable {
-        let title: String
-        let relations: [String]
-        var id: String { title }
-    }
-
-    static let groups: [Group] = [
-        Group(title: "가족", relations: [
-            "엄마", "아빠", "할머니", "할아버지", "외할머니", "외할아버지",
-            "아내", "남편", "아들", "딸",
-            "형", "오빠", "누나", "언니", "동생",
-            "이모", "고모", "삼촌", "외삼촌",
-            "시어머니", "시아버지", "장모님", "장인어른", "손주"
-        ]),
-        Group(title: "지인", relations: [
-            "연인", "친구", "동료", "선배", "후배", "선생님", "반려동물"
-        ])
-    ]
 }
 
 /// 하나의 디데이 이벤트

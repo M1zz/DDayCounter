@@ -16,16 +16,17 @@ struct CalendarModeOnboardingView: View {
             Spacer()
 
             VStack(spacing: 12) {
-                Text("🌙")
-                    .font(.system(size: 64))
+                MoonView(lunarDay: 3, size: 96)
+                    .padding(.bottom, 8)
                 Text("음력 계산기")
                     .font(.largeTitle.bold())
+                    .foregroundStyle(.white)
                 Text("어떤 달력을 기본으로 사용할까요?")
                     .font(.headline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Night.moon)
                 Text("디데이를 추가할 때 기본으로 적용됩니다.\n각 디데이마다 나중에 바꿀 수 있어요.")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Night.starlight)
                     .multilineTextAlignment(.center)
             }
 
@@ -35,35 +36,40 @@ struct CalendarModeOnboardingView: View {
                 Button {
                     choose(.solar)
                 } label: {
-                    modeLabel(title: "양력", subtitle: "일반 달력 (그레고리력)")
+                    modeLabel(title: "양력", subtitle: "일반 달력 (그레고리력)", filled: false)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.plain)
 
                 Button {
                     choose(.lunar)
                 } label: {
-                    modeLabel(title: "음력", subtitle: "설·추석·음력 생일 등")
+                    modeLabel(title: "음력", subtitle: "설·추석·음력 생일 등", filled: true)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.plain)
             }
             .padding(.horizontal)
 
             Spacer()
         }
         .padding()
+        .background(NightSkyBackground())
         .interactiveDismissDisabled(true)
     }
 
-    private func modeLabel(title: String, subtitle: String) -> some View {
+    /// 흰 판에 밤하늘 글자(채움) 또는 흰 테두리에 흰 글자. 둘 다 밤하늘 위 19:1
+    private func modeLabel(title: String, subtitle: String, filled: Bool) -> some View {
         VStack(spacing: 4) {
             Text(title)
                 .font(.title3.bold())
             Text(subtitle)
                 .font(.caption)
-                .opacity(0.85)
         }
+        .foregroundStyle(filled ? Night.sky : .white)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, 14)
+        .background(filled ? Color.white : Color.clear)
+        .overlay(Rectangle().strokeBorder(.white, lineWidth: 1))
+        .contentShape(Rectangle())
     }
 
     private func choose(_ mode: CalendarMode) {

@@ -13,73 +13,128 @@ struct ContentView: View {
     @State private var editor: EditorTarget?
 
     var body: some View {
-        NavigationStack {
-            Group {
+        ZStack {
+            NightSkyBackground()
+            VStack(spacing: 0) {
+                header
                 if store.items.isEmpty {
                     EmptyStateView { editor = .new }
                 } else {
                     listContent
                 }
             }
-            .navigationTitle("디데이")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        editor = .new
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("디데이 추가")
-                }
-            }
-            .sheet(item: $editor) { target in
-                DDayEditorView(item: target.item)
-                    .environmentObject(store)
-            }
-            #if DEBUG
-            .onAppear {
-                // 스토어 스크린샷용: 첫 디데이 편집 화면을 바로 연다
-                if ProcessInfo.processInfo.arguments.contains("-ScreenshotEditor") {
-                    editor = store.sortedByUpcoming.first { $0.isLunar }.map { .edit($0) }
-                }
-            }
-            #endif
         }
+        .sheet(item: $editor) { target in
+            DDayEditorView(item: target.item)
+                .environmentObject(store)
+        }
+        #if DEBUG
+        .onAppear {
+            // 스토어 스크린샷용: 첫 디데이 편집 화면을 바로 연다
+            if ProcessInfo.processInfo.arguments.contains("-ScreenshotEditor") {
+                editor = store.sortedByUpcoming.first { $0.isLunar }.map { .edit($0) }
+            }
+        }
+        #endif
+    }
+
+    /// 맨 위 한 줄: 오늘의 음력 날짜와 날 넣기
+    private var header: some View {
+        HStack {
+            Text("오늘 · \(KoreanLunar.lunarString(from: Date()))")
+                .font(.subheadline.weight(.bold))
+                .foregroundStyle(Night.starlight)
+            Spacer()
+            Button {
+                editor = .new
+            } label: {
+                Image(systemName: "plus")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Night.moon)
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel("디데이 추가")
+        }
+        .padding(.leading, 20)
+        .padding(.trailing, 8)
     }
 
     private var listContent: some View {
-        List {
-            Section {
-                ForEach(store.sortedByUpcoming) { item in
-                    Button {
-                        editor = .edit(item)
-                    } label: {
-                        DDayRow(item: item, isPinned: store.pinnedID == item.id)
-                    }
-                    .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                    .swipeActions(edge: .leading) {
-                        Button {
-                            store.pinnedID = item.id
-                        } label: {
-                            Label("위젯 고정", systemImage: "pin.fill")
-                        }
-                        .tint(.orange)
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            store.delete(item)
-                        } label: {
-                            Label("삭제", systemImage: "trash")
-                        }
-                    }
-                }
-            } footer: {
-                Text("행을 왼쪽으로 밀어 위젯에 고정할 디데이를 선택할 수 있어요. 📌 표시가 위젯에 나타납니다.")
-                    .font(.caption)
+        let sorted = store.sortedByUpcoming
+        return List {
+            if let first = sorted.first {
+                row(first) { NearestDayView(item: first, isPinned: store.pinnedID == first.id) }
+                    .listRowSeparator(.hidden, edges: .top)
+            }
+            ForEach(sorted.dropFirst()) { item in
+                row(item) { DDayRow(item: item, isPinned: store.pinnedID == item.id) }
+            }
+            Text("줄을 오른쪽으로 밀면 위젯에 고정하고, 왼쪽으로 밀면 지웁니다.")
+                .font(.caption)
+                .foregroundStyle(Night.starlight)
+                .listRowBackground(Color.clear)
+                .listRowSeparator(.hidden, edges: .bottom)
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+    }
+
+    /// 한 줄: 누르면 고치기, 밀어서 위젯 고정 · 지우기
+    private func row<Content: View>(_ item: DDayItem, @ViewBuilder label: () -> Content) -> some View {
+        Button {
+            editor = .edit(item)
+        } label: {
+            label()
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(item.spokenSummary() + (store.pinnedID == item.id ? ", 위젯에 고정됨" : ""))
+        .accessibilityHint("눌러서 고치기")
+        .listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
+        .listRowBackground(Color.clear)
+        .listRowSeparatorTint(Night.hairline)
+        .swipeActions(edge: .leading) {
+            Button {
+                store.pinnedID = item.id
+            } label: {
+                Label("위젯 고정", systemImage: "pin.fill")
+            }
+            .tint(Night.moonShade)
+        }
+        .swipeActions(edge: .trailing) {
+            Button(role: .destructive) {
+                store.delete(item)
+            } label: {
+                Label("삭제", systemImage: "trash")
             }
         }
-        .listStyle(.insetGrouped)
+    }
+}
+
+/// 바탕: 아이콘과 같은 밤하늘과 별 몇 개
+struct NightSkyBackground: View {
+    /// (가로 %, 세로 %, 밝기)
+    private static let stars: [(Double, Double, Double)] = [
+        (0.08, 0.09, 0.7), (0.22, 0.04, 0.4), (0.71, 0.07, 0.8), (0.90, 0.14, 0.5),
+        (0.60, 0.03, 0.4), (0.36, 0.12, 0.5), (0.84, 0.30, 0.3), (0.05, 0.34, 0.4)
+    ]
+
+    var body: some View {
+        Night.sky
+            .overlay(
+                GeometryReader { geo in
+                    ForEach(0..<Self.stars.count, id: \.self) { i in
+                        let s = Self.stars[i]
+                        Circle()
+                            .fill(.white.opacity(s.2))
+                            .frame(width: 2, height: 2)
+                            .position(x: geo.size.width * s.0, y: geo.size.height * s.1)
+                    }
+                }
+            )
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
     }
 }
 
@@ -101,73 +156,110 @@ enum EditorTarget: Identifiable {
     }
 }
 
-/// 목록의 한 행
+/// 가장 가까운 날 하나: 그날 뜨는 달과 함께 크게
+struct NearestDayView: View {
+    let item: DDayItem
+    let isPinned: Bool
+
+    var body: some View {
+        let count = item.countParts()
+        VStack(spacing: 4) {
+            MoonView(lunarDay: item.moonDay(), size: 96)
+                .padding(.bottom, 8)
+            Text(item.moonDay().map(MoonName.phrase(lunarDay:)) ?? "양력으로 세는 날")
+                .font(.footnote.weight(.heavy))
+                .kerning(1)
+                .foregroundStyle(item.isLunar ? Night.moon : Night.starlight)
+            TitleLine(item: item, isPinned: isPinned, font: .title2.bold())
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(count.number)
+                    .font(.system(size: 56, weight: .black))
+                    .foregroundStyle(Night.coral)
+                    .monospacedDigit()
+                Text(count.unit)
+                    .font(.headline)
+                    .foregroundStyle(.white)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            Text(longDateLine)
+                .font(.footnote)
+                .foregroundStyle(Night.starlight)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 4)
+        .padding(.bottom, 10)
+        .contentShape(Rectangle())
+    }
+
+    /// 예: "음력 11월 3일 → 2026년 12월 11일 금요일"
+    private var longDateLine: String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "ko_KR")
+        f.dateFormat = "yyyy년 M월 d일 EEEE"
+        let solar = f.string(from: item.effectiveDate())
+        if let lunar = item.lunarText() { return "\(lunar) → \(solar)" }
+        return solar
+    }
+}
+
+/// 목록의 한 행: 왼쪽은 그날의 달, 오른쪽은 남은 날
 struct DDayRow: View {
     let item: DDayItem
     let isPinned: Bool
 
     var body: some View {
+        let count = item.countParts()
         HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(item.color.opacity(0.15))
-                    .frame(width: 52, height: 52)
-                Text(item.symbol)
-                    .font(.system(size: 26))
+            MoonView(lunarDay: item.moonDay(), size: 34)
+            VStack(alignment: .leading, spacing: 3) {
+                TitleLine(item: item, isPinned: isPinned, font: .headline)
+                Text(item.shortDateLine())
+                    .font(.subheadline)
+                    .foregroundStyle(Night.starlight)
             }
-
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    if !item.relation.isEmpty {
-                        RelationTag(text: item.relation, color: item.color)
-                    }
-                    Text(item.title)
-                        .font(.headline)
-                        .foregroundStyle(.primary)
-                    if isPinned {
-                        Image(systemName: "pin.fill")
-                            .font(.caption2)
-                            .foregroundStyle(.orange)
-                    }
-                }
-                if let lunar = item.lunarText() {
-                    Text(lunar)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text(item.solarDateText())
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text(item.solarDateText())
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+            Spacer(minLength: 8)
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(count.number)
+                    .font(.title2.weight(.bold))
+                    .monospacedDigit()
+                    .foregroundStyle(.white)
+                if item.style != .dday || item.dayDifference() < 0 {
+                    Text(count.unit)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Night.starlight)
                 }
             }
-
-            Spacer()
-
-            Text(item.countText())
-                .font(.system(size: 20, weight: .bold, design: .rounded))
-                .foregroundStyle(item.color)
+            .lineLimit(1)
         }
-        .padding(.vertical, 4)
+        .contentShape(Rectangle())
     }
 }
 
-/// 관계 표시 태그 (예: "엄마")
-struct RelationTag: View {
-    let text: String
-    let color: Color
+/// 이름과 누구의 날인지, 위젯에 고정했는지
+struct TitleLine: View {
+    let item: DDayItem
+    let isPinned: Bool
+    let font: Font
 
     var body: some View {
-        Text(text)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(color)
-            .padding(.horizontal, 7)
-            .padding(.vertical, 2)
-            .background(Capsule().fill(color.opacity(0.15)))
-            .lineLimit(1)
-            .fixedSize()
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(item.title)
+                .font(font)
+                .foregroundStyle(.white)
+            if !item.relation.isEmpty {
+                Text(item.relation)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(Night.starlight)
+            }
+            if isPinned {
+                Image(systemName: "pin.fill")
+                    .font(.caption2)
+                    .foregroundStyle(Night.starlight)
+            }
+        }
+        .lineLimit(1)
     }
 }
 
@@ -176,25 +268,28 @@ struct EmptyStateView: View {
     let onAdd: () -> Void
 
     var body: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "calendar.badge.clock")
-                .font(.system(size: 64))
-                .foregroundStyle(.tint)
-            Text("아직 등록된 디데이가 없어요")
+        VStack(spacing: 14) {
+            MoonView(lunarDay: 3, size: 96)
+            Text("아직 넣은 날이 없어요")
                 .font(.title3.bold())
-            Text("중요한 날짜를 추가하고\n홈 화면과 잠금 화면 위젯으로 확인해보세요.")
+                .foregroundStyle(.white)
+            Text("음력 생신과 제사를 넣어 두면\n올해 양력으로 언제인지 알려 드려요.")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Night.starlight)
                 .multilineTextAlignment(.center)
             Button(action: onAdd) {
-                Label("디데이 추가하기", systemImage: "plus")
+                Text("디데이 추가하기")
                     .font(.headline)
-                    .padding(.horizontal, 8)
+                    .foregroundStyle(Night.sky)
+                    .padding(.horizontal, 28)
+                    .padding(.vertical, 13)
+                    .background(Color.white)
             }
-            .buttonStyle(.borderedProminent)
-            .padding(.top, 6)
+            .buttonStyle(.plain)
+            .padding(.top, 10)
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
