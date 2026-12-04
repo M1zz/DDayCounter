@@ -14,6 +14,16 @@ struct DDayWidgetEntryView: View {
     var entry: DDayProvider.Entry
 
     var body: some View {
+        // 앱에서 새 화면을 켠 사람만 새 위젯을 본다 (모두에게 낼 때 이 갈래와 Legacy 파일을 지운다)
+        if NewDesign.isOn {
+            current
+        } else {
+            LegacyDDayWidgetEntryView(entry: entry)
+        }
+    }
+
+    @ViewBuilder
+    private var current: some View {
         switch family {
         case .systemSmall:
             HomeSmallView(entry: entry)

@@ -9,7 +9,9 @@
 /* Begin PBXBuildFile section */
 		1A0000000000000000000070 /* DDayCounterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000050 /* DDayCounterApp.swift */; };
 		1A0000000000000000000071 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000051 /* ContentView.swift */; };
+		1AD0000000000000000000B2 /* LegacyHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000B1 /* LegacyHome.swift */; };
 		1A0000000000000000000072 /* DDayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000052 /* DDayEditorView.swift */; };
+		1AD0000000000000000000B4 /* LegacyDDayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */; };
 		1A0000000000000000000073 /* DDayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000053 /* DDayItem.swift */; };
 		1A0000000000000000000074 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000054 /* Color+Hex.swift */; };
 		1A0000000000000000000075 /* DDayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000055 /* DDayStore.swift */; };
@@ -21,6 +23,7 @@
 		1A0000000000000000000080 /* DDayWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000060 /* DDayWidgetBundle.swift */; };
 		1A0000000000000000000081 /* DDayProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000061 /* DDayProvider.swift */; };
 		1A0000000000000000000082 /* DDayWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000062 /* DDayWidgetViews.swift */; };
+		1AD0000000000000000000C2 /* LegacyDDayWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000C1 /* LegacyDDayWidgetViews.swift */; };
 		1A0000000000000000000083 /* DDayConfigurationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000063 /* DDayConfigurationIntent.swift */; };
 		1A0000000000000000000084 /* DDayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000053 /* DDayItem.swift */; };
 		1A0000000000000000000085 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000054 /* Color+Hex.swift */; };
@@ -58,7 +61,9 @@
 /* Begin PBXFileReference section */
 		1A0000000000000000000050 /* DDayCounterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayCounterApp.swift; sourceTree = "<group>"; };
 		1A0000000000000000000051 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1AD0000000000000000000B1 /* LegacyHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyHome.swift; sourceTree = "<group>"; };
 		1A0000000000000000000052 /* DDayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayEditorView.swift; sourceTree = "<group>"; };
+		1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDDayEditorView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000053 /* DDayItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayItem.swift; sourceTree = "<group>"; };
 		1A0000000000000000000054 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		1A0000000000000000000055 /* DDayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayStore.swift; sourceTree = "<group>"; };
@@ -73,6 +78,7 @@
 		1A0000000000000000000060 /* DDayWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayWidgetBundle.swift; sourceTree = "<group>"; };
 		1A0000000000000000000061 /* DDayProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayProvider.swift; sourceTree = "<group>"; };
 		1A0000000000000000000062 /* DDayWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayWidgetViews.swift; sourceTree = "<group>"; };
+		1AD0000000000000000000C1 /* LegacyDDayWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDDayWidgetViews.swift; sourceTree = "<group>"; };
 		1A0000000000000000000063 /* DDayConfigurationIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayConfigurationIntent.swift; sourceTree = "<group>"; };
 		1A0000000000000000000064 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A0000000000000000000065 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -134,7 +140,9 @@
 			isa = PBXGroup;
 			children = (
 				1A0000000000000000000051 /* ContentView.swift */,
+				1AD0000000000000000000B1 /* LegacyHome.swift */,
 				1A0000000000000000000052 /* DDayEditorView.swift */,
+				1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */,
 				1A0000000000000000000069 /* CalendarModeOnboardingView.swift */,
 			);
 			path = Views;
@@ -166,6 +174,7 @@
 				1A0000000000000000000060 /* DDayWidgetBundle.swift */,
 				1A0000000000000000000061 /* DDayProvider.swift */,
 				1A0000000000000000000062 /* DDayWidgetViews.swift */,
+				1AD0000000000000000000C1 /* LegacyDDayWidgetViews.swift */,
 				1A0000000000000000000063 /* DDayConfigurationIntent.swift */,
 				1A0000000000000000000064 /* Assets.xcassets */,
 				1A0000000000000000000065 /* Info.plist */,
@@ -277,7 +286,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				1A0000000000000000000071 /* ContentView.swift in Sources */,
+				1AD0000000000000000000B2 /* LegacyHome.swift in Sources */,
 				1A0000000000000000000072 /* DDayEditorView.swift in Sources */,
+				1AD0000000000000000000B4 /* LegacyDDayEditorView.swift in Sources */,
 				1A0000000000000000000070 /* DDayCounterApp.swift in Sources */,
 				1A0000000000000000000073 /* DDayItem.swift in Sources */,
 				1A0000000000000000000074 /* Color+Hex.swift in Sources */,
@@ -295,6 +306,7 @@
 				1A0000000000000000000080 /* DDayWidgetBundle.swift in Sources */,
 				1A0000000000000000000081 /* DDayProvider.swift in Sources */,
 				1A0000000000000000000082 /* DDayWidgetViews.swift in Sources */,
+				1AD0000000000000000000C2 /* LegacyDDayWidgetViews.swift in Sources */,
 				1A0000000000000000000083 /* DDayConfigurationIntent.swift in Sources */,
 				1A0000000000000000000084 /* DDayItem.swift in Sources */,
 				1A0000000000000000000085 /* Color+Hex.swift in Sources */,

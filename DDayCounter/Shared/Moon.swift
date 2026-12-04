@@ -144,3 +144,14 @@ extension DDayItem {
         return "\(who)\(title), \(c.number)\(c.unit), \(dateText(reference: reference))"
     }
 }
+
+// MARK: - 새 디자인 미리 써 보기
+
+/// 새 화면(그날 뜨는 달)을 먼저 켜 보는 스위치. 기본은 꺼짐 — 쓰던 화면이 갑자기 바뀌지 않게.
+/// 값은 App Group 에 두어 위젯도 같은 화면을 고른다.
+/// 모두에게 낼 때 이 스위치와 `Legacy*` 파일을 지운다.
+enum NewDesign {
+    static let key = "design.new"
+    static var defaults: UserDefaults { UserDefaults(suiteName: AppGroup.identifier) ?? .standard }
+    static var isOn: Bool { defaults.bool(forKey: key) }
+}
