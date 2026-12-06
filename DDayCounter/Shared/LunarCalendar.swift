@@ -28,10 +28,8 @@ enum CalendarMode: String, Codable, CaseIterable, Identifiable {
 /// 한국 음력(중국력) 변환 유틸리티
 enum KoreanLunar {
 
-    /// 중국력(음력) 캘린더
-    private static var chinese: Calendar {
-        Calendar(identifier: .chinese)
-    }
+    /// 중국력(음력) 캘린더. 만들 때마다 비싸므로(목록 정렬 한 번에 수천 번 불린다) 한 번만 만든다.
+    private static let chinese = Calendar(identifier: .chinese)
 
     /// 양력 날짜의 음력 구성 요소 (월/일/윤달 여부)
     static func components(from date: Date) -> (month: Int, day: Int, isLeap: Bool) {

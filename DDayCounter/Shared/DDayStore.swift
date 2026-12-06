@@ -124,16 +124,18 @@ final class DDayStore: ObservableObject {
 
     /// 남은 일수 기준 정렬 (지난 것은 뒤로)
     var sortedByUpcoming: [DDayItem] {
-        items.sorted { a, b in
-            let da = a.dayDifference()
-            let db = b.dayDifference()
-            // 미래(>=0)를 앞으로, 그 안에서는 가까운 순
-            let aFuture = da >= 0
-            let bFuture = db >= 0
-            if aFuture != bFuture { return aFuture }
-            if aFuture { return da < db }
-            return da > db
-        }
+        // 음력 변환이 무거워 비교마다 다시 세지 않고 항목마다 한 번만 센다 (body 에서 불린다)
+        items.map { ($0, $0.dayDifference()) }
+            .sorted { a, b in
+                let (da, db) = (a.1, b.1)
+                // 미래(>=0)를 앞으로, 그 안에서는 가까운 순
+                let aFuture = da >= 0
+                let bFuture = db >= 0
+                if aFuture != bFuture { return aFuture }
+                if aFuture { return da < db }
+                return da > db
+            }
+            .map(\.0)
     }
 
     // MARK: - 영속화
