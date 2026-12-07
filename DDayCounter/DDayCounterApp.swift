@@ -36,6 +36,8 @@ struct DDayCounterApp: App {
             // 새 화면은 라이트 모드에서도 밤하늘이다. 시스템 고르개 · 자판도 어두운 쪽으로 맞춘다
             .preferredColorScheme(newDesign ? .dark : nil)
             .onChange(of: newDesign) { _ in WidgetCenter.shared.reloadAllTimelines() }
+            // Siri · Spotlight 가 디데이 이름을 알아듣게 색인 (바뀔 때마다)
+            .task(id: store.items) { await DDaySpotlight.reindex(store.items) }
         }
     }
 

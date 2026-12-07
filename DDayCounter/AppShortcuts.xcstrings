@@ -1,0 +1,106 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "How many days until ${dday} in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 ${dday} 며칠 남았어"
+          }
+        }
+      }
+    },
+    "Check ${dday} in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 ${dday} 확인해줘"
+          }
+        }
+      }
+    },
+    "${applicationName} days until ${dday}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} ${dday} 며칠 남았어"
+          }
+        }
+      }
+    },
+    "How many days are left in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 디데이 며칠 남았어"
+          }
+        }
+      }
+    },
+    "What's today's lunar date in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 오늘 음력 며칠이야"
+          }
+        }
+      }
+    },
+    "Today's lunar date in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 오늘 음력 날짜 알려줘"
+          }
+        }
+      }
+    },
+    "Convert a date to lunar in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 음력으로 바꿔줘"
+          }
+        }
+      }
+    },
+    "Find the lunar date with ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 양력을 음력으로 바꿔줘"
+          }
+        }
+      }
+    },
+    "Convert a lunar date in ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 음력 날짜 양력으로 바꿔줘"
+          }
+        }
+      }
+    },
+    "Find a lunar date on the calendar with ${applicationName}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 음력 날짜 양력으로 알려줘"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

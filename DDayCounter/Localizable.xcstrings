@@ -1,0 +1,430 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Name" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜"
+          }
+        }
+      }
+    },
+    "Days Left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 날"
+          }
+        }
+      }
+    },
+    "D-Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이"
+          }
+        }
+      }
+    },
+    "Lunar leap %lld/%lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 윤%lld월 %lld일"
+          }
+        }
+      }
+    },
+    "Lunar %lld/%lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 %lld월 %lld일"
+          }
+        }
+      }
+    },
+    "Days Until a D-Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이까지 남은 날"
+          }
+        }
+      }
+    },
+    "Tells how many days are left until a D-day, including lunar birthdays." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 생일도 포함해, 디데이까지 며칠 남았는지 알려 줍니다."
+          }
+        }
+      }
+    },
+    "Which D-day?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 디데이요?"
+          }
+        }
+      }
+    },
+    "Days until ${dday}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${dday}까지 남은 날"
+          }
+        }
+      }
+    },
+    "Today is day %lld of %@." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Today is day %lld of %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Today is day %lld of %@."
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@, 오늘로 %1$lld일째예요."
+          }
+        }
+      }
+    },
+    "%@ is %lld days away, on %@." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ is %lld day away, on %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ is %lld days away, on %@."
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@까지 %2$lld일 남았어요. %3$@이에요."
+          }
+        }
+      }
+    },
+    "%@ is today." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 바로 오늘이에요."
+          }
+        }
+      }
+    },
+    "%@ was %lld days ago." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ was %lld day ago."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ was %lld days ago."
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 이후 %2$lld일 지났어요."
+          }
+        }
+      }
+    },
+    "Today's Lunar Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 음력 날짜"
+          }
+        }
+      }
+    },
+    "Tells today's date on the Korean lunar calendar." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘이 음력으로 며칠인지 알려 줍니다."
+          }
+        }
+      }
+    },
+    "Today is %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 %@이에요."
+          }
+        }
+      }
+    },
+    "Convert to Lunar Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력으로 바꾸기"
+          }
+        }
+      }
+    },
+    "Converts a date to the Korean lunar calendar." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜를 음력으로 바꿔 줍니다."
+          }
+        }
+      }
+    },
+    "Which date?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 날짜요?"
+          }
+        }
+      }
+    },
+    "Convert ${date} to lunar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${date} 음력으로 바꾸기"
+          }
+        }
+      }
+    },
+    "%@ is %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@은 %2$@이에요."
+          }
+        }
+      }
+    },
+    "Convert Lunar Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 날짜를 양력으로"
+          }
+        }
+      }
+    },
+    "Finds the solar date of a lunar month and day. Leave the year empty for the next one to come." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 몇 월 며칠이 양력으로 언제인지 찾아 줍니다. 연도를 비워 두면 다가오는 날로 찾아요."
+          }
+        }
+      }
+    },
+    "Lunar Month" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 월"
+          }
+        }
+      }
+    },
+    "Which lunar month?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 몇 월이요?"
+          }
+        }
+      }
+    },
+    "Lunar Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 일"
+          }
+        }
+      }
+    },
+    "Which day?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "며칠이요?"
+          }
+        }
+      }
+    },
+    "Leap Month" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윤달"
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연도"
+          }
+        }
+      }
+    },
+    "Convert lunar ${month}/${day} to solar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 ${month}월 ${day}일을 양력으로"
+          }
+        }
+      }
+    },
+    "%@ falls on %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@은 %2$@이에요."
+          }
+        }
+      }
+    },
+    "Couldn't find that D-day. Check it in the app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그 디데이를 찾지 못했어요. 앱에서 확인해 주세요."
+          }
+        }
+      }
+    },
+    "That lunar date doesn't exist." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "없는 음력 날짜예요."
+          }
+        }
+      }
+    },
+    "Days Until" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 날"
+          }
+        }
+      }
+    },
+    "To Lunar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력으로"
+          }
+        }
+      }
+    },
+    "From Lunar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양력으로"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
