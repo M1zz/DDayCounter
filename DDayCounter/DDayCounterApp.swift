@@ -27,7 +27,7 @@ struct DDayCounterApp: App {
             .environmentObject(store)
             .safeAreaInset(edge: .bottom) { designSwitch }
             .sheet(isPresented: Binding(
-                get: { !store.hasChosenCalendarMode },
+                get: { store.showsOnboarding },
                 set: { _ in }
             )) {
                 CalendarModeOnboardingView()
