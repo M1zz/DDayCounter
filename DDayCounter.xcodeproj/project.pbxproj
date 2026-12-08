@@ -9,35 +9,37 @@
 /* Begin PBXBuildFile section */
 		1A0000000000000000000070 /* DDayCounterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000050 /* DDayCounterApp.swift */; };
 		1A0000000000000000000071 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000051 /* ContentView.swift */; };
-		1AD0000000000000000000B2 /* LegacyHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000B1 /* LegacyHome.swift */; };
 		1A0000000000000000000072 /* DDayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000052 /* DDayEditorView.swift */; };
-		1AD0000000000000000000B4 /* LegacyDDayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */; };
 		1A0000000000000000000073 /* DDayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000053 /* DDayItem.swift */; };
 		1A0000000000000000000074 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000054 /* Color+Hex.swift */; };
 		1A0000000000000000000075 /* DDayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000055 /* DDayStore.swift */; };
-		1A0000000000000000000078 /* LunarCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000068 /* LunarCalendar.swift */; };
-		1AD0000000000000000000A2 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000A1 /* Moon.swift */; };
-		1A0000000000000000000079 /* CalendarModeOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000069 /* CalendarModeOnboardingView.swift */; };
 		1A0000000000000000000076 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000056 /* Assets.xcassets */; };
 		1A0000000000000000000077 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000057 /* Preview Assets.xcassets */; };
+		1A0000000000000000000078 /* LunarCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000068 /* LunarCalendar.swift */; };
+		1A0000000000000000000079 /* CalendarModeOnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000069 /* CalendarModeOnboardingView.swift */; };
 		1A0000000000000000000080 /* DDayWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000060 /* DDayWidgetBundle.swift */; };
 		1A0000000000000000000081 /* DDayProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000061 /* DDayProvider.swift */; };
 		1A0000000000000000000082 /* DDayWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000062 /* DDayWidgetViews.swift */; };
-		1AD0000000000000000000C2 /* LegacyDDayWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000C1 /* LegacyDDayWidgetViews.swift */; };
 		1A0000000000000000000083 /* DDayConfigurationIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000063 /* DDayConfigurationIntent.swift */; };
 		1A0000000000000000000084 /* DDayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000053 /* DDayItem.swift */; };
 		1A0000000000000000000085 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000054 /* Color+Hex.swift */; };
 		1A0000000000000000000086 /* DDayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000055 /* DDayStore.swift */; };
-		1A0000000000000000000089 /* LunarCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000068 /* LunarCalendar.swift */; };
-		1AD0000000000000000000A3 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000A1 /* Moon.swift */; };
 		1A0000000000000000000087 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000064 /* Assets.xcassets */; };
+		1A0000000000000000000089 /* LunarCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000068 /* LunarCalendar.swift */; };
 		1A0000000000000000000090 /* DDayWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000067 /* DDayWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1AD0000000000000000000A2 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000A1 /* Moon.swift */; };
+		1AD0000000000000000000A3 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000A1 /* Moon.swift */; };
+		1AD0000000000000000000B2 /* LegacyHome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000B1 /* LegacyHome.swift */; };
+		1AD0000000000000000000B4 /* LegacyDDayEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */; };
+		1AD0000000000000000000C2 /* LegacyDDayWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000C1 /* LegacyDDayWidgetViews.swift */; };
 		1AE000000000000000000011 /* DDayEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000001 /* DDayEntity.swift */; };
 		1AE000000000000000000012 /* DDayEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000001 /* DDayEntity.swift */; };
 		1AE000000000000000000013 /* DDayIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000002 /* DDayIntents.swift */; };
 		1AE000000000000000000014 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000003 /* Localizable.xcstrings */; };
 		1AE000000000000000000015 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000003 /* Localizable.xcstrings */; };
 		1AE000000000000000000016 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000004 /* AppShortcuts.xcstrings */; };
+		35F0EFDC1E26C03BE267546F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */; };
+		8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,15 +69,10 @@
 /* Begin PBXFileReference section */
 		1A0000000000000000000050 /* DDayCounterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayCounterApp.swift; sourceTree = "<group>"; };
 		1A0000000000000000000051 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		1AD0000000000000000000B1 /* LegacyHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyHome.swift; sourceTree = "<group>"; };
 		1A0000000000000000000052 /* DDayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayEditorView.swift; sourceTree = "<group>"; };
-		1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDDayEditorView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000053 /* DDayItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayItem.swift; sourceTree = "<group>"; };
 		1A0000000000000000000054 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		1A0000000000000000000055 /* DDayStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayStore.swift; sourceTree = "<group>"; };
-		1A0000000000000000000068 /* LunarCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunarCalendar.swift; sourceTree = "<group>"; };
-		1AD0000000000000000000A1 /* Moon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Moon.swift; sourceTree = "<group>"; };
-		1A0000000000000000000069 /* CalendarModeOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarModeOnboardingView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000056 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A0000000000000000000057 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		1A0000000000000000000058 /* DDayCounter.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DDayCounter.entitlements; sourceTree = "<group>"; };
@@ -84,16 +81,23 @@
 		1A0000000000000000000060 /* DDayWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayWidgetBundle.swift; sourceTree = "<group>"; };
 		1A0000000000000000000061 /* DDayProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayProvider.swift; sourceTree = "<group>"; };
 		1A0000000000000000000062 /* DDayWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayWidgetViews.swift; sourceTree = "<group>"; };
-		1AD0000000000000000000C1 /* LegacyDDayWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDDayWidgetViews.swift; sourceTree = "<group>"; };
 		1A0000000000000000000063 /* DDayConfigurationIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayConfigurationIntent.swift; sourceTree = "<group>"; };
 		1A0000000000000000000064 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A0000000000000000000065 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A0000000000000000000066 /* DDayWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DDayWidget.entitlements; sourceTree = "<group>"; };
 		1A0000000000000000000067 /* DDayWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DDayWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A0000000000000000000068 /* LunarCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LunarCalendar.swift; sourceTree = "<group>"; };
+		1A0000000000000000000069 /* CalendarModeOnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarModeOnboardingView.swift; sourceTree = "<group>"; };
+		1AD0000000000000000000A1 /* Moon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Moon.swift; sourceTree = "<group>"; };
+		1AD0000000000000000000B1 /* LegacyHome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyHome.swift; sourceTree = "<group>"; };
+		1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDDayEditorView.swift; sourceTree = "<group>"; };
+		1AD0000000000000000000C1 /* LegacyDDayWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyDDayWidgetViews.swift; sourceTree = "<group>"; };
 		1AE000000000000000000001 /* DDayEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayEntity.swift; sourceTree = "<group>"; };
 		1AE000000000000000000002 /* DDayIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayIntents.swift; sourceTree = "<group>"; };
 		1AE000000000000000000003 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		1AE000000000000000000004 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -145,6 +149,7 @@
 				1A0000000000000000000043 /* Preview Content */,
 				1A0000000000000000000058 /* DDayCounter.entitlements */,
 				1A0000000000000000000059 /* Info.plist */,
+				D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */,
 			);
 			path = DDayCounter;
 			sourceTree = "<group>";
@@ -174,14 +179,6 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
-		1AE000000000000000000005 /* Intents */ = {
-			isa = PBXGroup;
-			children = (
-				1AE000000000000000000002 /* DDayIntents.swift */,
-			);
-			path = Intents;
-			sourceTree = "<group>";
-		};
 		1A0000000000000000000043 /* Preview Content */ = {
 			isa = PBXGroup;
 			children = (
@@ -201,8 +198,17 @@
 				1A0000000000000000000064 /* Assets.xcassets */,
 				1A0000000000000000000065 /* Info.plist */,
 				1A0000000000000000000066 /* DDayWidget.entitlements */,
+				E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */,
 			);
 			path = DDayWidget;
+			sourceTree = "<group>";
+		};
+		1AE000000000000000000005 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				1AE000000000000000000002 /* DDayIntents.swift */,
+			);
+			path = Intents;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -291,6 +297,7 @@
 				1A0000000000000000000076 /* Assets.xcassets in Resources */,
 				1AE000000000000000000014 /* Localizable.xcstrings in Resources */,
 				1AE000000000000000000016 /* AppShortcuts.xcstrings in Resources */,
+				8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -300,6 +307,7 @@
 			files = (
 				1A0000000000000000000087 /* Assets.xcassets in Resources */,
 				1AE000000000000000000015 /* Localizable.xcstrings in Resources */,
+				35F0EFDC1E26C03BE267546F /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
