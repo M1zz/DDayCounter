@@ -5,12 +5,14 @@
 //  디데이 목록 메인 화면
 //
 
+import AppIntents
 import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject var store: DDayStore
     /// 열려 있는 편집 화면 (nil 이면 닫힘). 하나의 값으로 두어 시트가 늘 맞는 항목을 연다
     @State private var editor: EditorTarget?
+    @AppStorage(DDaySiri.tipKey) private var showsSiriTip = true
 
     var body: some View {
         ZStack {
@@ -63,6 +65,12 @@ struct ContentView: View {
     private var listContent: some View {
         let sorted = store.sortedByUpcoming
         return List {
+            // Siri 에게 오늘 음력을 물을 수 있다고 한 번 알린다 (디데이가 생긴 뒤라 첫 안내와 겹치지 않는다)
+            if showsSiriTip, !store.showsOnboarding {
+                SiriTipView(intent: TodayLunarDateIntent(), isVisible: $showsSiriTip)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+            }
             if let first = sorted.first {
                 row(first) { NearestDayView(item: first, isPinned: store.pinnedID == first.id) }
                     .listRowSeparator(.hidden, edges: .top)
@@ -75,6 +83,18 @@ struct ContentView: View {
                 .foregroundStyle(Night.starlight)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden, edges: .bottom)
+            // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Siri와 단축어")
+                    .font(.caption.weight(.bold))
+                DDaySiri.phraseList
+                    .font(.caption)
+                ShortcutsLink()
+                    .frame(maxWidth: .infinity)
+            }
+            .foregroundStyle(Night.starlight)
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
@@ -108,6 +128,25 @@ struct ContentView: View {
             } label: {
                 Label("삭제", systemImage: "trash")
             }
+        }
+    }
+}
+
+/// Siri · 단축어 소개. 설정 화면이 없어 두 목록(새 · 옛 화면) 맨 아래에 같은 말을 둔다.
+enum DDaySiri {
+    /// 첫 소개(SiriTipView)를 닫았는지
+    static let tipKey = "siriTip.todayLunar"
+
+    /// Siri 에게 할 수 있는 말 (→ DDayIntents.swift 의 DDayShortcuts 한국어 문구)
+    static let phrases: [LocalizedStringKey] = [
+        "“음력 계산기 오늘 음력 며칠이야”",
+        "“음력 계산기 디데이 며칠 남았어”",
+        "“음력 계산기에서 음력으로 바꿔줘”"
+    ]
+
+    static var phraseList: some View {
+        ForEach(phrases.indices, id: \.self) { index in
+            Label(phrases[index], systemImage: "waveform")
         }
     }
 }

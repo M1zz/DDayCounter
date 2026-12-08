@@ -8,12 +8,14 @@
 //  ⚠️ 옛 화면 — 새 디자인(그날 뜨는 달)을 모두에게 내는 배포에서 이 파일을 지운다.
 //
 
+import AppIntents
 import SwiftUI
 
 struct LegacyContentView: View {
     @EnvironmentObject var store: DDayStore
     /// 열려 있는 편집 화면 (nil 이면 닫힘). 하나의 값으로 두어 시트가 늘 맞는 항목을 연다
     @State private var editor: EditorTarget?
+    @AppStorage(DDaySiri.tipKey) private var showsSiriTip = true
 
     var body: some View {
         NavigationStack {
@@ -52,6 +54,14 @@ struct LegacyContentView: View {
 
     private var listContent: some View {
         List {
+            // Siri 에게 오늘 음력을 물을 수 있다고 한 번 알린다 (디데이가 생긴 뒤라 첫 안내와 겹치지 않는다)
+            if showsSiriTip, !store.showsOnboarding {
+                Section {
+                    SiriTipView(intent: TodayLunarDateIntent(), isVisible: $showsSiriTip)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+            }
             Section {
                 ForEach(store.sortedByUpcoming) { item in
                     Button {
@@ -80,6 +90,17 @@ struct LegacyContentView: View {
             } footer: {
                 Text("행을 왼쪽으로 밀어 위젯에 고정할 디데이를 선택할 수 있어요. 📌 표시가 위젯에 나타납니다.")
                     .font(.caption)
+            }
+            // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
+            Section {
+                DDaySiri.phraseList
+                ShortcutsLink()
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
+            } header: {
+                Text("Siri와 단축어")
+            } footer: {
+                Text("앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요.")
             }
         }
         .listStyle(.insetGrouped)
