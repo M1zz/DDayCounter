@@ -40,6 +40,9 @@
 		1AE000000000000000000016 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000004 /* AppShortcuts.xcstrings */; };
 		35F0EFDC1E26C03BE267546F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */; };
 		8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */; };
+		1AF000000000000000000011 /* DDayCounterSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF000000000000000000001 /* DDayCounterSpec.swift */; };
+		1AF000000000000000000012 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF000000000000000000002 /* SupportView.swift */; };
+		1AF000000000000000000013 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AF000000000000000000021 /* LeeoKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -98,6 +101,8 @@
 		1AE000000000000000000004 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1AF000000000000000000001 /* DDayCounterSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayCounterSpec.swift; sourceTree = "<group>"; };
+		1AF000000000000000000002 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -105,6 +110,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1AF000000000000000000013 /* LeeoKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -140,6 +146,7 @@
 			isa = PBXGroup;
 			children = (
 				1A0000000000000000000050 /* DDayCounterApp.swift */,
+				1AF000000000000000000001 /* DDayCounterSpec.swift */,
 				1A0000000000000000000041 /* Views */,
 				1A0000000000000000000042 /* Shared */,
 				1AE000000000000000000005 /* Intents */,
@@ -162,6 +169,7 @@
 				1A0000000000000000000052 /* DDayEditorView.swift */,
 				1AD0000000000000000000B3 /* LegacyDDayEditorView.swift */,
 				1A0000000000000000000069 /* CalendarModeOnboardingView.swift */,
+				1AF000000000000000000002 /* SupportView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -229,6 +237,9 @@
 				1A00000000000000000000B0 /* PBXTargetDependency */,
 			);
 			name = DDayCounter;
+			packageProductDependencies = (
+				1AF000000000000000000021 /* LeeoKit */,
+			);
 			productName = DDayCounter;
 			productReference = 1A000000000000000000005A /* DDayCounter.app */;
 			productType = "com.apple.product-type.application";
@@ -278,6 +289,9 @@
 				ko,
 			);
 			mainGroup = 1A0000000000000000000003;
+			packageReferences = (
+				1AF000000000000000000020 /* XCRemoteSwiftPackageReference "LeeoKit" */,
+			);
 			productRefGroup = 1A0000000000000000000004 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -323,6 +337,8 @@
 				1A0000000000000000000072 /* DDayEditorView.swift in Sources */,
 				1AD0000000000000000000B4 /* LegacyDDayEditorView.swift in Sources */,
 				1A0000000000000000000070 /* DDayCounterApp.swift in Sources */,
+				1AF000000000000000000011 /* DDayCounterSpec.swift in Sources */,
+				1AF000000000000000000012 /* SupportView.swift in Sources */,
 				1A0000000000000000000073 /* DDayItem.swift in Sources */,
 				1A0000000000000000000074 /* Color+Hex.swift in Sources */,
 				1A0000000000000000000075 /* DDayStore.swift in Sources */,
@@ -586,6 +602,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1AF000000000000000000020 /* XCRemoteSwiftPackageReference "LeeoKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.69.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1AF000000000000000000021 /* LeeoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1AF000000000000000000020 /* XCRemoteSwiftPackageReference "LeeoKit" */;
+			productName = LeeoKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1A0000000000000000000001 /* Project object */;
 }

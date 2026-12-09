@@ -5,6 +5,7 @@
 //  앱 진입점
 //
 
+import LeeoKit
 import SwiftUI
 import WidgetKit
 
@@ -13,6 +14,12 @@ struct DDayCounterApp: App {
     @StateObject private var store = DDayStore.shared
     /// 새 화면(그날 뜨는 달) 미리 써 보기. 기본은 쓰던 화면이다
     @AppStorage(NewDesign.key, store: NewDesign.defaults) private var newDesign = false
+
+    init() {
+        // 백업 금고 · 사용량 기록 · 분석 싱크 · 크래시 진단 · 사용현황 스냅샷. 전부 실패해도 앱은 그대로 돈다.
+        // 금고가 예약된 복원을 적용해야 하므로 저장소를 열기 전에 켠다(@StateObject 는 화면이 뜰 때 만들어진다).
+        LeeoKit.bootstrap(DDayCounterSpec.self)
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -38,6 +45,14 @@ struct DDayCounterApp: App {
             .onChange(of: newDesign) { _ in WidgetCenter.shared.reloadAllTimelines() }
             // Siri · Spotlight 가 디데이 이름을 알아듣게 색인 (바뀔 때마다)
             .task(id: store.items) { await DDaySpotlight.reindex(store.items) }
+            // 디데이를 하나 넣었다(편집기 · 첫 안내 어디서든) — 리뷰를 물어도 되는 때의 근거 (LeeoKit)
+            .onChange(of: store.items.count) { old, new in
+                if new > old { LeeoEngagement.shared.registerSignificantEvent() }
+            }
+            // 감사 · 축하 · 새 버전 안내 (LeeoKit)
+            .leeoCelebrations(appName: DDayCounterSpec.displayName)
+            // 디데이를 넣어 본 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)
+            .leeoSatisfactionCheck(DDayCounterSpec.self)
         }
     }
 

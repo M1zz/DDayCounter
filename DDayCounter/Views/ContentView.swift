@@ -47,6 +47,11 @@ struct ContentView: View {
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(Night.starlight)
             Spacer()
+            SupportButton()
+                .font(.title3)
+                .foregroundStyle(Night.starlight)
+                .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
             Button {
                 editor = .new
             } label: {

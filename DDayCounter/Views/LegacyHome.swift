@@ -28,6 +28,9 @@ struct LegacyContentView: View {
             }
             .navigationTitle("디데이")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    SupportButton()
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         editor = .new
