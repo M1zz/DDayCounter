@@ -67,18 +67,20 @@ final class DDayStore: ObservableObject {
         func solar(_ y: Int, _ m: Int, _ d: Int) -> Date {
             Calendar.current.date(from: DateComponents(year: y, month: m, day: d)) ?? Date()
         }
-        let mom = DDayItem(title: "엄마 생신", date: lunar(1962, 11, 3), colorHex: "#FF6B6B", symbol: "🎂",
-                           repeatsYearly: true, isLunar: true, relation: "엄마")
+        // 화면 언어대로 (한국어 · 영어 스크린샷)
+        func t(_ ko: String, _ en: String) -> String { AppLocale.isKorean ? ko : en }
+        let mom = DDayItem(title: t("엄마 생신", "Mom's Birthday"), date: lunar(1962, 11, 3), colorHex: "#FF6B6B", symbol: "🎂",
+                           repeatsYearly: true, isLunar: true, relation: t("엄마", "Mom"))
         items = [
             mom,
-            DDayItem(title: "할아버지 제사", date: lunar(2015, 12, 20), colorHex: "#7950F2", symbol: "🕯️",
-                     repeatsYearly: true, isLunar: true, relation: "할아버지"),
-            DDayItem(title: "아빠 생신", date: lunar(1959, 2, 14), colorHex: "#4C6EF5", symbol: "🎁",
-                     repeatsYearly: true, isLunar: true, relation: "아빠"),
-            DDayItem(title: "결혼기념일", date: solar(2019, 4, 27), colorHex: "#F59F00", symbol: "💍",
-                     repeatsYearly: true, relation: "아내"),
-            DDayItem(title: "할머니 생신", date: lunar(1938, 8, 9), colorHex: "#12B886", symbol: "🌸",
-                     repeatsYearly: true, isLunar: true, relation: "할머니")
+            DDayItem(title: t("할아버지 제사", "Grandpa's Memorial"), date: lunar(2015, 12, 20), colorHex: "#7950F2", symbol: "🕯️",
+                     repeatsYearly: true, isLunar: true, relation: t("할아버지", "Grandpa")),
+            DDayItem(title: t("아빠 생신", "Dad's Birthday"), date: lunar(1959, 2, 14), colorHex: "#4C6EF5", symbol: "🎁",
+                     repeatsYearly: true, isLunar: true, relation: t("아빠", "Dad")),
+            DDayItem(title: t("결혼기념일", "Wedding Anniversary"), date: solar(2019, 4, 27), colorHex: "#F59F00", symbol: "💍",
+                     repeatsYearly: true, relation: t("아내", "Wife")),
+            DDayItem(title: t("할머니 생신", "Grandma's Birthday"), date: lunar(1938, 8, 9), colorHex: "#12B886", symbol: "🌸",
+                     repeatsYearly: true, isLunar: true, relation: t("할머니", "Grandma"))
         ]
         pinnedID = mom.id
         calendarMode = .lunar

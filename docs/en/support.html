@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lunar Calculator Support</title>
+<link rel="alternate" hreflang="ko" href="https://m1zz.github.io/DDayCounter/support.html">
+<link rel="alternate" hreflang="en" href="https://m1zz.github.io/DDayCounter/en/support.html">
+<link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/DDayCounter/support.html">
+<style>
+  :root {
+    --bg1: #6d8bff; --bg2: #4c6ef5; --bg3: #2a2168;
+    --card: rgba(255,255,255,0.96); --text: #1e2340; --muted: #5b6180;
+    --accent: #4c6ef5; --line: rgba(0,0,0,0.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --card: rgba(28,30,52,0.96); --text: #e9ebf5; --muted: #a4a9c6; --line: rgba(255,255,255,0.10); }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+    background-attachment: fixed; color: var(--text); min-height: 100vh;
+    -webkit-font-smoothing: antialiased; line-height: 1.7;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; margin-bottom: 28px; }
+  .brand .moon { font-size: 34px; }
+  .brand h1 { font-size: 22px; margin: 0; font-weight: 700; }
+  .card { background: var(--card); border-radius: 22px; padding: 34px 30px;
+    box-shadow: 0 20px 50px rgba(20,20,60,0.28); margin-bottom: 22px; }
+  h2.title { margin: 0 0 6px; font-size: 26px; }
+  .sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+  h3 { margin: 26px 0 8px; font-size: 18px; }
+  p, li { color: var(--text); font-size: 16px; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  .faq { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; }
+  .q { font-weight: 700; margin: 18px 0 4px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .contact { display: inline-block; background: var(--accent); color: #fff !important;
+    padding: 12px 22px; border-radius: 12px; font-weight: 600; margin-top: 10px; }
+  .contact:hover { text-decoration: none; opacity: 0.92; }
+  .foot { color: rgba(255,255,255,0.85); text-align: center; margin-top: 26px; font-size: 14px; }
+  .foot a { color: #fff; text-decoration: underline; }
+</style>
+<style>
+  .lang { position: absolute; top: 18px; right: 20px; font-size: 14px; }
+  .lang a { color: #fff; text-decoration: none; opacity: 0.9; }
+  .lang a:hover { text-decoration: underline; }
+  .lang .on { color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="lang"><a href="../support.html" hreflang="ko" lang="ko">한국어</a> · <span class="on">English</span></div>
+  <div class="wrap">
+    <div class="brand"><span class="moon">🌙</span><h1>Lunar Calculator</h1></div>
+
+    <div class="card">
+      <h2 class="title">Support</h2>
+      <div class="sub">Have a question or need help with Lunar Calculator?</div>
+
+      <p><strong>Lunar Calculator</strong> counts down the days to the dates you keep on the <strong>lunar or solar calendar</strong>,
+      such as lunar birthdays, memorial days and anniversaries, and shows them on Home Screen and Lock Screen widgets.</p>
+
+      <h3>Features</h3>
+      <ul>
+        <li>Add dates on the lunar or solar calendar. Yearly lunar dates are converted to this year's solar date automatically.</li>
+        <li>Leap months are supported. If a year has no matching leap month, the regular month is used.</li>
+        <li>Count down to a date (D-day) or count the days since it started</li>
+        <li>Note whose day it is, such as Mom or Dad</li>
+        <li>Home Screen widgets (small, medium) and Lock Screen widgets (circular, rectangular, inline)</li>
+        <li>Ask Siri how many days are left, or what today's lunar date is</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">FAQ</h3>
+      <div class="faq">
+        <div class="q">How do I enter a lunar date?</div>
+        <p>On the add screen, choose <strong>Lunar</strong>. You can then pick the lunar year, month and day, including leap months.
+        The matching solar date appears right away.</p>
+
+        <div class="q">Does a lunar birthday update every year?</div>
+        <p>Yes. Turn on <strong>Every Year</strong> for the date, and the app finds the solar date of the same lunar date each year.
+        Once the day has passed, it moves on to next year's date.</p>
+
+        <div class="q">How do I choose the date shown on the widget?</div>
+        <p>Swipe a row to the right in the list to <strong>pin</strong> it, or touch and hold the widget on your Home Screen
+        and choose the date under <strong>Edit Widget</strong>.</p>
+
+        <div class="q">The widget number isn't updating.</div>
+        <p>Widgets update automatically at midnight. To refresh right away, open the app once,
+        or remove the widget and add it again.</p>
+
+        <div class="q">Is my data safe?</div>
+        <p>Your dates are stored on your device and backed up only to your own iCloud. No one else, including the developer, can see them.
+        For details, see the <a href="privacy.html">Privacy Policy</a>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Contact Us</h3>
+      <p>For bug reports, feature ideas or anything else, send feedback from the app's Support screen or email us. We'll get back to you as soon as we can.</p>
+      <a class="contact" href="mailto:mizzking75@gmail.com?subject=%5BLunar%20Calculator%5D%20Support">✉️ mizzking75@gmail.com</a>
+    </div>
+
+    <div class="foot"><a href="./">← Lunar Calculator home</a> · <a href="privacy.html">Privacy Policy</a></div>
+  </div>
+</body>
+</html>

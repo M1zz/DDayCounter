@@ -15,13 +15,6 @@ enum CalendarMode: String, Codable, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var title: String {
-        switch self {
-        case .solar: return "양력"
-        case .lunar: return "음력"
-        }
-    }
-
     var isLunar: Bool { self == .lunar }
 }
 
@@ -91,15 +84,40 @@ enum KoreanLunar {
         return c.month == month && c.isLeap
     }
 
-    /// 양력 날짜를 "음력 O월 O일" 형태의 문자열로 변환 (윤달이면 "윤" 접두)
-    static func lunarString(from date: Date, includeYear: Bool = false) -> String {
-        let comps = chinese.dateComponents([.year, .month, .day], from: date)
-        let month = comps.month ?? 0
-        let day = comps.day ?? 0
-        let leap = (comps.isLeapMonth ?? false) ? "윤" : ""
-        if includeYear {
-            return "음력 \(comps.year ?? 0)년 \(leap)\(month)월 \(day)일"
-        }
-        return "음력 \(leap)\(month)월 \(day)일"
+    /// 양력 날짜를 "음력 O월 O일" 형태의 문자열로 변환 (윤달이면 "음력 윤O월 O일", 영어는 "Lunar 11/3")
+    static func lunarString(from date: Date) -> String {
+        let c = components(from: date)
+        return c.isLeap
+            ? String(localized: "Lunar leap \(c.month)/\(c.day)", comment: "Lunar date in a leap month, e.g. 음력 윤4월 18일")
+            : String(localized: "Lunar \(c.month)/\(c.day)", comment: "Lunar date, e.g. 음력 10월 18일")
+    }
+}
+
+/// 화면 말의 언어. 앱에 있는 말은 한국어 · 영어 둘이라, 한국어 기기가 아니면 영어로 뜬다.
+/// 한국어 날짜 꼴은 예전 그대로 두고, 영어만 그 지역 순서(템플릿)로 쓴다.
+enum AppLocale {
+    static var isKorean: Bool { Bundle.main.preferredLocalizations.first == "ko" }
+
+    /// 날짜 고르개 · 날짜 글에 쓰는 로케일 (영어는 기기 지역의 영어 — 미국이면 en_US)
+    static var locale: Locale {
+        isKorean ? Locale(identifier: "ko_KR")
+                 : Locale(identifier: "en_\(Locale.current.region?.identifier ?? "US")")
+    }
+
+    /// 한국어는 `ko` 꼴 그대로, 영어는 `en` 템플릿 (예: "yMMMdEEE" → "Thu, Nov 19, 2026")
+    static func string(_ date: Date, ko: String, en template: String) -> String {
+        let f = DateFormatter()
+        f.locale = locale
+        if isKorean { f.dateFormat = ko } else { f.setLocalizedDateFormatFromTemplate(template) }
+        return f.string(from: date)
+    }
+
+    /// 몇 번째 (한국어 "65번째", 영어 "65th")
+    static func ordinal(_ n: Int) -> String {
+        if isKorean { return "\(n)번째" }
+        let f = NumberFormatter()
+        f.locale = locale
+        f.numberStyle = .ordinal
+        return f.string(from: NSNumber(value: n)) ?? "\(n)"
     }
 }

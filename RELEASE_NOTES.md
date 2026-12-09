@@ -1,5 +1,21 @@
 # 음력 계산기 릴리즈 노트
 
+## 2026.50.2
+
+### 앱스토어 (한국어)
+
+이제 영어로도 쓸 수 있어요
+앱 안에서 바로 의견을 보낼 수 있어요
+디데이 기록을 내 iCloud에 매일 백업해요
+지난 백업으로 언제든 되돌릴 수 있어요
+
+### 앱스토어 (en-US)
+
+Now available in English
+Send feedback right from the app
+Your dates are backed up to iCloud daily
+Restore an earlier backup anytime
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어)

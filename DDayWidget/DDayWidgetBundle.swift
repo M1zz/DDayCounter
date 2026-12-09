@@ -26,8 +26,8 @@ struct DDayHomeWidget: Widget {
                                provider: DDayProvider()) { entry in
             DDayWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("디데이")
-        .description("중요한 날까지 남은 일수를 홈 화면에서 확인하세요.")
+        .configurationDisplayName("Countdown")
+        .description("See the days left until the dates that matter, right on your Home Screen.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -42,8 +42,8 @@ struct DDayLockWidget: Widget {
                                provider: DDayProvider()) { entry in
             DDayWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("디데이 (잠금화면)")
-        .description("잠금 화면에서 디데이를 확인하세요.")
+        .configurationDisplayName("Countdown (Lock Screen)")
+        .description("See your countdown on the Lock Screen.")
         .supportedFamilies([.accessoryCircular, .accessoryRectangular, .accessoryInline])
     }
 }

@@ -58,13 +58,13 @@ struct DDayCounterApp: App {
 
     /// 화면 맨 아래 한 줄 — 새 화면을 켜 보거나 쓰던 화면으로 돌아간다
     private var designSwitch: some View {
-        Button(newDesign ? "예전 화면으로 돌아가기" : "새 화면 미리 써 보기") {
+        Button(newDesign ? LocalizedStringKey("Back to the Classic Look") : "Try the New Look") {
             newDesign.toggle()
         }
         .font(.footnote.weight(.semibold))
         .foregroundStyle(newDesign ? Night.starlight : Color("LegacyAccent"))
         .frame(maxWidth: .infinity, minHeight: 44)
         .background(newDesign ? Night.sky : Color(.systemGroupedBackground))
-        .accessibilityHint(newDesign ? "새로 바뀌기 전 화면을 다시 봅니다" : "달 모양으로 새로 짠 화면을 먼저 봅니다. 언제든 되돌릴 수 있어요")
+        .accessibilityHint(newDesign ? LocalizedStringKey("Shows the screens from before the redesign") : "Previews the redesigned moon-themed screens. You can switch back anytime")
     }
 }

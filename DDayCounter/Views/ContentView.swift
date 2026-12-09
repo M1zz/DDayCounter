@@ -43,7 +43,7 @@ struct ContentView: View {
     /// 맨 위 한 줄: 오늘의 음력 날짜와 날 넣기
     private var header: some View {
         HStack {
-            Text("오늘 · \(KoreanLunar.lunarString(from: Date()))")
+            Text("Today · \(KoreanLunar.lunarString(from: Date()))")
                 .font(.subheadline.weight(.bold))
                 .foregroundStyle(Night.starlight)
             Spacer()
@@ -61,7 +61,7 @@ struct ContentView: View {
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
-            .accessibilityLabel("디데이 추가")
+            .accessibilityLabel("Add a Date")
         }
         .padding(.leading, 20)
         .padding(.trailing, 8)
@@ -83,14 +83,14 @@ struct ContentView: View {
             ForEach(sorted.dropFirst()) { item in
                 row(item) { DDayRow(item: item, isPinned: store.pinnedID == item.id) }
             }
-            Text("줄을 오른쪽으로 밀면 위젯에 고정하고, 왼쪽으로 밀면 지웁니다.")
+            Text("Swipe a row right to pin it to the widget, or left to delete it.")
                 .font(.caption)
                 .foregroundStyle(Night.starlight)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden, edges: .bottom)
             // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
             VStack(alignment: .leading, spacing: 8) {
-                Text("Siri와 단축어")
+                Text("Siri & Shortcuts")
                     .font(.caption.weight(.bold))
                 DDaySiri.phraseList
                     .font(.caption)
@@ -114,8 +114,8 @@ struct ContentView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(item.spokenSummary() + (store.pinnedID == item.id ? ", 위젯에 고정됨" : ""))
-        .accessibilityHint("눌러서 고치기")
+        .accessibilityLabel(item.spokenSummary() + (store.pinnedID == item.id ? String(localized: ", pinned to the widget") : ""))
+        .accessibilityHint("Tap to edit")
         .listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
         .listRowBackground(Color.clear)
         .listRowSeparatorTint(Night.hairline)
@@ -123,7 +123,7 @@ struct ContentView: View {
             Button {
                 store.pinnedID = item.id
             } label: {
-                Label("위젯 고정", systemImage: "pin.fill")
+                Label("Pin to Widget", systemImage: "pin.fill")
             }
             .tint(Night.moonShade)
         }
@@ -131,7 +131,7 @@ struct ContentView: View {
             Button(role: .destructive) {
                 store.delete(item)
             } label: {
-                Label("삭제", systemImage: "trash")
+                Label("Delete", systemImage: "trash")
             }
         }
     }
@@ -142,11 +142,11 @@ enum DDaySiri {
     /// 첫 소개(SiriTipView)를 닫았는지
     static let tipKey = "siriTip.todayLunar"
 
-    /// Siri 에게 할 수 있는 말 (→ DDayIntents.swift 의 DDayShortcuts 한국어 문구)
+    /// Siri 에게 할 수 있는 말 (→ DDayIntents.swift 의 DDayShortcuts 문구, 앱 이름은 InfoPlist.xcstrings 의 언어별 이름)
     static let phrases: [LocalizedStringKey] = [
-        "“음력 계산기 오늘 음력 며칠이야”",
-        "“음력 계산기 디데이 며칠 남았어”",
-        "“음력 계산기에서 음력으로 바꿔줘”"
+        "“What's today's lunar date in Lunar Calc”",
+        "“How many days are left in Lunar Calc”",
+        "“Convert a date to lunar in Lunar Calc”"
     ]
 
     static var phraseList: some View {
@@ -210,7 +210,7 @@ struct NearestDayView: View {
         VStack(spacing: 4) {
             MoonView(lunarDay: item.moonDay(), size: 96)
                 .padding(.bottom, 8)
-            Text(item.moonDay().map(MoonName.phrase(lunarDay:)) ?? "양력으로 세는 날")
+            Text(item.moonDay().map(MoonName.phrase(lunarDay:)) ?? String(localized: "Counted on the solar calendar"))
                 .font(.footnote.weight(.heavy))
                 .kerning(1)
                 .foregroundStyle(item.isLunar ? Night.moon : Night.starlight)
@@ -239,10 +239,7 @@ struct NearestDayView: View {
 
     /// 예: "음력 11월 3일 → 2026년 12월 11일 금요일"
     private var longDateLine: String {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "ko_KR")
-        f.dateFormat = "yyyy년 M월 d일 EEEE"
-        let solar = f.string(from: item.effectiveDate())
+        let solar = AppLocale.string(item.effectiveDate(), ko: "yyyy년 M월 d일 EEEE", en: "yMMMMdEEEE")
         if let lunar = item.lunarText() { return "\(lunar) → \(solar)" }
         return solar
     }
@@ -314,15 +311,15 @@ struct EmptyStateView: View {
     var body: some View {
         VStack(spacing: 14) {
             MoonView(lunarDay: 3, size: 96)
-            Text("아직 넣은 날이 없어요")
+            Text("No dates yet")
                 .font(.title3.bold())
                 .foregroundStyle(.white)
-            Text("음력 생신과 제사를 넣어 두면\n올해 양력으로 언제인지 알려 드려요.")
+            Text("Add lunar birthdays and memorial days\nto see when they fall this year.")
                 .font(.subheadline)
                 .foregroundStyle(Night.starlight)
                 .multilineTextAlignment(.center)
             Button(action: onAdd) {
-                Text("디데이 추가하기")
+                Text("Add a Date")
                     .font(.headline)
                     .foregroundStyle(Night.sky)
                     .padding(.horizontal, 28)

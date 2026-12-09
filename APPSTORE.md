@@ -64,6 +64,70 @@ https://m1zz.github.io/DDayCounter/privacy.html
 
 https://m1zz.github.io/DDayCounter/
 
+## English (en-US)
+
+### 이름
+
+Lunar Calculator: Countdown
+
+### 부제
+
+Birthday & Holiday Converter
+
+### 프로모션 텍스트
+
+Enter a lunar birthday or memorial day once. We find this year's solar date, count down the days, and roll over to next year as soon as the day passes.
+
+### 설명
+
+Count down to lunar birthdays, memorial days and holidays.
+Enter a date on the lunar calendar once, and the app finds its solar date every year for you.
+
+Many families celebrate a parent's or grandparent's birthday, or honor an ancestor's memorial day, on the lunar calendar. Because the solar date moves every year, you end up looking it up again and again. Lunar Calculator remembers the lunar month and day and tells you when it falls this year and next year.
+
+It rolls over to next year
+A yearly date moves on to next year's date as soon as it passes, so you always see the days left.
+On the day itself, it tells you the day is today.
+
+Lunar and solar side by side
+Every date shows its lunar date next to this year's solar date.
+Leap months are supported, and when a year has no matching leap month, the regular month is used.
+You can count solar dates in the same list too.
+
+Note whose day it is
+Add a label such as Mom, Dad, Grandma or a friend, and it appears in the list and on widgets.
+Enter the year of birth, and you'll see which birthday is coming up, like the 65th.
+
+Home Screen and Lock Screen widgets
+See the nearest date, or one you pin, right on your Home Screen and Lock Screen.
+The days left update on their own after midnight.
+
+Ask Siri
+Ask Siri how many days are left until a date, or what today's lunar date is, without opening the app.
+
+Great for
+Keeping track of your parents' lunar birthdays
+Knowing memorial and ancestor days ahead of time
+Counting down to Lunar New Year, Chuseok, Tet, birthdays and anniversaries in one place
+
+No sign-up and no ads. Your dates stay on your device and in your own iCloud backup.
+
+### 키워드
+
+calendar,chinese,korean,vietnamese,amlich,new,year,tet,chuseok,memorial,anniversary,days,date,moon
+
+### 지원 URL
+
+https://m1zz.github.io/DDayCounter/en/support.html
+
+### 개인정보처리방침 URL
+
+https://m1zz.github.io/DDayCounter/en/privacy.html
+
+### 마케팅 URL
+
+https://m1zz.github.io/DDayCounter/en/
+
 ## 연령 등급
 
 <!-- 내용 문항이 전부 '해당 없음' 인 앱이면 아래 줄의 주석을 풀어라.
@@ -92,13 +156,13 @@ No login, account, setup or sample files are needed.
 On first launch, choose the default calendar (Solar or Lunar).
 Tap + to add a date: enter a title, choose Lunar or Solar, pick the date (a leap month can be selected for lunar dates), optionally add a relation such as Mom or Dad, and turn on Repeat yearly. Tap Save.
 The list shows the lunar date, this year's solar date and the D-day count. Tap a row to edit it. Swipe a row to pin it to the widget or delete it.
-Widgets: long-press the Home Screen or Lock Screen, add the app's D-Day widget (named "디데이"), and long-press the widget to choose which date it shows.
+Widgets: long-press the Home Screen or Lock Screen, add the app's widget (named "Countdown" in English, "디데이" in Korean), and long-press the widget to choose which date it shows.
 
 4. External services
-None. The app makes no network requests and uses no third-party SDKs, analytics, advertising, authentication, payment or AI services. Lunar to solar conversion uses the system Chinese calendar in Apple's Foundation framework. All data is stored only on the device (shared with the widget through an App Group).
+No third-party services. The app uses no third-party SDKs, advertising, authentication, payment or AI services. Lunar to solar conversion uses the system Chinese calendar in Apple's Foundation framework. The dates the user enters are stored on the device (shared with the widget through an App Group) and backed up once a day to the user's own private iCloud database. Anonymous usage counts, crash diagnostics (MetricKit) and feedback the user chooses to send go to the developer through Apple CloudKit; no names, Apple Account or device identifiers are attached, and no date titles are sent.
 
 5. Regional differences
-None. The app works the same in every region. The interface is in Korean.
+None. The app works the same in every region. The interface is in English, and in Korean on devices set to Korean.
 
 6. Regulated industry or third-party material
 Not applicable. The app is not in a regulated industry and contains no protected third-party material.

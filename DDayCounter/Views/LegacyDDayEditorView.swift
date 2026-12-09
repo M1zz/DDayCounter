@@ -68,10 +68,10 @@ struct LegacyDDayEditorView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("제목 (예: 수능, 우리 기념일)", text: $title)
-                    Picker("달력", selection: $isLunar) {
-                        Text("양력").tag(false)
-                        Text("음력").tag(true)
+                    TextField("Title (e.g. Exam Day, Our Anniversary)", text: $title)
+                    Picker("Calendar", selection: $isLunar) {
+                        Text("Solar").tag(false)
+                        Text("Lunar").tag(true)
                     }
                     .pickerStyle(.segmented)
                     .onChange(of: isLunar) { _, nowLunar in
@@ -81,18 +81,18 @@ struct LegacyDDayEditorView: View {
                     if isLunar {
                         lunarDatePickers
                     } else {
-                        DatePicker("날짜", selection: $date, displayedComponents: .date)
-                            .environment(\.locale, Locale(identifier: "ko_KR"))
+                        DatePicker("Date", selection: $date, displayedComponents: .date)
+                            .environment(\.locale, AppLocale.locale)
                     }
 
-                    Toggle("매년 반복 (생일·기념일)", isOn: $repeatsYearly)
+                    Toggle("Repeat Yearly (birthdays, anniversaries)", isOn: $repeatsYearly)
 
                     nextOccurrenceRow
                 } header: {
-                    Text("정보")
+                    Text("Details")
                 } footer: {
                     if isLunar {
-                        Text("음력 날짜로 저장돼요.\n매년 반복을 켜면 매해 같은 음력 날짜에 맞춰\n자동으로 계산돼요. (양력 날짜는 매년 달라져요)")
+                        Text("Saved as a lunar date.\nWith Repeat Yearly on, it follows the same lunar date\nevery year. (The solar date changes each year.)")
                             .fixedSize(horizontal: false, vertical: true)
                             .lineSpacing(3)
                     }
@@ -100,8 +100,8 @@ struct LegacyDDayEditorView: View {
 
                 relationSection
 
-                Section("카운트 방식") {
-                    Picker("방식", selection: $style) {
+                Section("Count Style") {
+                    Picker("Style", selection: $style) {
                         ForEach(DDayCountStyle.allCases) { s in
                             Text(s.title).tag(s)
                         }
@@ -114,7 +114,7 @@ struct LegacyDDayEditorView: View {
                         .padding(.vertical, 4)
                 }
 
-                Section("아이콘") {
+                Section("Icon") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(DDayPalette.symbols, id: \.self) { s in
@@ -138,7 +138,7 @@ struct LegacyDDayEditorView: View {
                     }
                 }
 
-                Section("색상") {
+                Section("Color") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(DDayPalette.colors, id: \.self) { hex in
@@ -157,9 +157,9 @@ struct LegacyDDayEditorView: View {
                 }
 
                 Section {
-                    Toggle("위젯에 이 디데이 고정", isOn: $pinToWidget)
+                    Toggle("Pin This Date to the Widget", isOn: $pinToWidget)
                 } footer: {
-                    Text("켜면 홈·잠금 화면 위젯의 기본 표시가 이 디데이로 설정됩니다.")
+                    Text("When on, Home and Lock Screen widgets show this date by default.")
                 }
 
                 if isEditing {
@@ -168,20 +168,20 @@ struct LegacyDDayEditorView: View {
                             if let item { store.delete(item) }
                             dismiss()
                         } label: {
-                            Label("삭제", systemImage: "trash")
+                            Label("Delete", systemImage: "trash")
                                 .frame(maxWidth: .infinity, alignment: .center)
                         }
                     }
                 }
             }
-            .navigationTitle(isEditing ? "디데이 편집" : "디데이 추가")
+            .navigationTitle(isEditing ? LocalizedStringKey("Edit Date") : "Add a Date")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("취소") { dismiss() }
+                    Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("저장") { save() }
+                    Button("Save") { save() }
                         .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
@@ -215,7 +215,7 @@ struct LegacyDDayEditorView: View {
             .padding(.vertical, 2)
             .accessibilityElement(children: .combine)
         } else if preview.dayDifference() < 0 {
-            Text("지난 날짜예요. 생일이라면 매년 반복을 켜면 다음 생일을 알려드려요.")
+            Text("This date has passed. If it's a birthday, turn on Repeat Yearly to see the next one.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -223,14 +223,15 @@ struct LegacyDDayEditorView: View {
 
     private var nextOccurrenceLabel: String {
         let t = title
-        return (t.contains("생일") || t.contains("생신")) ? "다음 생일" : "다음 돌아오는 날"
+        let isBirthday = t.contains("생일") || t.contains("생신") || t.localizedCaseInsensitiveContains("birthday")
+        return isBirthday ? String(localized: "Next Birthday") : String(localized: "Next Occurrence")
     }
 
     /// 예: "음력 3월 5일 · 67번째"
     private func nextOccurrenceDetail(_ preview: DDayItem) -> String? {
         var parts: [String] = []
         if let lunar = preview.lunarText() { parts.append(lunar) }
-        if let n = preview.nextAnniversaryCount() { parts.append("\(n)번째") }
+        if let n = preview.nextAnniversaryCount() { parts.append(AppLocale.ordinal(n)) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
@@ -238,7 +239,7 @@ struct LegacyDDayEditorView: View {
 
     private var relationSection: some View {
         Section {
-            TextField("직접 입력 (예: 엄마, 친구)", text: $relation)
+            TextField("Type your own (e.g. Mom, Friend)", text: $relation)
             ForEach(DDayRelation.groups) { group in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(group.title)
@@ -255,9 +256,9 @@ struct LegacyDDayEditorView: View {
                 }
             }
         } header: {
-            Text("관계")
+            Text("Relationship")
         } footer: {
-            Text("누구와 관련된 날인지 적어두면 목록과 위젯에 함께 표시돼요. 비워두면 표시하지 않아요.")
+            Text("Note whose day it is and it shows in the list and on widgets. Leave it blank to hide it.")
         }
     }
 
@@ -284,16 +285,16 @@ struct LegacyDDayEditorView: View {
 
     @ViewBuilder
     private var lunarDatePickers: some View {
-        Picker("음력 연도", selection: $lunarYear) {
+        Picker("Lunar Year", selection: $lunarYear) {
             ForEach(lunarYearRange, id: \.self) { y in
-                Text("\(String(y))년").tag(y)
+                Text("Year \(String(y))").tag(y)
             }
         }
         .onChange(of: lunarYear) { _, _ in recomputeDateFromLunar() }
 
-        Picker("음력 월", selection: $lunarMonth) {
+        Picker("Lunar Month", selection: $lunarMonth) {
             ForEach(1...12, id: \.self) { m in
-                Text("\(m)월").tag(m)
+                Text("Month \(m)").tag(m)
             }
         }
         .onChange(of: lunarMonth) { _, _ in
@@ -304,20 +305,20 @@ struct LegacyDDayEditorView: View {
             recomputeDateFromLunar()
         }
 
-        Picker("음력 일", selection: $lunarDay) {
+        Picker("Lunar Day", selection: $lunarDay) {
             ForEach(1...30, id: \.self) { d in
-                Text("\(d)일").tag(d)
+                Text("Day \(d)").tag(d)
             }
         }
         .onChange(of: lunarDay) { _, _ in recomputeDateFromLunar() }
 
         if KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-            Toggle("윤달", isOn: $lunarIsLeap)
+            Toggle("Leap Month", isOn: $lunarIsLeap)
                 .onChange(of: lunarIsLeap) { _, _ in recomputeDateFromLunar() }
         }
 
         HStack {
-            Text("양력")
+            Text("Solar")
                 .foregroundStyle(.secondary)
             Spacer()
             Text(solarDateString)
@@ -327,10 +328,7 @@ struct LegacyDDayEditorView: View {
     }
 
     private var solarDateString: String {
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "ko_KR")
-        f.dateFormat = "yyyy년 M월 d일 (E)"
-        return f.string(from: date)
+        AppLocale.string(date, ko: "yyyy년 M월 d일 (E)", en: "yMMMdEEE")
     }
 
     /// 음력 선택값 → 양력 date 로 변환하여 저장
@@ -399,15 +397,28 @@ enum DDayRelation {
         var id: String { title }
     }
 
-    static let groups: [Group] = [
-        Group(title: "가족", relations: [
+    /// 화면 언어의 호칭 (한국어 호칭은 영어로 하나씩 옮겨지지 않아 따로 둔다)
+    static var groups: [Group] { AppLocale.isKorean ? korean : english }
+
+    private static let english: [Group] = [
+        Group(title: String(localized: "Family"), relations: [
+            "Mom", "Dad", "Grandma", "Grandpa", "Wife", "Husband", "Son", "Daughter",
+            "Brother", "Sister", "Aunt", "Uncle", "Mother-in-law", "Father-in-law", "Grandchild"
+        ]),
+        Group(title: String(localized: "Others"), relations: [
+            "Partner", "Friend", "Coworker", "Teacher", "Pet"
+        ])
+    ]
+
+    private static let korean: [Group] = [
+        Group(title: String(localized: "Family"), relations: [
             "엄마", "아빠", "할머니", "할아버지", "외할머니", "외할아버지",
             "아내", "남편", "아들", "딸",
             "형", "오빠", "누나", "언니", "동생",
             "이모", "고모", "삼촌", "외삼촌",
             "시어머니", "시아버지", "장모님", "장인어른", "손주"
         ]),
-        Group(title: "지인", relations: [
+        Group(title: String(localized: "Others"), relations: [
             "연인", "친구", "동료", "선배", "후배", "선생님", "반려동물"
         ])
     ]

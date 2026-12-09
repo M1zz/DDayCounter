@@ -1,130 +1,28 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "Name" : {
+    "%@" : {
+      "shouldTranslate" : false
+    },
+    "%@ %@" : {
+      "shouldTranslate" : false
+    },
+    "%@ falls on %@." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이름"
+            "value" : "%1$@은 %2$@이에요."
           }
         }
       }
     },
-    "Date" : {
+    "%@ is %@." : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "날짜"
-          }
-        }
-      }
-    },
-    "Days Left" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "남은 날"
-          }
-        }
-      }
-    },
-    "D-Day" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "디데이"
-          }
-        }
-      }
-    },
-    "Lunar leap %lld/%lld" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 윤%lld월 %lld일"
-          }
-        }
-      }
-    },
-    "Lunar %lld/%lld" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 %lld월 %lld일"
-          }
-        }
-      }
-    },
-    "Days Until a D-Day" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "디데이까지 남은 날"
-          }
-        }
-      }
-    },
-    "Tells how many days are left until a D-day, including lunar birthdays." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 생일도 포함해, 디데이까지 며칠 남았는지 알려 줍니다."
-          }
-        }
-      }
-    },
-    "Which D-day?" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "어떤 디데이요?"
-          }
-        }
-      }
-    },
-    "Days until ${dday}" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${dday}까지 남은 날"
-          }
-        }
-      }
-    },
-    "Today is day %lld of %@." : {
-      "localizations" : {
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Today is day %lld of %@."
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "Today is day %lld of %@."
-                }
-              }
-            }
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@, 오늘로 %1$lld일째예요."
+            "value" : "%1$@은 %2$@이에요."
           }
         }
       }
@@ -195,32 +93,265 @@
         }
       }
     },
-    "Today's Lunar Date" : {
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "%lld/%lld" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘 음력 날짜"
+            "value" : "%1$lld월 %2$lld일"
           }
         }
       }
     },
-    "Tells today's date on the Korean lunar calendar." : {
+    ", pinned to the widget" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘이 음력으로 며칠인지 알려 줍니다."
+            "value" : ", 위젯에 고정됨"
           }
         }
       }
     },
-    "Today is %@." : {
+    "A crescent moon rises" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오늘은 %@이에요."
+            "value" : "초승달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "A first quarter moon rises" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상현달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "A full moon rises" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보름달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "A last quarter moon rises" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하현달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "A thin crescent moon rises" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초사흘 달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "A waning crescent rises" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그믐달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "A waning moon rises" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기우는 달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "A waxing moon rises" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "차오르는 달이 뜨는 날"
+          }
+        }
+      }
+    },
+    "Add a Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이 추가하기"
+          }
+        }
+      }
+    },
+    "Add a countdown" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이를 추가하세요"
+          }
+        }
+      }
+    },
+    "Add a countdown\nin the app" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱에서 디데이를\n추가하세요"
+          }
+        }
+      }
+    },
+    "Add lunar birthdays and memorial days\nto see when they fall this year." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 생신과 제사를 넣어 두면\n올해 양력으로 언제인지 알려 드려요."
+          }
+        }
+      }
+    },
+    "Add the dates that matter and\nkeep them in view with Home and Lock Screen widgets." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중요한 날짜를 추가하고\n홈 화면과 잠금 화면 위젯으로 확인해보세요."
+          }
+        }
+      }
+    },
+    "Add your first lunar date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 음력 날짜를 넣어 볼까요?"
+          }
+        }
+      }
+    },
+    "Back to the Classic Look" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "예전 화면으로 돌아가기"
+          }
+        }
+      }
+    },
+    "Birthday" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생일"
+          }
+        }
+      }
+    },
+    "Calendar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "달력"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소"
+          }
+        }
+      }
+    },
+    "Choose a Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이 선택"
+          }
+        }
+      }
+    },
+    "Choose the date to show in the widget." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위젯에 표시할 디데이를 선택하세요."
+          }
+        }
+      }
+    },
+    "Color" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "색상"
+          }
+        }
+      }
+    },
+    "Convert ${date} to lunar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${date} 음력으로 바꾸기"
+          }
+        }
+      }
+    },
+    "Convert Lunar Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 날짜를 양력으로"
+          }
+        }
+      }
+    },
+    "Convert lunar ${month}/${day} to solar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 ${month}월 ${day}일을 양력으로"
           }
         }
       }
@@ -245,136 +376,6 @@
         }
       }
     },
-    "Which date?" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "어느 날짜요?"
-          }
-        }
-      }
-    },
-    "Convert ${date} to lunar" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${date} 음력으로 바꾸기"
-          }
-        }
-      }
-    },
-    "%@ is %@." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@은 %2$@이에요."
-          }
-        }
-      }
-    },
-    "Convert Lunar Date" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 날짜를 양력으로"
-          }
-        }
-      }
-    },
-    "Finds the solar date of a lunar month and day. Leave the year empty for the next one to come." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 몇 월 며칠이 양력으로 언제인지 찾아 줍니다. 연도를 비워 두면 다가오는 날로 찾아요."
-          }
-        }
-      }
-    },
-    "Lunar Month" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 월"
-          }
-        }
-      }
-    },
-    "Which lunar month?" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 몇 월이요?"
-          }
-        }
-      }
-    },
-    "Lunar Day" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 일"
-          }
-        }
-      }
-    },
-    "Which day?" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "며칠이요?"
-          }
-        }
-      }
-    },
-    "Leap Month" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "윤달"
-          }
-        }
-      }
-    },
-    "Year" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "연도"
-          }
-        }
-      }
-    },
-    "Convert lunar ${month}/${day} to solar" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "음력 ${month}월 ${day}일을 양력으로"
-          }
-        }
-      }
-    },
-    "%@ falls on %@." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@은 %2$@이에요."
-          }
-        }
-      }
-    },
     "Couldn't find that D-day. Check it in the app." : {
       "localizations" : {
         "ko" : {
@@ -385,12 +386,122 @@
         }
       }
     },
-    "That lunar date doesn't exist." : {
+    "Count" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "없는 음력 날짜예요."
+            "value" : "세는 방식"
+          }
+        }
+      }
+    },
+    "Count Style" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카운트 방식"
+          }
+        }
+      }
+    },
+    "Countdown" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이"
+          }
+        }
+      }
+    },
+    "Countdown (Lock Screen)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이 (잠금화면)"
+          }
+        }
+      }
+    },
+    "Countdowns" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이"
+          }
+        }
+      }
+    },
+    "Counted on the solar calendar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양력으로 세는 날"
+          }
+        }
+      }
+    },
+    "D-Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이"
+          }
+        }
+      }
+    },
+    "Dad's Birthday" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아빠 생신"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜"
+          }
+        }
+      }
+    },
+    "Day %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일"
+          }
+        }
+      }
+    },
+    "Days Left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 날"
+          }
+        }
+      }
+    },
+    "Days Since (Day 1, 2…)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 날 (며칠째)"
           }
         }
       }
@@ -405,12 +516,142 @@
         }
       }
     },
-    "To Lunar" : {
+    "Days Until (D-day)" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "음력으로"
+            "value" : "남은 날 (D-day)"
+          }
+        }
+      }
+    },
+    "Days Until a D-Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이까지 남은 날"
+          }
+        }
+      }
+    },
+    "Days until ${dday}" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${dday}까지 남은 날"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "삭제"
+          }
+        }
+      }
+    },
+    "Delete This Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 날 지우기"
+          }
+        }
+      }
+    },
+    "Details" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정보"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        }
+      }
+    },
+    "Edit Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이 편집"
+          }
+        }
+      }
+    },
+    "Enter a lunar date and see this year's solar date right away." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력으로 넣으면 올해 양력 날짜를 바로 알려드려요."
+          }
+        }
+      }
+    },
+    "Every Year" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매년 돌아오는 날"
+          }
+        }
+      }
+    },
+    "Exam Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수능"
+          }
+        }
+      }
+    },
+    "Family" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족"
+          }
+        }
+      }
+    },
+    "Find Lunar Calc and place it in the size you like." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "'음력 계산기'를 찾아 원하는 크기로 놓으세요."
+          }
+        }
+      }
+    },
+    "Finds the solar date of a lunar month and day. Leave the year empty for the next one to come." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 몇 월 며칠이 양력으로 언제인지 찾아 줍니다. 연도를 비워 두면 다가오는 날로 찾아요."
           }
         }
       }
@@ -421,6 +662,1034 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "양력으로"
+          }
+        }
+      }
+    },
+    "Get Started" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시작하기"
+          }
+        }
+      }
+    },
+    "Grandpa's Memorial" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "할아버지 제사"
+          }
+        }
+      }
+    },
+    "Icon" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이콘"
+          }
+        }
+      }
+    },
+    "In %@: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@년은 %2$@"
+          }
+        }
+      }
+    },
+    "Leap %lld/%lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윤%1$lld월 %2$lld일"
+          }
+        }
+      }
+    },
+    "Leap Month" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윤달"
+          }
+        }
+      }
+    },
+    "Lunar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력"
+          }
+        }
+      }
+    },
+    "Lunar %lld/%lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 %lld월 %lld일"
+          }
+        }
+      }
+    },
+    "Lunar %lld/%lld → %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음 %1$lld.%2$lld → %3$@"
+          }
+        }
+      }
+    },
+    "Lunar Calculator" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 계산기"
+          }
+        }
+      }
+    },
+    "Lunar Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 일"
+          }
+        }
+      }
+    },
+    "Lunar Month" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 월"
+          }
+        }
+      }
+    },
+    "Lunar New Year, Chuseok, lunar birthdays" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설·추석·음력 생일 등"
+          }
+        }
+      }
+    },
+    "Lunar Year" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 연도"
+          }
+        }
+      }
+    },
+    "Lunar leap %lld/%lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 윤%lld월 %lld일"
+          }
+        }
+      }
+    },
+    "Lunar leap %lld/%lld → %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음 윤%1$lld.%2$lld → %3$@"
+          }
+        }
+      }
+    },
+    "Make your first countdown" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "첫 디데이를 만들어 볼까요?"
+          }
+        }
+      }
+    },
+    "Mom's Birthday" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "엄마 생신"
+          }
+        }
+      }
+    },
+    "Mom, a friend…" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "엄마, 친구…"
+          }
+        }
+      }
+    },
+    "Month %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld월"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름"
+          }
+        }
+      }
+    },
+    "Name (e.g. Mom's Birthday)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름 (예: 엄마 생신)"
+          }
+        }
+      }
+    },
+    "New dates start on this calendar.\nYou can change it for each date later." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이를 추가할 때 기본으로 적용됩니다.\n각 디데이마다 나중에 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "New moon, end of the month" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "달이 숨는 그믐"
+          }
+        }
+      }
+    },
+    "New moon, first of the month" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "달이 숨는 초하루"
+          }
+        }
+      }
+    },
+    "Next Birthday" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 생일"
+          }
+        }
+      }
+    },
+    "Next Occurrence" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다음 돌아오는 날"
+          }
+        }
+      }
+    },
+    "Next year: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내년은 %@"
+          }
+        }
+      }
+    },
+    "No Countdown" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디데이 없음"
+          }
+        }
+      }
+    },
+    "No countdowns yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 등록된 디데이가 없어요"
+          }
+        }
+      }
+    },
+    "No dates yet" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 넣은 날이 없어요"
+          }
+        }
+      }
+    },
+    "Note whose day it is and it shows in the list and on widgets. Leave it blank to hide it." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누구와 관련된 날인지 적어두면 목록과 위젯에 함께 표시돼요. 비워두면 표시하지 않아요."
+          }
+        }
+      }
+    },
+    "Others" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지인"
+          }
+        }
+      }
+    },
+    "Pick a date and see how many days are left." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜를 고르면 남은 날을 바로 세어 드려요."
+          }
+        }
+      }
+    },
+    "Pin This Date to the Widget" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위젯에 이 디데이 고정"
+          }
+        }
+      }
+    },
+    "Pin to Widget" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위젯 고정"
+          }
+        }
+      }
+    },
+    "Previews the redesigned moon-themed screens. You can switch back anytime" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "달 모양으로 새로 짠 화면을 먼저 봅니다. 언제든 되돌릴 수 있어요"
+          }
+        }
+      }
+    },
+    "Put It on Your Home Screen" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 화면에 놓아 두세요"
+          }
+        }
+      }
+    },
+    "Relationship" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "관계"
+          }
+        }
+      }
+    },
+    "Repeat Yearly (birthdays, anniversaries)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매년 반복 (생일·기념일)"
+          }
+        }
+      }
+    },
+    "S" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장"
+          }
+        }
+      }
+    },
+    "Save and Continue" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장하고 계속"
+          }
+        }
+      }
+    },
+    "Saved as a lunar date.\nWith Repeat Yearly on, it follows the same lunar date\nevery year. (The solar date changes each year.)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 날짜로 저장돼요.\n매년 반복을 켜면 매해 같은 음력 날짜에 맞춰\n자동으로 계산돼요. (양력 날짜는 매년 달라져요)"
+          }
+        }
+      }
+    },
+    "Say these to Siri without opening the app, or use them in the Shortcuts app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요."
+          }
+        }
+      }
+    },
+    "See the days left until the dates that matter, right on your Home Screen." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "중요한 날까지 남은 일수를 홈 화면에서 확인하세요."
+          }
+        }
+      }
+    },
+    "See your countdown on the Lock Screen." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠금 화면에서 디데이를 확인하세요."
+          }
+        }
+      }
+    },
+    "Shows the screens from before the redesign" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새로 바뀌기 전 화면을 다시 봅니다"
+          }
+        }
+      }
+    },
+    "Siri & Shortcuts" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri와 단축어"
+          }
+        }
+      }
+    },
+    "Skip" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "건너뛰기"
+          }
+        }
+      }
+    },
+    "Solar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양력"
+          }
+        }
+      }
+    },
+    "Solar · %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양력 · %@"
+          }
+        }
+      }
+    },
+    "Step %lld of 3" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld단계 / 3단계"
+          }
+        }
+      }
+    },
+    "Style" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "방식"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지원"
+          }
+        }
+      }
+    },
+    "Swipe a row right to choose the date for the widget. The one marked 📌 shows on the widget." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "행을 왼쪽으로 밀어 위젯에 고정할 디데이를 선택할 수 있어요. 📌 표시가 위젯에 나타납니다."
+          }
+        }
+      }
+    },
+    "Swipe a row right to pin it to the widget, or left to delete it." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "줄을 오른쪽으로 밀면 위젯에 고정하고, 왼쪽으로 밀면 지웁니다."
+          }
+        }
+      }
+    },
+    "Tap Edit in the top-left corner, then Add Widget." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "왼쪽 위의 편집 → 위젯 추가를 누르세요."
+          }
+        }
+      }
+    },
+    "Tap to edit" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눌러서 고치기"
+          }
+        }
+      }
+    },
+    "Tells how many days are left until a D-day, including lunar birthdays." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 생일도 포함해, 디데이까지 며칠 남았는지 알려 줍니다."
+          }
+        }
+      }
+    },
+    "Tells today's date on the Korean lunar calendar." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘이 음력으로 며칠인지 알려 줍니다."
+          }
+        }
+      }
+    },
+    "That lunar date doesn't exist." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "없는 음력 날짜예요."
+          }
+        }
+      }
+    },
+    "The everyday (Gregorian) calendar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일반 달력 (그레고리력)"
+          }
+        }
+      }
+    },
+    "The widget shows the days left without opening the app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱을 열지 않아도 남은 날이 위젯에 보여요."
+          }
+        }
+      }
+    },
+    "This date has passed. If it comes every year, turn on Every Year below." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 날짜예요. 매년 돌아오는 날이면 아래에서 켜 주세요."
+          }
+        }
+      }
+    },
+    "This date has passed. If it's a birthday, turn on Repeat Yearly to see the next one." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 날짜예요. 생일이라면 매년 반복을 켜면 다음 생일을 알려드려요."
+          }
+        }
+      }
+    },
+    "This year: %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "올해는 %@"
+          }
+        }
+      }
+    },
+    "Title" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제목"
+          }
+        }
+      }
+    },
+    "Title (e.g. Exam Day, Our Anniversary)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제목 (예: 수능, 우리 기념일)"
+          }
+        }
+      }
+    },
+    "To Lunar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력으로"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘"
+          }
+        }
+      }
+    },
+    "Today is %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘은 %@이에요."
+          }
+        }
+      }
+    },
+    "Today is day %lld of %@." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Today is day %lld of %@."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Today is day %lld of %@."
+                }
+              }
+            }
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@, 오늘로 %1$lld일째예요."
+          }
+        }
+      }
+    },
+    "Today · %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 · %@"
+          }
+        }
+      }
+    },
+    "Today's Lunar Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘 음력 날짜"
+          }
+        }
+      }
+    },
+    "Touch and hold an empty area of the Home Screen." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "홈 화면의 빈 곳을 길게 누르세요."
+          }
+        }
+      }
+    },
+    "Try the New Look" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 화면 미리 써 보기"
+          }
+        }
+      }
+    },
+    "Type your own (e.g. Mom, Friend)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 입력 (예: 엄마, 친구)"
+          }
+        }
+      }
+    },
+    "Wedding Anniversary" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "결혼기념일"
+          }
+        }
+      }
+    },
+    "When on, Home and Lock Screen widgets show this date by default." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 홈·잠금 화면 위젯의 기본 표시가 이 디데이로 설정됩니다."
+          }
+        }
+      }
+    },
+    "Which D-day?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 디데이요?"
+          }
+        }
+      }
+    },
+    "Which calendar should be the default?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어떤 달력을 기본으로 사용할까요?"
+          }
+        }
+      }
+    },
+    "Which date?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "어느 날짜요?"
+          }
+        }
+      }
+    },
+    "Which day?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "며칠이요?"
+          }
+        }
+      }
+    },
+    "Which lunar month?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 몇 월이요?"
+          }
+        }
+      }
+    },
+    "Whose Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누구의 날"
+          }
+        }
+      }
+    },
+    "Widget preview, %@, %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "위젯 미리보기, %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Year" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연도"
+          }
+        }
+      }
+    },
+    "Year %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@년"
+          }
+        }
+      }
+    },
+    "You can add it to the Lock Screen too. To change which date the widget shows, swipe a row in the list." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠금 화면에도 놓을 수 있어요. 위젯에 보일 디데이는 목록에서 행을 밀어 바꿀 수 있어요."
+          }
+        }
+      }
+    },
+    "day ago" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 지남"
+          }
+        }
+      }
+    },
+    "day left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 남음"
+          }
+        }
+      }
+    },
+    "day so far" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일째"
+          }
+        }
+      }
+    },
+    "day to start" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 뒤 시작"
+          }
+        }
+      }
+    },
+    "days ago" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 지남"
+          }
+        }
+      }
+    },
+    "days left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 남음"
+          }
+        }
+      }
+    },
+    "days so far" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일째"
+          }
+        }
+      }
+    },
+    "days to start" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 뒤 시작"
+          }
+        }
+      }
+    },
+    "“Convert a date to lunar in Lunar Calc”" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“음력 계산기에서 음력으로 바꿔줘”"
+          }
+        }
+      }
+    },
+    "“How many days are left in Lunar Calc”" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“음력 계산기 디데이 며칠 남았어”"
+          }
+        }
+      }
+    },
+    "“What's today's lunar date in Lunar Calc”" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“음력 계산기 오늘 음력 며칠이야”"
           }
         }
       }

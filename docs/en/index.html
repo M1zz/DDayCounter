@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lunar Calculator</title>
+<link rel="alternate" hreflang="ko" href="https://m1zz.github.io/DDayCounter/">
+<link rel="alternate" hreflang="en" href="https://m1zz.github.io/DDayCounter/en/">
+<link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/DDayCounter/">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, #6d8bff 0%, #4c6ef5 45%, #2a2168 100%);
+    min-height: 100vh; color: #fff; display: flex; align-items: center; justify-content: center;
+    -webkit-font-smoothing: antialiased; text-align: center; padding: 24px;
+  }
+  .box { max-width: 460px; }
+  .moon { font-size: 84px; line-height: 1; }
+  h1 { font-size: 34px; margin: 18px 0 6px; }
+  p { color: rgba(255,255,255,0.9); font-size: 17px; line-height: 1.6; margin: 0 0 28px; }
+  .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  a.btn { display: inline-block; padding: 14px 26px; border-radius: 14px; font-weight: 600;
+    text-decoration: none; font-size: 16px; }
+  .primary { background: #fff; color: #3b41a0; }
+  .ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+  a.btn:hover { opacity: 0.92; }
+</style>
+<style>
+  .lang { position: absolute; top: 18px; right: 20px; font-size: 14px; }
+  .lang a { color: #fff; text-decoration: none; opacity: 0.9; }
+  .lang a:hover { text-decoration: underline; }
+  .lang .on { color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="lang"><a href="../" hreflang="ko" lang="ko">한국어</a> · <span class="on">English</span></div>
+  <div class="box">
+    <div class="moon">🌙</div>
+    <h1>Lunar Calculator</h1>
+    <p>An iOS app that counts down to lunar birthdays,<br>memorial days and holidays, right on your widgets</p>
+    <div class="links">
+      <a class="btn primary" href="support.html">Support</a>
+      <a class="btn ghost" href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</body>
+</html>

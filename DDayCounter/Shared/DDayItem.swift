@@ -19,8 +19,8 @@ enum DDayCountStyle: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .dday: return "남은 날 (D-day)"
-        case .cumulative: return "지난 날 (며칠째)"
+        case .dday: return String(localized: "Days Until (D-day)")
+        case .cumulative: return String(localized: "Days Since (Day 1, 2…)")
         }
     }
 }
@@ -153,7 +153,7 @@ extension DDayItem {
             let today = cal.startOfDay(for: reference)
             let days = (cal.dateComponents([.day], from: start, to: today).day ?? 0) + 1
             if days >= 1 {
-                return "\(days)일"
+                return String(localized: "Day \(days)")
             } else {
                 // 아직 시작 전
                 return "D\(days - 1)"
@@ -161,12 +161,9 @@ extension DDayItem {
         }
     }
 
-    /// 양력 날짜 문자열 (예: "2026년 11월 19일 (목)")
+    /// 양력 날짜 문자열 (예: "2026년 11월 19일 (목)", 영어 "Thu, Nov 19, 2026")
     func solarDateText(reference: Date = Date()) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "ko_KR")
-        formatter.dateFormat = "yyyy년 M월 d일 (E)"
-        return formatter.string(from: effectiveDate(reference: reference))
+        AppLocale.string(effectiveDate(reference: reference), ko: "yyyy년 M월 d일 (E)", en: "yMMMdEEE")
     }
 
     /// 음력 날짜 문자열 (음력 항목일 때만, 예: "음력 8월 15일")

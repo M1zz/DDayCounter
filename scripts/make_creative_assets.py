@@ -21,7 +21,12 @@ OUT = ROOT / "docs" / "screenshots" / "creative"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # 앱 언어 코드 → App Store Connect 로케일 (make_marketing_screenshots.py 와 같다)
-STORE = {"ko": "ko"}
+STORE = {"ko": "ko", "en-US": "en-US"}
+
+
+def raw(lang):
+    """그 언어 화면의 원본 캡처 폴더 (ko 는 raw/, 다른 언어는 raw/<로케일>/)"""
+    return RAW if lang == "ko" else RAW / STORE[lang]
 
 # (가로, 세로, 안전 영역 left, top, right, bottom)
 SPEC = {
@@ -34,11 +39,13 @@ SPEC = {
 # 눈썹글은 그 나라 검색어다.
 SEARCH = {
     "ko": ("음력 생일 디데이", "음력 생신,<br>다시 찾아보지 마세요", "음력으로 한 번만 적으면 해마다 날짜를 알아서"),
+    "en-US": ("Lunar birthday countdown", "Stop looking up<br>lunar birthdays", "Enter the lunar date once, every year is covered"),
 }
 
 # 헤더는 처음 온 사람에게 **한 가지 약속**만 한다(Apple: 단일한 생각, 빽빽하지 않게).
 HEADER = {
     "ko": ("음력 계산기", "음력으로 한 번 적으면<br>해마다 알아서 세어 드려요"),
+    "en-US": ("Lunar Calculator", "Enter a lunar date once,<br>we count it every year"),
 }
 
 # ⚠️ 바탕 · 글자색은 기존 스크린샷(make_marketing_screenshots.py)과 같다. 다르면 페이지에서
@@ -106,7 +113,7 @@ def search_html(lang):
     # 기기는 안전 영역 오른쪽 몫에 서서, 위아래로 넘쳐 화면 밖까지 이어진다(기기 그림은 잘려도 된다).
     ph_w = 1040
     ph_left = l + col + int(sw * 0.04)
-    img = (RAW / "01-list.png").as_uri()
+    img = (raw(lang) / "01-list.png").as_uri()
     return f"""
 <div class="glow" style="left:{ph_left - 300}px;top:500px;width:1700px;height:1700px;background:rgba(255,205,96,.20)"></div>
 <div class="glow" style="left:{l - 700}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(255,205,96,.07)"></div>
@@ -122,8 +129,8 @@ def header_html(lang):
     W, H, (l, t, r, b) = SPEC["header"]
     eyebrow, headline = HEADER[lang]
     sw, sh = r - l, b - t
-    left_img = (RAW / "02-editor.png").as_uri()
-    right_img = (RAW / "01-list.png").as_uri()
+    left_img = (raw(lang) / "02-editor.png").as_uri()
+    right_img = (raw(lang) / "01-list.png").as_uri()
     # 별은 안전 영역 바깥 장식이다. 아이폰에서는 잘려도 된다.
     stars = [(180, 160, 22), (1000, 120, 14), (3500, 220, 26), (3700, 900, 16), (160, 1300, 18),
              (2900, 1450, 14), (1250, 1480, 12), (3300, 1250, 20)]

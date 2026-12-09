@@ -62,12 +62,12 @@ struct CalendarModeOnboardingView: View {
                 }
             }
             .accessibilityElement()
-            .accessibilityLabel("\(step.rawValue + 1)단계 / 3단계")
+            .accessibilityLabel("Step \(step.rawValue + 1) of 3")
 
             Spacer()
 
             if step != .widget {
-                Button("건너뛰기") { finish() }
+                Button("Skip") { finish() }
                     .font(.subheadline)
             }
         }
@@ -84,14 +84,14 @@ struct CalendarModeOnboardingView: View {
                 MoonView(lunarDay: 3, size: 96)
                     .padding(.bottom, 8)
                     .accessibilityHidden(true)
-                Text("음력 계산기")
+                Text("Lunar Calculator")
                     .font(.largeTitle.bold())
                     .foregroundStyle(.white)
                     .accessibilityAddTraits(.isHeader)
-                Text("어떤 달력을 기본으로 사용할까요?")
+                Text("Which calendar should be the default?")
                     .font(.headline)
                     .foregroundStyle(Night.moon)
-                Text("디데이를 추가할 때 기본으로 적용됩니다.\n각 디데이마다 나중에 바꿀 수 있어요.")
+                Text("New dates start on this calendar.\nYou can change it for each date later.")
                     .font(.subheadline)
                     .foregroundStyle(Night.starlight)
                     .multilineTextAlignment(.center)
@@ -100,12 +100,12 @@ struct CalendarModeOnboardingView: View {
 
             VStack(spacing: 12) {
                 Button { choose(.solar) } label: {
-                    modeLabel(title: "양력", subtitle: "일반 달력 (그레고리력)", filled: false)
+                    modeLabel(title: "Solar", subtitle: "The everyday (Gregorian) calendar", filled: false)
                 }
                 .buttonStyle(.plain)
 
                 Button { choose(.lunar) } label: {
-                    modeLabel(title: "음력", subtitle: "설·추석·음력 생일 등", filled: true)
+                    modeLabel(title: "Lunar", subtitle: "Lunar New Year, Chuseok, lunar birthdays", filled: true)
                 }
                 .buttonStyle(.plain)
             }
@@ -113,7 +113,7 @@ struct CalendarModeOnboardingView: View {
     }
 
     /// 흰 판에 밤하늘 글자(채움) 또는 흰 테두리에 흰 글자. 둘 다 밤하늘 위 19:1
-    private func modeLabel(title: String, subtitle: String, filled: Bool) -> some View {
+    private func modeLabel(title: LocalizedStringKey, subtitle: LocalizedStringKey, filled: Bool) -> some View {
         VStack(spacing: 4) {
             Text(title).font(.title3.bold())
             Text(subtitle).font(.caption)
@@ -140,8 +140,10 @@ struct CalendarModeOnboardingView: View {
 
     private var presets: [(title: String, symbol: String)] {
         isLunar
-            ? [("엄마 생신", "🎂"), ("아빠 생신", "🎁"), ("할아버지 제사", "🕯️")]
-            : [("생일", "🎂"), ("결혼기념일", "💍"), ("수능", "📚")]
+            ? [(String(localized: "Mom's Birthday"), "🎂"), (String(localized: "Dad's Birthday"), "🎁"),
+               (String(localized: "Grandpa's Memorial"), "🕯️")]
+            : [(String(localized: "Birthday"), "🎂"), (String(localized: "Wedding Anniversary"), "💍"),
+               (String(localized: "Exam Day"), "📚")]
     }
 
     /// 입력값으로 만든 디데이 — 앱의 실제 계산 코드로 D-day 와 양력 날짜를 낸다
@@ -162,11 +164,11 @@ struct CalendarModeOnboardingView: View {
     private var firstDDayStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                Text(isLunar ? "첫 음력 날짜를 넣어 볼까요?" : "첫 디데이를 만들어 볼까요?")
+                Text(isLunar ? LocalizedStringKey("Add your first lunar date") : "Make your first countdown")
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text(isLunar ? "음력으로 넣으면 올해 양력 날짜를 바로 알려드려요."
-                             : "날짜를 고르면 남은 날을 바로 세어 드려요.")
+                Text(isLunar ? LocalizedStringKey("Enter a lunar date and see this year's solar date right away.")
+                             : "Pick a date and see how many days are left.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -177,29 +179,29 @@ struct CalendarModeOnboardingView: View {
                         ForEach(presets, id: \.title) { p in presetChip(p) }
                     }
                 }
-                TextField("제목", text: $title)
+                TextField("Title", text: $title)
                     .textFieldStyle(.roundedBorder)
                     .submitLabel(.done)
             }
 
             if isLunar {
                 HStack(spacing: 0) {
-                    Picker("음력 월", selection: $lunarMonth) {
-                        ForEach(1...12, id: \.self) { Text("\($0)월").tag($0) }
+                    Picker("Lunar Month", selection: $lunarMonth) {
+                        ForEach(1...12, id: \.self) { Text("Month \($0)").tag($0) }
                     }
-                    Picker("음력 일", selection: $lunarDay) {
-                        ForEach(1...30, id: \.self) { Text("\($0)일").tag($0) }
+                    Picker("Lunar Day", selection: $lunarDay) {
+                        ForEach(1...30, id: \.self) { Text("Day \($0)").tag($0) }
                     }
                 }
                 .pickerStyle(.wheel)
                 .frame(height: 140)
                 .clipped()
             } else {
-                DatePicker("날짜", selection: $solarDate, displayedComponents: .date)
-                    .environment(\.locale, Locale(identifier: "ko_KR"))
+                DatePicker("Date", selection: $solarDate, displayedComponents: .date)
+                    .environment(\.locale, AppLocale.locale)
             }
 
-            Toggle("매년 반복 (생일·기념일)", isOn: $repeatsYearly)
+            Toggle("Repeat Yearly (birthdays, anniversaries)", isOn: $repeatsYearly)
 
             resultCard(draft)
 
@@ -209,7 +211,7 @@ struct CalendarModeOnboardingView: View {
                 savedItem = item
                 go(.widget)
             } label: {
-                Text("저장하고 계속")
+                Text("Save and Continue")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
@@ -252,10 +254,10 @@ struct CalendarModeOnboardingView: View {
     private var widgetStep: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("홈 화면에 놓아 두세요")
+                Text("Put It on Your Home Screen")
                     .font(.title2.bold())
                     .accessibilityAddTraits(.isHeader)
-                Text("앱을 열지 않아도 남은 날이 위젯에 보여요.")
+                Text("The widget shows the days left without opening the app.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -266,19 +268,19 @@ struct CalendarModeOnboardingView: View {
             }
 
             VStack(alignment: .leading, spacing: 14) {
-                howToRow(1, "홈 화면의 빈 곳을 길게 누르세요.")
-                howToRow(2, "왼쪽 위의 편집 → 위젯 추가를 누르세요.")
-                howToRow(3, "'음력 계산기'를 찾아 원하는 크기로 놓으세요.")
+                howToRow(1, "Touch and hold an empty area of the Home Screen.")
+                howToRow(2, "Tap Edit in the top-left corner, then Add Widget.")
+                howToRow(3, "Find Lunar Calc and place it in the size you like.")
             }
 
-            Text("잠금 화면에도 놓을 수 있어요. 위젯에 보일 디데이는 목록에서 행을 밀어 바꿀 수 있어요.")
+            Text("You can add it to the Lock Screen too. To change which date the widget shows, swipe a row in the list.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
 
             Button {
                 finish()
             } label: {
-                Text("시작하기")
+                Text("Get Started")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
@@ -307,10 +309,10 @@ struct CalendarModeOnboardingView: View {
             .fill(Color(.secondarySystemBackground)))
         .shadow(color: .black.opacity(0.08), radius: 10, y: 4)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("위젯 미리보기, \(item.title), \(item.countText())")
+        .accessibilityLabel("Widget preview, \(item.title), \(item.countText())")
     }
 
-    private func howToRow(_ n: Int, _ text: String) -> some View {
+    private func howToRow(_ n: Int, _ text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             Text("\(n)")
                 .font(.subheadline.bold())

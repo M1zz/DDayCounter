@@ -38,6 +38,7 @@
 		1AE000000000000000000014 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000003 /* Localizable.xcstrings */; };
 		1AE000000000000000000015 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000003 /* Localizable.xcstrings */; };
 		1AE000000000000000000016 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE000000000000000000004 /* AppShortcuts.xcstrings */; };
+		1AE0000000000000000000E2 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1AE0000000000000000000E1 /* InfoPlist.xcstrings */; };
 		35F0EFDC1E26C03BE267546F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */; };
 		8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */; };
 		1AF000000000000000000011 /* DDayCounterSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF000000000000000000001 /* DDayCounterSpec.swift */; };
@@ -99,6 +100,7 @@
 		1AE000000000000000000002 /* DDayIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayIntents.swift; sourceTree = "<group>"; };
 		1AE000000000000000000003 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		1AE000000000000000000004 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
+		1AE0000000000000000000E1 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		1AF000000000000000000001 /* DDayCounterSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayCounterSpec.swift; sourceTree = "<group>"; };
@@ -153,6 +155,7 @@
 				1A0000000000000000000056 /* Assets.xcassets */,
 				1AE000000000000000000003 /* Localizable.xcstrings */,
 				1AE000000000000000000004 /* AppShortcuts.xcstrings */,
+				1AE0000000000000000000E1 /* InfoPlist.xcstrings */,
 				1A0000000000000000000043 /* Preview Content */,
 				1A0000000000000000000058 /* DDayCounter.entitlements */,
 				1A0000000000000000000059 /* Info.plist */,
@@ -311,6 +314,7 @@
 				1A0000000000000000000076 /* Assets.xcassets in Resources */,
 				1AE000000000000000000014 /* Localizable.xcstrings in Resources */,
 				1AE000000000000000000016 /* AppShortcuts.xcstrings in Resources */,
+				1AE0000000000000000000E2 /* InfoPlist.xcstrings in Resources */,
 				8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

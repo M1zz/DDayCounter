@@ -26,7 +26,7 @@ struct LegacyContentView: View {
                     listContent
                 }
             }
-            .navigationTitle("디데이")
+            .navigationTitle("Countdowns")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     SupportButton()
@@ -37,7 +37,7 @@ struct LegacyContentView: View {
                     } label: {
                         Image(systemName: "plus")
                     }
-                    .accessibilityLabel("디데이 추가")
+                    .accessibilityLabel("Add a Date")
                 }
             }
             .sheet(item: $editor) { target in
@@ -78,7 +78,7 @@ struct LegacyContentView: View {
                         Button {
                             store.pinnedID = item.id
                         } label: {
-                            Label("위젯 고정", systemImage: "pin.fill")
+                            Label("Pin to Widget", systemImage: "pin.fill")
                         }
                         .tint(.orange)
                     }
@@ -86,12 +86,12 @@ struct LegacyContentView: View {
                         Button(role: .destructive) {
                             store.delete(item)
                         } label: {
-                            Label("삭제", systemImage: "trash")
+                            Label("Delete", systemImage: "trash")
                         }
                     }
                 }
             } footer: {
-                Text("행을 왼쪽으로 밀어 위젯에 고정할 디데이를 선택할 수 있어요. 📌 표시가 위젯에 나타납니다.")
+                Text("Swipe a row right to choose the date for the widget. The one marked 📌 shows on the widget.")
                     .font(.caption)
             }
             // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
@@ -101,9 +101,9 @@ struct LegacyContentView: View {
                     .frame(maxWidth: .infinity)
                     .listRowBackground(Color.clear)
             } header: {
-                Text("Siri와 단축어")
+                Text("Siri & Shortcuts")
             } footer: {
-                Text("앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요.")
+                Text("Say these to Siri without opening the app, or use them in the Shortcuts app.")
             }
         }
         .listStyle(.insetGrouped)
@@ -189,14 +189,14 @@ struct LegacyEmptyStateView: View {
             Image(systemName: "calendar.badge.clock")
                 .font(.system(size: 64))
                 .foregroundStyle(.tint)
-            Text("아직 등록된 디데이가 없어요")
+            Text("No countdowns yet")
                 .font(.title3.bold())
-            Text("중요한 날짜를 추가하고\n홈 화면과 잠금 화면 위젯으로 확인해보세요.")
+            Text("Add the dates that matter and\nkeep them in view with Home and Lock Screen widgets.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             Button(action: onAdd) {
-                Label("디데이 추가하기", systemImage: "plus")
+                Label("Add a Date", systemImage: "plus")
                     .font(.headline)
                     .padding(.horizontal, 8)
             }

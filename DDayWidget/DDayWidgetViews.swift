@@ -166,7 +166,7 @@ struct LockRectangularView: View {
             }
             .containerBackground(for: .widget) { Color.clear }
         } else {
-            Text("디데이 없음").containerBackground(for: .widget) { Color.clear }
+            Text("No Countdown").containerBackground(for: .widget) { Color.clear }
         }
     }
 }
@@ -181,7 +181,7 @@ struct LockInlineView: View {
             Label("\(item.title) \(item.countText(reference: entry.date))",
                   systemImage: "calendar")
         } else {
-            Text("디데이를 추가하세요")
+            Text("Add a countdown")
         }
     }
 }
@@ -235,7 +235,7 @@ struct LockMoon: View {
             if let day = item.moonDay(reference: reference) {
                 MoonPhaseShape(lunarDay: day)
             } else {
-                Text("양").font(.system(size: size * 0.5, weight: .heavy))
+                Text("S", comment: "Mark for a date counted on the solar calendar (한국어: 양)").font(.system(size: size * 0.5, weight: .heavy))
             }
         }
         .frame(width: size, height: size)
@@ -249,7 +249,7 @@ struct EmptyWidgetView: View {
     var body: some View {
         VStack(spacing: 6) {
             MoonView(lunarDay: 3, size: 34)
-            Text("앱에서 디데이를\n추가하세요")
+            Text("Add a countdown\nin the app")
                 .font(.caption2)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Night.starlight)

@@ -169,7 +169,7 @@ struct LegacyLockRectangularView: View {
             }
             .containerBackground(for: .widget) { Color.clear }
         } else {
-            Text("디데이 없음").containerBackground(for: .widget) { Color.clear }
+            Text("No Countdown").containerBackground(for: .widget) { Color.clear }
         }
     }
 }
@@ -184,7 +184,7 @@ struct LegacyLockInlineView: View {
             Label("\(item.title) \(item.countText(reference: entry.date))",
                   systemImage: "calendar")
         } else {
-            Text("디데이를 추가하세요")
+            Text("Add a countdown")
         }
     }
 }
@@ -214,7 +214,7 @@ struct LegacyEmptyWidgetView: View {
             Image(systemName: "calendar.badge.plus")
                 .font(.title2)
                 .foregroundStyle(.secondary)
-            Text("앱에서 디데이를\n추가하세요")
+            Text("Add a countdown\nin the app")
                 .font(.caption2)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)

@@ -68,7 +68,7 @@ struct MoonView: View {
                 Circle()
                     .strokeBorder(.white, lineWidth: max(1.5, size / 18))
                     .overlay(
-                        Text("양")
+                        Text("S", comment: "Mark for a date counted on the solar calendar (한국어: 양)")
                             .font(.system(size: size * 0.38, weight: .heavy))
                             .foregroundStyle(.white)
                     )
@@ -83,16 +83,16 @@ enum MoonName {
     /// 음력 일 → 그날 뜨는 달을 부르는 말 (예: 3 → "초사흘 달이 뜨는 날")
     static func phrase(lunarDay: Int) -> String {
         switch lunarDay {
-        case 1: return "달이 숨는 초하루"
-        case 3: return "초사흘 달이 뜨는 날"
-        case 2...5: return "초승달이 뜨는 날"
-        case 6...9: return "상현달이 뜨는 날"
-        case 10...13: return "차오르는 달이 뜨는 날"
-        case 14...16: return "보름달이 뜨는 날"
-        case 17...21: return "기우는 달이 뜨는 날"
-        case 22...24: return "하현달이 뜨는 날"
-        case 25...28: return "그믐달이 뜨는 날"
-        default: return "달이 숨는 그믐"
+        case 1: return String(localized: "New moon, first of the month")
+        case 3: return String(localized: "A thin crescent moon rises")
+        case 2...5: return String(localized: "A crescent moon rises")
+        case 6...9: return String(localized: "A first quarter moon rises")
+        case 10...13: return String(localized: "A waxing moon rises")
+        case 14...16: return String(localized: "A full moon rises")
+        case 17...21: return String(localized: "A waning moon rises")
+        case 22...24: return String(localized: "A last quarter moon rises")
+        case 25...28: return String(localized: "A waning crescent rises")
+        default: return String(localized: "New moon, end of the month")
         }
     }
 }
@@ -112,36 +112,38 @@ extension DDayItem {
         switch style {
         case .dday:
             let diff = dayDifference(reference: reference)
-            if diff > 0 { return ("\(diff)", "일 남음") }
-            if diff == 0 { return ("오늘", "") }
-            return ("\(-diff)", "일 지남")
+            if diff > 0 { return ("\(diff)", diff == 1 ? String(localized: "day left") : String(localized: "days left")) }
+            if diff == 0 { return (String(localized: "Today"), "") }
+            return ("\(-diff)", diff == -1 ? String(localized: "day ago") : String(localized: "days ago"))
         case .cumulative:
             let cal = Calendar.current
             let days = (cal.dateComponents([.day], from: cal.startOfDay(for: date),
                                            to: cal.startOfDay(for: reference)).day ?? 0) + 1
-            if days >= 1 { return ("\(days)", "일째") }
-            return ("\(1 - days)", "일 뒤 시작")
+            if days >= 1 { return ("\(days)", days == 1 ? String(localized: "day so far") : String(localized: "days so far")) }
+            return ("\(1 - days)", 1 - days == 1 ? String(localized: "day to start") : String(localized: "days to start"))
         }
     }
 
     /// 목록 한 줄의 설명 (예: "음 11.3 → 12월 11일 금", 양력이면 "양력 · 4월 27일 화")
     func shortDateLine(reference: Date = Date()) -> String {
         let target = effectiveDate(reference: reference)
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "ko_KR")
         let sameYear = Calendar.current.component(.year, from: target) == Calendar.current.component(.year, from: reference)
-        f.dateFormat = sameYear ? "M월 d일 E" : "yyyy년 M월 d일 E"
-        let solar = f.string(from: target)
-        guard isLunar else { return "양력 · \(solar)" }
+        let solar = sameYear
+            ? AppLocale.string(target, ko: "M월 d일 E", en: "MMMdEEE")
+            : AppLocale.string(target, ko: "yyyy년 M월 d일 E", en: "yMMMdEEE")
+        guard isLunar else { return String(localized: "Solar · \(solar)") }
         let l = KoreanLunar.components(from: target)
-        return "음 \(l.isLeap ? "윤" : "")\(l.month).\(l.day) → \(solar)"
+        return l.isLeap
+            ? String(localized: "Lunar leap \(l.month)/\(l.day) → \(solar)", comment: "음 윤4.3 → 5월 9일 금")
+            : String(localized: "Lunar \(l.month)/\(l.day) → \(solar)", comment: "음 11.3 → 12월 11일 금")
     }
 
     /// VoiceOver 가 한 줄을 읽는 말
     func spokenSummary(reference: Date = Date()) -> String {
         let c = countParts(reference: reference)
         let who = relation.isEmpty ? "" : "\(relation), "
-        return "\(who)\(title), \(c.number)\(c.unit), \(dateText(reference: reference))"
+        let count = c.unit.isEmpty ? c.number : c.number + (AppLocale.isKorean ? "" : " ") + c.unit
+        return "\(who)\(title), \(count), \(dateText(reference: reference))"
     }
 }
 

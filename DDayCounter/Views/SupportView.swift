@@ -19,11 +19,11 @@ struct SupportView: View {
                     LeeoSupportSection<DDayCounterSpec>()
                 }
             }
-            .navigationTitle("지원")
+            .navigationTitle("Support")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("완료") { dismiss() }
+                    Button("Done") { dismiss() }
                 }
             }
         }
@@ -40,7 +40,7 @@ struct SupportButton: View {
         } label: {
             Image(systemName: "info.circle")
         }
-        .accessibilityLabel("지원")
+        .accessibilityLabel("Support")
         .sheet(isPresented: $isPresented) { SupportView() }
     }
 }

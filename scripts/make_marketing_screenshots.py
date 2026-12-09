@@ -3,7 +3,7 @@
 
 다시 만들 때: 시뮬레이터에서 디버그 빌드를 -ScreenshotSeed 로 실행해 raw/ 를 새로 찍고
 (편집 화면은 -ScreenshotEditor, 첫 화면은 -ScreenshotOnboarding 을 함께) 이 스크립트를 실행한다.
-출력: docs/screenshots/marketing/ (아이폰 1242×2688 · 아이패드 ipad-*.png 2064×2752, 기기는 픽셀로 갈린다)
+출력: docs/screenshots/marketing/<ko|en-US>/ (아이폰 1242×2688 · 아이패드 ipad-*.png 2064×2752, 기기는 픽셀로 갈린다)
 """
 import pathlib
 import subprocess
@@ -30,6 +30,19 @@ IPAD = [
     ("ipad/03-onboarding.png", "light", "음력도 양력도 원하는 달력으로", "설날 추석 음력 생일까지 정확하게"),
 ]
 
+# 영어(미국): 원본은 raw/en-US/ (capture_screenshots.sh … en-US), 출력은 marketing/en-US/
+IPHONE_EN = [
+    ("01-list.png", "night", "Stop looking up<br>lunar birthdays", "Enter the lunar date once, every year is covered"),
+    ("02-editor.png", "light", "Day passed?<br>On to next year", "Yearly dates start counting down again"),
+    ("03-onboarding.png", "light", "Lunar or solar,<br>your calendar", "Lunar New Year, Chuseok and lunar birthdays"),
+    ("04-list-dark.png", "night", "See whose day<br>it is at a glance", "Label dates for Mom, Dad or Grandma"),
+]
+IPAD_EN = [
+    ("ipad/01-list.png", "night", "Stop looking up lunar birthdays", "Enter the lunar date once, every year is covered"),
+    ("ipad/02-editor.png", "light", "Day passed? On to next year", "Yearly dates start counting down again"),
+    ("ipad/03-onboarding.png", "light", "Lunar or solar, your calendar", "Lunar New Year, Chuseok and lunar birthdays"),
+]
+
 DEVICES = {
     # 캔버스, 글자 크기, 기기 폭, 테두리 둥글기
     "iphone": dict(w=1242, h=2688, head=96, sub=48, top=230, gap=120, dev=900, radius=110, pad=24, inner=88),
@@ -54,7 +67,7 @@ body {{ background:{bg}; font-family:-apple-system, "Apple SD Gothic Neo", sans-
 </body></html>"""
 
 
-def render(device, shots, out_dir, prefix=""):
+def render(device, shots, out_dir, prefix="", raw=RAW):
     d = DEVICES[device]
     out_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -63,7 +76,7 @@ def render(device, shots, out_dir, prefix=""):
             html = HTML.format(
                 **d, bg=f"linear-gradient(180deg, #2a3478, {NIGHT})" if night else "#f6f2e8",
                 fg="#ffffff" if night else "#1b2150", subfg="#c3c8ea" if night else "#7b7f99",
-                gold=GOLD, headline=headline, subtext=subtext, img=(RAW / src).as_uri())
+                gold=GOLD, headline=headline, subtext=subtext, img=(raw / src).as_uri())
             page = pathlib.Path(tmp) / "page.html"
             page.write_text(html, encoding="utf-8")
             out = out_dir / (prefix + pathlib.Path(src).name)
@@ -75,5 +88,11 @@ def render(device, shots, out_dir, prefix=""):
 
 
 if __name__ == "__main__":
-    render("iphone", IPHONE, OUT)
-    render("ipad", IPAD, OUT, prefix="ipad-")
+    import sys
+    # 사용법: python3 scripts/make_marketing_screenshots.py [ko|en-US]   (없으면 ko)
+    if (sys.argv[1:] or ["ko"])[0] == "en-US":
+        render("iphone", IPHONE_EN, OUT / "en-US", raw=RAW / "en-US")
+        render("ipad", IPAD_EN, OUT / "en-US", prefix="ipad-", raw=RAW / "en-US")
+    else:
+        render("iphone", IPHONE, OUT / "ko")
+        render("ipad", IPAD, OUT / "ko", prefix="ipad-")

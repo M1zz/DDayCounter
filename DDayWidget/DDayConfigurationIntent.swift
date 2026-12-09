@@ -15,10 +15,10 @@ import WidgetKit
 
 /// 위젯 구성 인텐트
 struct SelectDDayIntent: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource = "디데이 선택"
-    static var description = IntentDescription("위젯에 표시할 디데이를 선택하세요.")
+    static var title: LocalizedStringResource = "Choose a Date"
+    static var description = IntentDescription("Choose the date to show in the widget.")
 
-    @Parameter(title: "디데이")
+    @Parameter(title: "Countdown")
     var dday: DDayEntity?
 
     init() {}

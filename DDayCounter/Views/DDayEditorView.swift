@@ -74,15 +74,15 @@ struct DDayEditorView: View {
                         .padding(.top, 12)
                         .padding(.bottom, 18)
 
-                    line("누구의 날") {
+                    line("Whose Day") {
                         TextField("", text: $relation,
-                                  prompt: Text("엄마, 친구…").foregroundColor(Night.starlight))
+                                  prompt: Text("Mom, a friend…").foregroundColor(Night.starlight))
                             .multilineTextAlignment(.trailing)
                             .font(.body.weight(.semibold))
-                            .accessibilityLabel("누구의 날")
+                            .accessibilityLabel("Whose Day")
                     }
-                    line("세는 방식") {
-                        Picker("세는 방식", selection: $style) {
+                    line("Count") {
+                        Picker("Count", selection: $style) {
                             ForEach(DDayCountStyle.allCases) { s in
                                 Text(s.title).tag(s)
                             }
@@ -90,12 +90,12 @@ struct DDayEditorView: View {
                         .pickerStyle(.menu)
                         .tint(.white)
                     }
-                    line("매년 돌아오는 날") {
-                        Toggle("매년 돌아오는 날", isOn: $repeatsYearly)
+                    line("Every Year") {
+                        Toggle("Every Year", isOn: $repeatsYearly)
                             .labelsHidden()
                     }
-                    line("위젯에 고정") {
-                        Toggle("위젯에 고정", isOn: $pinToWidget)
+                    line("Pin to Widget") {
+                        Toggle("Pin to Widget", isOn: $pinToWidget)
                             .labelsHidden()
                     }
                     Rectangle().fill(Night.hairline).frame(height: 1)
@@ -105,7 +105,7 @@ struct DDayEditorView: View {
                             if let item { store.delete(item) }
                             dismiss()
                         } label: {
-                            Text("이 날 지우기")
+                            Text("Delete This Date")
                                 .font(.footnote.weight(.bold))
                                 .foregroundStyle(Night.coral)
                                 .frame(maxWidth: .infinity, minHeight: 44)
@@ -124,11 +124,11 @@ struct DDayEditorView: View {
             .toolbarBackground(Night.sky, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("취소") { dismiss() }
+                    Button("Cancel") { dismiss() }
                         .tint(Night.starlight)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("저장") { save() }
+                    Button("Save") { save() }
                         .fontWeight(.bold)
                         .disabled(title.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
@@ -142,9 +142,9 @@ struct DDayEditorView: View {
     private var titleField: some View {
         VStack(spacing: 6) {
             TextField("", text: $title,
-                      prompt: Text("이름 (예: 엄마 생신)").foregroundColor(Night.starlight))
+                      prompt: Text("Name (e.g. Mom's Birthday)").foregroundColor(Night.starlight))
                 .font(.title2.bold())
-                .accessibilityLabel("이름")
+                .accessibilityLabel("Name")
             Rectangle().fill(.white).frame(height: 2)
         }
     }
@@ -153,13 +153,13 @@ struct DDayEditorView: View {
 
     private var calendarSwitch: some View {
         HStack(spacing: 0) {
-            calendarOption("음력", lunar: true)
-            calendarOption("양력", lunar: false)
+            calendarOption("Lunar", lunar: true)
+            calendarOption("Solar", lunar: false)
         }
         .overlay(Rectangle().strokeBorder(.white, lineWidth: 1))
     }
 
-    private func calendarOption(_ label: String, lunar: Bool) -> some View {
+    private func calendarOption(_ label: LocalizedStringKey, lunar: Bool) -> some View {
         let on = isLunar == lunar
         return Button {
             guard isLunar != lunar else { return }
@@ -210,39 +210,39 @@ struct DDayEditorView: View {
 
     /// 달 옆의 큰 날짜 (예: "11월 3일", 윤달이면 "윤4월 3일")
     private var faceDateText: String {
-        if isLunar { return "\(lunarIsLeap ? "윤" : "")\(lunarMonth)월 \(lunarDay)일" }
-        let c = Calendar.current.dateComponents([.month, .day], from: date)
-        return "\(c.month ?? 1)월 \(c.day ?? 1)일"
+        if isLunar {
+            return lunarIsLeap
+                ? String(localized: "Leap \(lunarMonth)/\(lunarDay)", comment: "Lunar month/day in a leap month, e.g. 윤4월 3일")
+                : String(localized: "\(lunarMonth)/\(lunarDay)", comment: "Lunar month/day, e.g. 11월 3일")
+        }
+        return AppLocale.string(date, ko: "M월 d일", en: "MMMMd")
     }
 
     /// 다가오는 날 두 번 (예: ["올해는 12월 11일 금요일 · 65번째", "내년은 11월 30일 화요일"])
     private func comingLines(_ preview: DDayItem) -> [String] {
         let cal = Calendar.current
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "ko_KR")
         guard repeatsYearly else {
-            f.dateFormat = "yyyy년 M월 d일 EEEE"
-            var lines = [f.string(from: date)]
+            var lines = [AppLocale.string(date, ko: "yyyy년 M월 d일 EEEE", en: "yMMMMdEEEE")]
             if preview.dayDifference() < 0 {
-                lines.append("지난 날짜예요. 매년 돌아오는 날이면 아래에서 켜 주세요.")
+                lines.append(String(localized: "This date has passed. If it comes every year, turn on Every Year below."))
             }
             return lines
         }
-        f.dateFormat = "M월 d일 EEEE"
         let thisYear = cal.component(.year, from: Date())
-        func label(_ d: Date) -> String {
+        func dayLine(_ d: Date) -> String {
+            let day = AppLocale.string(d, ko: "M월 d일 EEEE", en: "EEEEMMMMd")
             switch cal.component(.year, from: d) - thisYear {
-            case 0: return "올해는"
-            case 1: return "내년은"
-            default: return "\(cal.component(.year, from: d))년은"
+            case 0: return String(localized: "This year: \(day)")
+            case 1: return String(localized: "Next year: \(day)")
+            default: return String(localized: "In \(String(cal.component(.year, from: d))): \(day)")
             }
         }
         let next = preview.effectiveDate()
-        var first = "\(label(next)) \(f.string(from: next))"
-        if let n = preview.nextAnniversaryCount() { first += " · \(n)번째" }
+        var first = dayLine(next)
+        if let n = preview.nextAnniversaryCount() { first += " · \(AppLocale.ordinal(n))" }
         guard let dayAfter = cal.date(byAdding: .day, value: 1, to: next) else { return [first] }
         let following = preview.effectiveDate(reference: dayAfter)
-        return [first, "\(label(following)) \(f.string(from: following))"]
+        return [first, dayLine(following)]
     }
 
     // MARK: - 날짜 고르기
@@ -251,16 +251,16 @@ struct DDayEditorView: View {
     private var datePickers: some View {
         if isLunar {
             HStack(spacing: 0) {
-                Picker("음력 연도", selection: $lunarYear) {
+                Picker("Lunar Year", selection: $lunarYear) {
                     ForEach(lunarYearRange, id: \.self) { y in
-                        Text("\(String(y))년").tag(y)
+                        Text("Year \(String(y))").tag(y)
                     }
                 }
                 .onChange(of: lunarYear) { _, _ in recomputeDateFromLunar() }
 
-                Picker("음력 월", selection: $lunarMonth) {
+                Picker("Lunar Month", selection: $lunarMonth) {
                     ForEach(1...12, id: \.self) { m in
-                        Text("\(m)월").tag(m)
+                        Text("Month \(m)").tag(m)
                     }
                 }
                 .onChange(of: lunarMonth) { _, _ in
@@ -271,9 +271,9 @@ struct DDayEditorView: View {
                     recomputeDateFromLunar()
                 }
 
-                Picker("음력 일", selection: $lunarDay) {
+                Picker("Lunar Day", selection: $lunarDay) {
                     ForEach(1...30, id: \.self) { d in
-                        Text("\(d)일").tag(d)
+                        Text("Day \(d)").tag(d)
                     }
                 }
                 .onChange(of: lunarDay) { _, _ in recomputeDateFromLunar() }
@@ -281,7 +281,7 @@ struct DDayEditorView: View {
                 Spacer(minLength: 0)
 
                 if KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-                    Toggle("윤달", isOn: $lunarIsLeap)
+                    Toggle("Leap Month", isOn: $lunarIsLeap)
                         .fixedSize()
                         .font(.subheadline)
                         .onChange(of: lunarIsLeap) { _, _ in recomputeDateFromLunar() }
@@ -291,14 +291,14 @@ struct DDayEditorView: View {
             .tint(.white)
             .padding(.leading, -12)
         } else {
-            DatePicker("날짜", selection: $date, displayedComponents: .date)
-                .environment(\.locale, Locale(identifier: "ko_KR"))
+            DatePicker("Date", selection: $date, displayedComponents: .date)
+                .environment(\.locale, AppLocale.locale)
                 .labelsHidden()
         }
     }
 
     /// 가는 줄로 나눈 한 줄: 왼쪽은 무엇인지, 오른쪽은 값
-    private func line<Value: View>(_ label: String, @ViewBuilder value: () -> Value) -> some View {
+    private func line<Value: View>(_ label: LocalizedStringKey, @ViewBuilder value: () -> Value) -> some View {
         VStack(spacing: 0) {
             Rectangle().fill(Night.hairline).frame(height: 1)
             HStack {

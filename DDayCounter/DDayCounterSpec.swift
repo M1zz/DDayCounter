@@ -20,9 +20,14 @@ enum DDayCounterSpec: LeeoAppSpec {
         appIdentifier: "com.leeo.DDayCounter"
     )
 
+    /// 앱이 한국어로 떠 있으면 한국어 페이지, 아니면 영어 페이지(docs/en/, 스토어 en-US 와 같은 주소).
+    private static let pages = Bundle.main.preferredLocalizations.first == "ko"
+        ? "https://m1zz.github.io/DDayCounter/"
+        : "https://m1zz.github.io/DDayCounter/en/"
+
     static let legal = LeeoLegalConfig(
-        privacyURL: URL(string: "https://m1zz.github.io/DDayCounter/privacy.html")!,
-        supportURL: URL(string: "https://m1zz.github.io/DDayCounter/support.html")!,
+        privacyURL: URL(string: pages + "privacy.html")!,
+        supportURL: URL(string: pages + "support.html")!,
         createsAccounts: false
     )
 
