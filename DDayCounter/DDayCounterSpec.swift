@@ -55,3 +55,22 @@ enum DDayCounterSpec: LeeoAppSpec {
         ]
     )
 }
+
+// MARK: - 앞으로 만들 것
+//
+// 설정 ▸ 앞으로 만들 기능(`LeeoRoadmapView`)이 이 목록을 그대로 보여 준다.
+// 개발하다 "이건 다음에" 가 생기면 여기에 한 줄을 더한다. 새 항목은 `.planned`, 손대기 시작하면 `.building`,
+// 내보내면 `.shipped("버전")`. id 는 한 번 정하면 바꾸지 않는다. 문구는 사용자 말로, 앱의 모든 언어로 채운다.
+extension DDayCounterSpec {
+    static var roadmap: [LeeoRoadmapItem] {[
+        .init(id: "notify.before", status: .planned,
+              title: String(localized: "Reminders before the day", comment: "Roadmap item: notify.before"),
+              detail: String(localized: "Get a notification a week ahead and the day before, so nothing sneaks up on you.", comment: "Roadmap item detail: notify.before")),
+        .init(id: "calendar.export", status: .planned,
+              title: String(localized: "Add to Calendar", comment: "Roadmap item: calendar.export"),
+              detail: String(localized: "Put this year's and next year's dates straight into your calendar.", comment: "Roadmap item detail: calendar.export")),
+        .init(id: "share.family", status: .planned,
+              title: String(localized: "Share with family", comment: "Roadmap item: share.family"),
+              detail: String(localized: "Send a day to family so everyone counts down to the same date.", comment: "Roadmap item detail: share.family")),
+    ]}
+}

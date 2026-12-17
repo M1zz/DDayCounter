@@ -246,6 +246,17 @@
         }
       }
     },
+    "Add to Calendar" : {
+      "comment" : "Roadmap item: calendar.export",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캘린더에 넣기"
+          }
+        }
+      }
+    },
     "Add your first lunar date" : {
       "localizations" : {
         "ko" : {
@@ -676,6 +687,17 @@
         }
       }
     },
+    "Get a notification a week ahead and the day before, so nothing sneaks up on you." : {
+      "comment" : "Roadmap item detail: notify.before",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일주일 전과 하루 전에 알려 줘서 잊지 않게 해요."
+          }
+        }
+      }
+    },
     "Grandpa's Memorial" : {
       "localizations" : {
         "ko" : {
@@ -1046,12 +1068,34 @@
         }
       }
     },
+    "Put this year's and next year's dates straight into your calendar." : {
+      "comment" : "Roadmap item detail: calendar.export",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "올해와 내년 양력 날짜를 캘린더에 바로 넣어요."
+          }
+        }
+      }
+    },
     "Relationship" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "관계"
+          }
+        }
+      }
+    },
+    "Reminders before the day" : {
+      "comment" : "Roadmap item: notify.before",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "며칠 전에 미리 알림"
           }
         }
       }
@@ -1132,6 +1176,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "잠금 화면에서 디데이를 확인하세요."
+          }
+        }
+      }
+    },
+    "Send a day to family so everyone counts down to the same date." : {
+      "comment" : "Roadmap item detail: share.family",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "챙길 날을 가족에게 보내 같은 날을 함께 세요."
+          }
+        }
+      }
+    },
+    "Share with family" : {
+      "comment" : "Roadmap item: share.family",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족과 함께 보기"
           }
         }
       }
