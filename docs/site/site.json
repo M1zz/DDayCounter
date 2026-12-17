@@ -1,0 +1,38 @@
+{
+  "name": {
+    "en": "Lunar Calculator",
+    "ko": "음력 계산기"
+  },
+  "url": "https://m1zz.github.io/DDayCounter/",
+  "appStoreId": "6819750108",
+  "email": "leeo@kakao.com",
+  "copyright": "Lunar Calculator",
+  "year": 2026,
+  "color": {
+    "light": "#4460E6",
+    "dark": "#8DA2FF",
+    "darkBg": "#0a0d0f"
+  },
+  "shots": [
+    "01-list",
+    "02-editor",
+    "04-list-dark"
+  ],
+  "shotsFrom": "raw",
+  "shotsFallback": "en-US",
+  "frame": "phone",
+  "locales": [
+    {
+      "code": "en",
+      "path": "en/",
+      "shots": "en-US",
+      "name": "English"
+    },
+    {
+      "code": "ko",
+      "path": "",
+      "shots": ".",
+      "name": "한국어"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "title": "Lunar Calculator: count down to lunar birthdays and holidays",
+  "description": "Enter a lunar birthday or memorial day once. The app finds its solar date every year and counts down, right on your widgets.",
+  "hero": {
+    "headline": "Lunar birthdays,\nnever missed again",
+    "lead": "Enter a lunar date once. Lunar Calculator finds the solar date every year, counts the days left and rolls over to next year by itself.",
+    "cta": "Get it free on the App Store",
+    "note": "No sign-up and no ads."
+  },
+  "problem": {
+    "title": "Looking up Mom's birthday again this year?",
+    "text": "A lunar date lands on a different solar day every year, so you end up converting it again and again. This app remembers the lunar month and day for you."
+  },
+  "features": [
+    {
+      "title": "Set it once, for every year",
+      "text": "Save a birthday, memorial day or holiday on the lunar calendar. Leap months are supported, and a birth year tells you which birthday is coming, like the 65th.",
+      "shot": "02-editor"
+    },
+    {
+      "title": "Both calendars, side by side",
+      "text": "Every date shows its lunar date next to this year's solar date and the days left. Pin the one you care about and it stays on your Home Screen and Lock Screen widgets.\nYou can also ask Siri how many days are left.",
+      "shot": "04-list-dark"
+    }
+  ],
+  "steps": {
+    "title": "Three steps to start",
+    "items": [
+      {
+        "title": "Pick lunar or solar",
+        "text": "Each date can use its own calendar."
+      },
+      {
+        "title": "Enter the date",
+        "text": "Add a label such as Mom, Dad or Grandma."
+      },
+      {
+        "title": "Add a widget",
+        "text": "The days left update after midnight."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "What happens in a leap month?",
+        "a": "Leap months are supported. In a year without that leap month, the regular month is used."
+      },
+      {
+        "q": "Can I add solar dates too?",
+        "a": "Yes. Lunar and solar dates live in the same list."
+      },
+      {
+        "q": "Where are my dates stored?",
+        "a": "On your device and in your own iCloud backup. There is no account."
+      },
+      {
+        "q": "Which holidays can I count down to?",
+        "a": "Any lunar date you enter, such as Lunar New Year, Chuseok or Tet."
+      }
+    ]
+  },
+  "closing": {
+    "headline": "Save the next one\nbefore you forget",
+    "cta": "Get it free on the App Store"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "languages": "Language",
+    "privacy": "Privacy Policy",
+    "contact": "Questions or ideas? Email {email}.",
+    "links": [
+      [
+        "Support",
+        "support.html"
+      ]
+    ]
+  }
+}

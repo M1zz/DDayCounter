@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>음력 계산기: 음력 생일과 기일을 해마다 알아서</title>
+  <meta name="description" content="음력 생일이나 기일을 한 번만 적어 두세요. 해마다 양력 날짜를 찾아 남은 날을 세고, 위젯에 보여 줍니다.">
+  <meta name="theme-color" content="#4460E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d0f" media="(prefers-color-scheme: dark)">
+  <meta name="apple-itunes-app" content="app-id=6819750108">
+  <link rel="canonical" href="https://m1zz.github.io/DDayCounter/ko/">
+  <link rel="alternate" hreflang="en" href="https://m1zz.github.io/DDayCounter/en/">
+  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/DDayCounter/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/DDayCounter/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="음력 계산기: 음력 생일과 기일을 해마다 알아서">
+  <meta property="og:description" content="음력 생일이나 기일을 한 번만 적어 두세요. 해마다 양력 날짜를 찾아 남은 날을 세고, 위젯에 보여 줍니다.">
+  <meta property="og:url" content="https://m1zz.github.io/DDayCounter/ko/">
+  <meta property="og:image" content="https://m1zz.github.io/DDayCounter/img/ko/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../sitegen.css">
+  <style>:root{--accent:#4460E6}@media (prefers-color-scheme:dark){:root{--accent:#8DA2FF}}</style>
+  <script>document.documentElement.classList.add("js")</script>
+<!-- seo:app -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "음력 계산기: 음력 생일 디데이 · 양력 변환", "description": "음력 생일이나 기일을 한 번만 적어 두세요. 해마다 양력 날짜를 찾아 남은 날을 세고, 위젯에 보여 줍니다.", "url": "https://m1zz.github.io/DDayCounter/ko/", "inLanguage": "ko", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/16/71/f5/1671f58b-7800-c88f-8ba1-74306be9ce78/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg", "downloadUrl": "https://apps.apple.com/kr/app/%EC%9D%8C%EB%A0%A5-%EA%B3%84%EC%82%B0%EA%B8%B0-%EC%9D%8C%EB%A0%A5-%EC%83%9D%EC%9D%BC-%EB%94%94%EB%8D%B0%EC%9D%B4-%EC%96%91%EB%A0%A5-%EB%B3%80%ED%99%98/id6819750108", "author": {"@type": "Person", "name": "hyunho lee"}, "offers": {"@type": "Offer", "price": 0.0, "priceCurrency": "KRW"}}</script>
+<!-- /seo:app -->
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="bar">
+    <a class="brand" href="../ko/"><img src="../icon.png" alt="" width="32" height="32">음력 계산기</a>
+    <a class="lang-link" href="#languages">언어</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="copy">
+        <h1>음력 생일,<br>이제 놓치지 않아요</h1>
+        <p class="lead">음력 날짜를 한 번만 적으면 해마다 양력 날짜를 찾아 남은 날을 셉니다. 지나면 알아서 내년으로 넘어가요.</p>
+        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6819750108?pt=121139664&ct=web-landing">App Store에서 무료로 받기</a></div>
+        <p class="muted small">가입도 광고도 없어요.</p>
+      </div>
+      <div class="phone"><img src="../img/ko/01-list.jpg" alt="음력 생일, 이제 놓치지 않아요" width="600" height="1303" decoding="async"></div>
+    </section>
+
+
+
+    <section class="problem reveal">
+      <h2>올해도 엄마 생신을 검색하셨나요?</h2>
+      <p>음력 날짜는 해마다 양력 날짜가 달라져 매번 다시 찾게 됩니다. 음력 계산기는 음력 달과 날을 대신 기억해요.</p>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>한 번 적으면 해마다</h2>
+        <p>생일, 기일, 명절을 음력으로 저장해요. 윤달도 되고, 태어난 해를 적으면 몇 번째 생일인지도 나옵니다.</p>
+      </div>
+      <div class="phone"><img src="../img/ko/02-editor.jpg" alt="한 번 적으면 해마다" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>음력과 양력을 나란히</h2>
+        <p>날짜마다 음력과 올해 양력, 남은 날이 함께 보여요. 하나를 고정해 두면 홈 화면과 잠금 화면 위젯에 늘 떠 있습니다.<br>며칠 남았는지 Siri에게 물어봐도 돼요.</p>
+      </div>
+      <div class="phone"><img src="../img/ko/04-list-dark.jpg" alt="음력과 양력을 나란히" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="reveal">
+      <h2>세 단계면 시작</h2>
+      <ol class="steps"><li class="card"><span class="n">1</span><h3>음력인지 양력인지 고르기</h3><p>날짜마다 따로 고를 수 있어요.</p></li>
+<li class="card"><span class="n">2</span><h3>날짜 적기</h3><p>엄마, 아빠, 할머니처럼 누구의 날인지도 남겨요.</p></li>
+<li class="card"><span class="n">3</span><h3>위젯 올리기</h3><p>자정이 지나면 남은 날이 저절로 바뀌어요.</p></li></ol>
+    </section>
+
+
+
+
+    <section class="reveal" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq"><details><summary>윤달은 어떻게 되나요?</summary><p>윤달을 지원해요. 그 윤달이 없는 해에는 평달로 셉니다.</p></details>
+<details><summary>양력 날짜도 넣을 수 있나요?</summary><p>네. 한 목록에서 함께 셉니다.</p></details>
+<details><summary>날짜는 어디에 저장되나요?</summary><p>이 기기와 내 iCloud 백업에만 있어요. 계정이 없습니다.</p></details></div>
+      <p class="contact">궁금한 점이나 의견은 <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> 로 보내 주세요.</p>
+    </section>
+
+    <section class="closing reveal">
+      <h2>다음 날짜부터<br>적어 두세요</h2>
+      <a class="cta" href="https://apps.apple.com/app/id6819750108?pt=121139664&ct=web-landing">App Store에서 무료로 받기</a>
+    </section>
+  </main>
+
+  <footer>
+    <nav id="languages" class="langs" aria-label="언어"><a href="../en/" hreflang="en" lang="en">English</a>
+<a href="../ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a></nav>
+    <p><a href="../privacy.html">개인정보처리방침</a> · <a href="../support.html">지원</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 Lunar Calculator</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    document.querySelectorAll(".langs a").forEach(a => a.addEventListener("click", () => {
+      try { localStorage.setItem("sitegen-lang", a.hreflang) } catch (e) {}
+    }));
+  </script>
+</body>
+</html>

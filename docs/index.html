@@ -1,60 +1,128 @@
-<!DOCTYPE html>
-<html lang="ko">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>음력 계산기</title>
-<link rel="alternate" hreflang="ko" href="https://m1zz.github.io/DDayCounter/">
-<link rel="alternate" hreflang="en" href="https://m1zz.github.io/DDayCounter/en/">
-<link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/DDayCounter/">
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(160deg, #6d8bff 0%, #4c6ef5 45%, #2a2168 100%);
-    min-height: 100vh; color: #fff; display: flex; align-items: center; justify-content: center;
-    -webkit-font-smoothing: antialiased; text-align: center; padding: 24px;
-  }
-  .box { max-width: 460px; }
-  .moon { font-size: 84px; line-height: 1; }
-  h1 { font-size: 34px; margin: 18px 0 6px; }
-  p { color: rgba(255,255,255,0.9); font-size: 17px; line-height: 1.6; margin: 0 0 28px; }
-  .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  a.btn { display: inline-block; padding: 14px 26px; border-radius: 14px; font-weight: 600;
-    text-decoration: none; font-size: 16px; }
-  .primary { background: #fff; color: #3b41a0; }
-  .ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
-  a.btn:hover { opacity: 0.92; }
-</style>
-<style>
-  .lang { position: absolute; top: 18px; right: 20px; font-size: 14px; }
-  .lang a { color: #fff; text-decoration: none; opacity: 0.9; }
-  .lang a:hover { text-decoration: underline; }
-  .lang .on { color: #fff; font-weight: 700; }
-</style>
-<meta name="description" content="음력 계산기 중요한 날짜를 양력·음력으로 관리하고 위젯으로 남은 일수를 확인하는 iOS 앱">
-<link rel="canonical" href="https://m1zz.github.io/DDayCounter/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="음력 계산기">
-<meta property="og:description" content="음력 계산기 중요한 날짜를 양력·음력으로 관리하고 위젯으로 남은 일수를 확인하는 iOS 앱">
-<meta property="og:url" content="https://m1zz.github.io/DDayCounter/">
-<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/16/71/f5/1671f58b-7800-c88f-8ba1-74306be9ce78/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="apple-itunes-app" content="app-id=6819750108">
-<!-- seo:app -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "음력 계산기: 음력 생일 디데이 · 양력 변환", "description": "음력 계산기 중요한 날짜를 양력·음력으로 관리하고 위젯으로 남은 일수를 확인하는 iOS 앱", "url": "https://m1zz.github.io/DDayCounter/", "inLanguage": "ko", "operatingSystem": "iOS", "applicationCategory": "LifestyleApplication", "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/16/71/f5/1671f58b-7800-c88f-8ba1-74306be9ce78/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg", "downloadUrl": "https://apps.apple.com/kr/app/%EC%9D%8C%EB%A0%A5-%EA%B3%84%EC%82%B0%EA%B8%B0-%EC%9D%8C%EB%A0%A5-%EC%83%9D%EC%9D%BC-%EB%94%94%EB%8D%B0%EC%9D%B4-%EC%96%91%EB%A0%A5-%EB%B3%80%ED%99%98/id6819750108", "author": {"@type": "Person", "name": "hyunho lee"}, "offers": {"@type": "Offer", "price": 0.0, "priceCurrency": "KRW"}}</script>
-<!-- /seo:app -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunar Calculator: count down to lunar birthdays and holidays</title>
+  <meta name="description" content="Enter a lunar birthday or memorial day once. The app finds its solar date every year and counts down, right on your widgets.">
+  <meta name="theme-color" content="#4460E6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d0f" media="(prefers-color-scheme: dark)">
+  <meta name="apple-itunes-app" content="app-id=6819750108">
+  <link rel="canonical" href="https://m1zz.github.io/DDayCounter/en/">
+  <link rel="alternate" hreflang="en" href="https://m1zz.github.io/DDayCounter/en/">
+  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/DDayCounter/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/DDayCounter/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lunar Calculator: count down to lunar birthdays and holidays">
+  <meta property="og:description" content="Enter a lunar birthday or memorial day once. The app finds its solar date every year and counts down, right on your widgets.">
+  <meta property="og:url" content="https://m1zz.github.io/DDayCounter/en/">
+  <meta property="og:image" content="https://m1zz.github.io/DDayCounter/img/en/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="sitegen.css">
+  <style>:root{--accent:#4460E6}@media (prefers-color-scheme:dark){:root{--accent:#8DA2FF}}</style>
+  <script>document.documentElement.classList.add("js")</script>
+  <script>(function () {
+    var P = {"en": "en/", "ko": "ko/"}, here = "en", want;
+    try { want = localStorage.getItem("sitegen-lang"); } catch (e) {}
+    function match(tag) {
+      var t = (tag || "").toLowerCase(), b = t.split("-")[0], ks = Object.keys(P), i;
+      for (i = 0; i < ks.length; i++) if (ks[i].toLowerCase() === t) return ks[i];
+      if (b === "zh") return /hant|tw|hk|mo/.test(t) ? (P["zh-Hant"] !== undefined ? "zh-Hant" : null) : (P["zh-Hans"] !== undefined ? "zh-Hans" : null);
+      if (b === "no" || b === "nn") b = "nb";
+      if (P[b] !== undefined) return b;
+      for (i = 0; i < ks.length; i++) if (ks[i].toLowerCase().split("-")[0] === b) return ks[i];
+      return null;
+    }
+    if (!(want in P)) {
+      want = null;
+      var ls = navigator.languages || [navigator.language];
+      for (var i = 0; i < ls.length && !want; i++) want = match(ls[i]);
+    }
+    if (want && want !== here) location.replace(P[want] + location.hash);
+  })();</script>
 </head>
 <body>
-  <div class="lang"><span class="on">한국어</span> · <a href="en/" hreflang="en" lang="en">English</a></div>
-  <div class="box">
-    <div class="moon">🌙</div>
-    <h1>음력 계산기</h1>
-    <p>중요한 날짜를 양력·음력으로 관리하고<br>위젯으로 남은 일수를 확인하는 iOS 앱</p>
-    <div class="links">
-      <a class="btn primary" href="support.html">지원 (Support)</a>
-      <a class="btn ghost" href="privacy.html">개인정보 처리방침</a>
-    </div>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="en/"><img src="icon.png" alt="" width="32" height="32">Lunar Calculator</a>
+    <a class="lang-link" href="#languages">Language</a>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="copy">
+        <h1>Lunar birthdays,<br>never missed again</h1>
+        <p class="lead">Enter a lunar date once. Lunar Calculator finds the solar date every year, counts the days left and rolls over to next year by itself.</p>
+        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6819750108?pt=121139664&ct=web-landing">Get it free on the App Store</a></div>
+        <p class="muted small">No sign-up and no ads.</p>
+      </div>
+      <div class="phone"><img src="img/en/01-list.jpg" alt="Lunar birthdays, never missed again" width="600" height="1303" decoding="async"></div>
+    </section>
+
+
+
+    <section class="problem reveal">
+      <h2>Looking up Mom's birthday again this year?</h2>
+      <p>A lunar date lands on a different solar day every year, so you end up converting it again and again. This app remembers the lunar month and day for you.</p>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>Set it once, for every year</h2>
+        <p>Save a birthday, memorial day or holiday on the lunar calendar. Leap months are supported, and a birth year tells you which birthday is coming, like the 65th.</p>
+      </div>
+      <div class="phone"><img src="img/en/02-editor.jpg" alt="Set it once, for every year" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>Both calendars, side by side</h2>
+        <p>Every date shows its lunar date next to this year's solar date and the days left. Pin the one you care about and it stays on your Home Screen and Lock Screen widgets.<br>You can also ask Siri how many days are left.</p>
+      </div>
+      <div class="phone"><img src="img/en/04-list-dark.jpg" alt="Both calendars, side by side" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="reveal">
+      <h2>Three steps to start</h2>
+      <ol class="steps"><li class="card"><span class="n">1</span><h3>Pick lunar or solar</h3><p>Each date can use its own calendar.</p></li>
+<li class="card"><span class="n">2</span><h3>Enter the date</h3><p>Add a label such as Mom, Dad or Grandma.</p></li>
+<li class="card"><span class="n">3</span><h3>Add a widget</h3><p>The days left update after midnight.</p></li></ol>
+    </section>
+
+
+
+
+    <section class="reveal" id="faq">
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>What happens in a leap month?</summary><p>Leap months are supported. In a year without that leap month, the regular month is used.</p></details>
+<details><summary>Can I add solar dates too?</summary><p>Yes. Lunar and solar dates live in the same list.</p></details>
+<details><summary>Where are my dates stored?</summary><p>On your device and in your own iCloud backup. There is no account.</p></details>
+<details><summary>Which holidays can I count down to?</summary><p>Any lunar date you enter, such as Lunar New Year, Chuseok or Tet.</p></details></div>
+      <p class="contact">Questions or ideas? Email <a href="mailto:leeo@kakao.com">leeo@kakao.com</a>.</p>
+    </section>
+
+    <section class="closing reveal">
+      <h2>Save the next one<br>before you forget</h2>
+      <a class="cta" href="https://apps.apple.com/app/id6819750108?pt=121139664&ct=web-landing">Get it free on the App Store</a>
+    </section>
+  </main>
+
+  <footer>
+    <nav id="languages" class="langs" aria-label="Language"><a href="en/" hreflang="en" lang="en" aria-current="page">English</a>
+<a href="ko/" hreflang="ko" lang="ko">한국어</a></nav>
+    <p><a href="en/privacy.html">Privacy Policy</a> · <a href="en/support.html">Support</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 Lunar Calculator</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    document.querySelectorAll(".langs a").forEach(a => a.addEventListener("click", () => {
+      try { localStorage.setItem("sitegen-lang", a.hreflang) } catch (e) {}
+    }));
+  </script>
 </body>
 </html>
