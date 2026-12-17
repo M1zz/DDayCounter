@@ -17,6 +17,7 @@ struct SupportView: View {
                 Section {
                     // 전부 LeeoKit 이 준다
                     LeeoSupportSection<DDayCounterSpec>()
+                    LeeoShareAppLink<DDayCounterSpec>()
                 }
             }
             .navigationTitle("Support")
