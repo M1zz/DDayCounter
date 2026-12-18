@@ -10,6 +10,7 @@ import SwiftUI
 struct DDayEditorView: View {
     @EnvironmentObject var store: DDayStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// nil 이면 새로 추가, 값이 있으면 편집
     let item: DDayItem?
@@ -194,12 +195,15 @@ struct DDayEditorView: View {
                         .foregroundStyle(i == 0 ? Night.moon : Night.starlight)
                 }
             }
+            .textSelection(.enabled)
             Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 0) {
                 Text(count.number)
                     .font(.title.weight(.black))
                     .monospacedDigit()
                     .foregroundStyle(Night.coral)
+                    .contentTransition(.numericText())
+                    .animation(reduceMotion ? nil : .snappy, value: count.number)
                 Text(count.unit)
                     .font(.caption.weight(.semibold))
             }
@@ -317,6 +321,7 @@ struct DDayEditorView: View {
         if let d = KoreanLunar.occurrence(month: lunarMonth, day: lunarDay,
                                           isLeap: lunarIsLeap, inGregorianYear: lunarYear) {
             date = d
+            DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
         }
     }
 
@@ -366,6 +371,17 @@ struct DDayEditorView: View {
             if pinToWidget { store.pinnedID = newItem.id }
         }
         dismiss()
+    }
+}
+
+extension DDayItem {
+    /// 음력 날짜를 고르면 바뀐 양력 날짜와 남은 날이 화면 다른 곳에 나온다 — VoiceOver 로도 바로 들려준다.
+    static func announceConverted(date: Date, repeatsYearly: Bool) {
+        let preview = DDayItem(title: "", date: date, style: .dday, colorHex: "", symbol: "",
+                               repeatsYearly: repeatsYearly, isLunar: true)
+        let c = preview.countParts()
+        let count = c.unit.isEmpty ? c.number : c.number + (AppLocale.isKorean ? "" : " ") + c.unit
+        AccessibilityNotification.Announcement("\(preview.solarDateText()), \(count)").post()
     }
 }
 

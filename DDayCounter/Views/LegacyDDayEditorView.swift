@@ -13,6 +13,7 @@ import SwiftUI
 struct LegacyDDayEditorView: View {
     @EnvironmentObject var store: DDayStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// nil 이면 새로 추가, 값이 있으면 편집
     let item: DDayItem?
@@ -110,6 +111,8 @@ struct LegacyDDayEditorView: View {
                     Text(previewText)
                         .font(.system(size: 28, weight: .bold, design: .rounded))
                         .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
+                        .contentTransition(.numericText())
+                        .animation(reduceMotion ? nil : .snappy, value: previewText)
                         .frame(maxWidth: .infinity, alignment: .center)
                         .padding(.vertical, 4)
                 }
@@ -118,20 +121,23 @@ struct LegacyDDayEditorView: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(DDayPalette.symbols, id: \.self) { s in
-                                Text(s)
-                                    .font(.system(size: 26))
-                                    .frame(width: 44, height: 44)
-                                    .background(
-                                        Circle().fill(symbol == s
-                                                      ? (Color(hex: colorHex) ?? .accentColor).opacity(0.2)
-                                                      : Color.gray.opacity(0.1))
-                                    )
-                                    .overlay(
-                                        Circle().stroke(symbol == s
-                                                        ? (Color(hex: colorHex) ?? .accentColor)
-                                                        : .clear, lineWidth: 2)
-                                    )
-                                    .onTapGesture { symbol = s }
+                                Button { symbol = s } label: {
+                                    Text(s)
+                                        .font(.system(size: 26))
+                                        .frame(width: 44, height: 44)
+                                        .background(
+                                            Circle().fill(symbol == s
+                                                          ? (Color(hex: colorHex) ?? .accentColor).opacity(0.2)
+                                                          : Color.gray.opacity(0.1))
+                                        )
+                                        .overlay(
+                                            Circle().stroke(symbol == s
+                                                            ? (Color(hex: colorHex) ?? .accentColor)
+                                                            : .clear, lineWidth: 2)
+                                        )
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityAddTraits(symbol == s ? .isSelected : [])
                             }
                         }
                         .padding(.vertical, 4)
@@ -142,14 +148,20 @@ struct LegacyDDayEditorView: View {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 12) {
                             ForEach(DDayPalette.colors, id: \.self) { hex in
-                                Circle()
-                                    .fill(Color(hex: hex) ?? .accentColor)
-                                    .frame(width: 34, height: 34)
-                                    .overlay(
-                                        Circle().stroke(.primary, lineWidth: colorHex == hex ? 3 : 0)
-                                            .padding(2)
-                                    )
-                                    .onTapGesture { colorHex = hex }
+                                Button { colorHex = hex } label: {
+                                    Circle()
+                                        .fill(Color(hex: hex) ?? .accentColor)
+                                        .frame(width: 34, height: 34)
+                                        .overlay(
+                                            Circle().stroke(.primary, lineWidth: colorHex == hex ? 3 : 0)
+                                                .padding(2)
+                                        )
+                                        .frame(width: 44, height: 44)
+                                        .contentShape(Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(DDayPalette.name(ofColor: hex))
+                                .accessibilityAddTraits(colorHex == hex ? .isSelected : [])
                             }
                         }
                         .padding(.vertical, 4)
@@ -203,9 +215,12 @@ struct LegacyDDayEditorView: View {
                     Text(preview.countText())
                         .font(.headline)
                         .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
+                        .contentTransition(.numericText())
+                        .animation(reduceMotion ? nil : .snappy, value: preview.countText())
                 }
                 Text(preview.solarDateText())
                     .font(.body.weight(.semibold))
+                    .textSelection(.enabled)
                 if let detail = nextOccurrenceDetail(preview) {
                     Text(detail)
                         .font(.subheadline)
@@ -323,6 +338,7 @@ struct LegacyDDayEditorView: View {
             Spacer()
             Text(solarDateString)
                 .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
+                .textSelection(.enabled)
         }
         .font(.subheadline)
     }
@@ -336,6 +352,7 @@ struct LegacyDDayEditorView: View {
         if let d = KoreanLunar.occurrence(month: lunarMonth, day: lunarDay,
                                           isLeap: lunarIsLeap, inGregorianYear: lunarYear) {
             date = d
+            DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
         }
     }
 

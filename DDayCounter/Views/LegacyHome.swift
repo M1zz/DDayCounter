@@ -38,6 +38,7 @@ struct LegacyContentView: View {
                         Image(systemName: "plus")
                     }
                     .accessibilityLabel("Add a Date")
+                    .accessibilityInputLabels(["Add a Date", "Add", "New Date"])
                 }
             }
             .sheet(item: $editor) { target in
@@ -107,6 +108,7 @@ struct LegacyContentView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .sensoryFeedback(.selection, trigger: store.pinnedID)
     }
 }
 
@@ -114,49 +116,57 @@ struct LegacyContentView: View {
 struct LegacyDDayRow: View {
     let item: DDayItem
     let isPinned: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(item.color.opacity(0.15))
-                    .frame(width: 52, height: 52)
-                Text(item.symbol)
-                    .font(.system(size: 26))
-            }
+        // 큰 글씨에서는 남은 날을 이름 아래로 내려 이름이 잘리지 않게 한다
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+            : AnyLayout(HStackLayout(spacing: 14))
+        layout {
+            HStack(spacing: 14) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(item.color.opacity(0.15))
+                        .frame(width: 52, height: 52)
+                    Text(item.symbol)
+                        .font(.system(size: 26))
+                }
 
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    if !item.relation.isEmpty {
-                        LegacyRelationTag(text: item.relation, color: item.color)
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        if !item.relation.isEmpty {
+                            LegacyRelationTag(text: item.relation, color: item.color)
+                        }
+                        Text(item.title)
+                            .font(.headline)
+                            .foregroundStyle(.primary)
+                        if isPinned {
+                            Image(systemName: "pin.fill")
+                                .font(.caption2)
+                                .foregroundStyle(.orange)
+                        }
                     }
-                    Text(item.title)
-                        .font(.headline)
-                        .foregroundStyle(.primary)
-                    if isPinned {
-                        Image(systemName: "pin.fill")
-                            .font(.caption2)
-                            .foregroundStyle(.orange)
+                    if let lunar = item.lunarText() {
+                        Text(lunar)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        Text(item.solarDateText())
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text(item.solarDateText())
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
                 }
-                if let lunar = item.lunarText() {
-                    Text(lunar)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    Text(item.solarDateText())
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text(item.solarDateText())
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
             }
 
-            Spacer()
+            if !typeSize.isAccessibilitySize { Spacer() }
 
             Text(item.countText())
-                .font(.system(size: 20, weight: .bold, design: .rounded))
+                .font(.title3.weight(.bold))
+                .fontDesign(.rounded)
                 .foregroundStyle(item.color)
         }
         .padding(.vertical, 4)
@@ -185,25 +195,18 @@ struct LegacyEmptyStateView: View {
     let onAdd: () -> Void
 
     var body: some View {
-        VStack(spacing: 18) {
-            Image(systemName: "calendar.badge.clock")
-                .font(.system(size: 64))
-                .foregroundStyle(.tint)
-            Text("No countdowns yet")
-                .font(.title3.bold())
+        ContentUnavailableView {
+            Label("No countdowns yet", systemImage: "calendar.badge.clock")
+        } description: {
             Text("Add the dates that matter and\nkeep them in view with Home and Lock Screen widgets.")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+        } actions: {
             Button(action: onAdd) {
                 Label("Add a Date", systemImage: "plus")
                     .font(.headline)
                     .padding(.horizontal, 8)
             }
             .buttonStyle(.borderedProminent)
-            .padding(.top, 6)
         }
-        .padding()
     }
 }
 

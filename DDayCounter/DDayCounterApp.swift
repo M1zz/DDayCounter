@@ -49,6 +49,8 @@ struct DDayCounterApp: App {
             .onChange(of: store.items.count) { old, new in
                 if new > old { LeeoEngagement.shared.registerSignificantEvent() }
             }
+            // 저장했다는 손끝 확인
+            .sensoryFeedback(.success, trigger: store.items.count) { old, new in new > old }
             // 감사 · 축하 · 새 버전 안내 (LeeoKit)
             .leeoCelebrations(appName: DDayCounterSpec.displayName)
             // 디데이를 넣어 본 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)

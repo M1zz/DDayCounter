@@ -33,6 +33,21 @@ enum DDayPalette {
         "#212529"  // 블랙
     ]
 
+    /// VoiceOver 가 읽는 색 이름 (색 고르개에서 무슨 색인지 들려준다)
+    static func name(ofColor hex: String) -> String {
+        switch hex {
+        case "#4C6EF5": return String(localized: "Indigo", comment: "Color name")
+        case "#FF6B6B": return String(localized: "Red", comment: "Color name")
+        case "#F59F00": return String(localized: "Orange", comment: "Color name")
+        case "#40C057": return String(localized: "Green", comment: "Color name")
+        case "#7048E8": return String(localized: "Purple", comment: "Color name")
+        case "#1098AD": return String(localized: "Teal", comment: "Color name")
+        case "#E64980": return String(localized: "Pink", comment: "Color name")
+        case "#212529": return String(localized: "Black", comment: "Color name")
+        default: return hex
+        }
+    }
+
     static let symbols: [String] = [
         "🎯", "📚", "❤️", "🎂", "✈️", "💍", "🎓", "🏆",
         "🍼", "🎄", "🎉", "💼", "🏥", "🐣", "🌸", "⭐️"

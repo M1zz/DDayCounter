@@ -196,6 +196,17 @@
         }
       }
     },
+    "Add" : {
+      "comment" : "Voice Control name for the add button",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가"
+          }
+        }
+      }
+    },
     "Add a Date" : {
       "localizations" : {
         "ko" : {
@@ -283,6 +294,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "생일"
+          }
+        }
+      }
+    },
+    "Black" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검정"
           }
         }
       }
@@ -708,6 +730,17 @@
         }
       }
     },
+    "Green" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초록"
+          }
+        }
+      }
+    },
     "Icon" : {
       "localizations" : {
         "ko" : {
@@ -724,6 +757,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@년은 %2$@"
+          }
+        }
+      }
+    },
+    "Indigo" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남색"
           }
         }
       }
@@ -908,6 +952,17 @@
         }
       }
     },
+    "New Date" : {
+      "comment" : "Voice Control name for the add button",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "새 날짜"
+          }
+        }
+      }
+    },
     "New dates start on this calendar.\nYou can change it for each date later." : {
       "localizations" : {
         "ko" : {
@@ -1008,6 +1063,17 @@
         }
       }
     },
+    "Orange" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주황"
+          }
+        }
+      }
+    },
     "Others" : {
       "localizations" : {
         "ko" : {
@@ -1048,12 +1114,34 @@
         }
       }
     },
+    "Pink" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분홍"
+          }
+        }
+      }
+    },
     "Previews the redesigned moon-themed screens. You can switch back anytime" : {
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "달 모양으로 새로 짠 화면을 먼저 봅니다. 언제든 되돌릴 수 있어요"
+          }
+        }
+      }
+    },
+    "Purple" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보라"
           }
         }
       }
@@ -1075,6 +1163,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "올해와 내년 양력 날짜를 캘린더에 바로 넣어요."
+          }
+        }
+      }
+    },
+    "Red" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빨강"
           }
         }
       }
@@ -1318,6 +1417,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "눌러서 고치기"
+          }
+        }
+      }
+    },
+    "Teal" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "청록"
           }
         }
       }

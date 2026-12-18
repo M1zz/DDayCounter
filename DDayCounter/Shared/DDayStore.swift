@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import OSLog
 import WidgetKit
 
 /// 앱과 위젯이 공유하는 상수
@@ -20,12 +21,15 @@ enum AppGroup {
     static let calendarModeKey = "calendarMode"
     /// 앱 최초 실행 시 달력 모드 선택을 마쳤는지 여부 저장 키
     static let calendarModeChosenKey = "calendarModeChosen"
+    /// 읽지 못한 디데이 원본을 지우지 않고 남겨 두는 키 (다음 버전이 읽거나 백업에서 되찾을 수 있게)
+    static let unreadableKey = "ddayItems.unreadable"
 }
 
 /// 디데이 데이터를 관리하고 App Group UserDefaults에 영속화하는 저장소
 final class DDayStore: ObservableObject {
 
     static let shared = DDayStore()
+    private static let log = Logger(subsystem: "com.leeo.DDayCounter", category: "store")
 
     @Published var items: [DDayItem] = [] {
         didSet { persist() }
@@ -144,20 +148,28 @@ final class DDayStore: ObservableObject {
 
     private func persist() {
         guard let defaults else { return }
-        if let data = try? JSONEncoder().encode(items) {
-            defaults.set(data, forKey: AppGroup.storageKey)
+        do {
+            defaults.set(try JSONEncoder().encode(items), forKey: AppGroup.storageKey)
+        } catch {
+            Self.log.error("디데이 저장 실패: \(error.localizedDescription, privacy: .public)")
         }
         WidgetCenter.shared.reloadAllTimelines()
     }
 
     private func load() {
-        guard let defaults,
-              let data = defaults.data(forKey: AppGroup.storageKey),
-              let decoded = try? JSONDecoder().decode([DDayItem].self, from: data) else {
-            items = []
-            return
+        guard let defaults else { return }
+        if let data = defaults.data(forKey: AppGroup.storageKey) {
+            do {
+                items = try JSONDecoder().decode([DDayItem].self, from: data)
+            } catch {
+                // 못 읽은 원본은 따로 남긴다 — 빈 목록이 저장되며 덮어써도 기록은 사라지지 않는다.
+                // 먼저 남긴 원본이 있으면 그것을 지킨다(그 뒤 저장된 것은 빈 목록일 테니).
+                Self.log.error("디데이를 읽지 못해 원본을 보존: \(error.localizedDescription, privacy: .public)")
+                if defaults.data(forKey: AppGroup.unreadableKey) == nil {
+                    defaults.set(data, forKey: AppGroup.unreadableKey)
+                }
+            }
         }
-        items = decoded
         if let str = defaults.string(forKey: AppGroup.pinnedKey) {
             pinnedID = UUID(uuidString: str)
         }

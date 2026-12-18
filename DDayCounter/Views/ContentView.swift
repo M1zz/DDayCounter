@@ -62,6 +62,7 @@ struct ContentView: View {
                     .contentShape(Rectangle())
             }
             .accessibilityLabel("Add a Date")
+            .accessibilityInputLabels(["Add a Date", "Add", "New Date"])
         }
         .padding(.leading, 20)
         .padding(.trailing, 8)
@@ -103,6 +104,7 @@ struct ContentView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        .sensoryFeedback(.selection, trigger: store.pinnedID)
     }
 
     /// 한 줄: 누르면 고치기, 밀어서 위젯 고정 · 지우기
@@ -249,18 +251,24 @@ struct NearestDayView: View {
 struct DDayRow: View {
     let item: DDayItem
     let isPinned: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let count = item.countParts()
-        HStack(spacing: 14) {
-            MoonView(lunarDay: item.moonDay(), size: 34)
-            VStack(alignment: .leading, spacing: 3) {
-                TitleLine(item: item, isPinned: isPinned, font: .headline)
-                Text(item.shortDateLine())
-                    .font(.subheadline)
-                    .foregroundStyle(Night.starlight)
+        // 큰 글씨에서는 남은 날을 이름 아래로 내려 이름이 잘리지 않게 한다
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(spacing: 14))
+        layout {
+            HStack(spacing: 14) {
+                MoonView(lunarDay: item.moonDay(), size: 34)
+                VStack(alignment: .leading, spacing: 3) {
+                    TitleLine(item: item, isPinned: isPinned, font: .headline)
+                    Text(item.shortDateLine())
+                        .font(.subheadline)
+                        .foregroundStyle(Night.starlight)
+                }
             }
-            Spacer(minLength: 8)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(count.number)
                     .font(.title2.weight(.bold))
@@ -276,6 +284,8 @@ struct DDayRow: View {
         }
         .contentShape(Rectangle())
     }
+
+    private var count: (number: String, unit: String) { item.countParts() }
 }
 
 /// 이름과 누구의 날인지, 위젯에 고정했는지
@@ -301,6 +311,7 @@ struct TitleLine: View {
             }
         }
         .lineLimit(1)
+        .allowsTightening(true)
     }
 }
 

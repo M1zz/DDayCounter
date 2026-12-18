@@ -189,8 +189,9 @@ extension DDayItem {
 // MARK: - 샘플 데이터
 
 extension DDayItem {
+    /// 위젯이 아직 데이터를 못 받았을 때 그리는 자리 표시 (화면 언어로)
     static let sample = DDayItem(
-        title: "수능",
+        title: String(localized: "Exam Day"),
         date: Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 19)) ?? Date(),
         style: .dday,
         colorHex: "#4C6EF5",
