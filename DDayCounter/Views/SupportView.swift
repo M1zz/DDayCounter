@@ -15,6 +15,9 @@ struct SupportView: View {
         NavigationStack {
             List {
                 Section {
+                    LeeoTipJarLink<DDayCounterSpec>(tipJar: DDayCounterSpec.tipJar)
+                }
+                Section {
                     // 전부 LeeoKit 이 준다
                     LeeoSupportSection<DDayCounterSpec>()
                     LeeoShareAppLink<DDayCounterSpec>()

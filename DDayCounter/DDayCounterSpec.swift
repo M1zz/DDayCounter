@@ -31,8 +31,13 @@ enum DDayCounterSpec: LeeoAppSpec {
         createsAccounts: false
     )
 
-    /// 무료 앱. 파는 것이 없다.
+    /// 무료 앱. 기능은 팔지 않고 응원(팁)만 받는다.
     static let monetization = LeeoMonetization.free
+
+    /// 개발자 응원(팁). 소모성 세 가지, 작은 것부터. 기능을 열지 않는다 — 무료 앱이라 혼자 돈다(`startStandalone`).
+    @MainActor static let tipJar = LeeoTipJar(config: LeeoTipJarConfig(productIDs: [
+        "com.leeo.DDayCounter.tip.small", "com.leeo.DDayCounter.tip.medium", "com.leeo.DDayCounter.tip.large",
+    ]))
 
     /// 디데이 목록은 위젯과 앱 그룹으로 나눠 쓴다 — 백업 금고가 그것도 함께 뜬다.
     static let appGroups = ["group.com.leeo.DDayCounter"]

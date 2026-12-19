@@ -55,6 +55,8 @@ struct DDayCounterApp: App {
             .leeoCelebrations(appName: DDayCounterSpec.displayName)
             // 디데이를 넣어 본 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)
             .leeoSatisfactionCheck(DDayCounterSpec.self)
+            // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
+            .task { await DDayCounterSpec.tipJar.startStandalone() }
         }
     }
 
