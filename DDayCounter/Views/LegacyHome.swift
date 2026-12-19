@@ -94,6 +94,7 @@ struct LegacyContentView: View {
             } footer: {
                 Text("Swipe a row right to choose the date for the widget. The one marked 📌 shows on the widget.")
                     .font(.caption)
+                    .foregroundStyle(Color.subText)
             }
             // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
             Section {
@@ -103,8 +104,10 @@ struct LegacyContentView: View {
                     .listRowBackground(Color.clear)
             } header: {
                 Text("Siri & Shortcuts")
+                    .foregroundStyle(Color.subText)
             } footer: {
                 Text("Say these to Siri without opening the app, or use them in the Shortcuts app.")
+                    .foregroundStyle(Color.subText)
             }
         }
         .listStyle(.insetGrouped)
@@ -123,8 +126,12 @@ struct LegacyDDayRow: View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
             : AnyLayout(HStackLayout(spacing: 14))
+        // 이름표와 이름도 위아래로 두어 이름이 글자마다 꺾이지 않게 한다
+        let nameLayout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 6))
         layout {
-            HStack(spacing: 14) {
+            layout {
                 ZStack {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(item.color.opacity(0.15))
@@ -134,7 +141,7 @@ struct LegacyDDayRow: View {
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
+                    nameLayout {
                         if !item.relation.isEmpty {
                             LegacyRelationTag(text: item.relation, color: item.color)
                         }
@@ -150,14 +157,14 @@ struct LegacyDDayRow: View {
                     if let lunar = item.lunarText() {
                         Text(lunar)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subText)
                         Text(item.solarDateText())
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subText)
                     } else {
                         Text(item.solarDateText())
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.subText)
                     }
                 }
             }
@@ -167,7 +174,7 @@ struct LegacyDDayRow: View {
             Text(item.countText())
                 .font(.title3.weight(.bold))
                 .fontDesign(.rounded)
-                .foregroundStyle(item.color)
+                .foregroundStyle(item.color.readable)
         }
         .padding(.vertical, 4)
     }
@@ -181,7 +188,7 @@ struct LegacyRelationTag: View {
     var body: some View {
         Text(text)
             .font(.caption.weight(.semibold))
-            .foregroundStyle(color)
+            .foregroundStyle(color.readable)
             .padding(.horizontal, 7)
             .padding(.vertical, 2)
             .background(Capsule().fill(color.opacity(0.15)))
@@ -208,6 +215,42 @@ struct LegacyEmptyStateView: View {
             .buttonStyle(.borderedProminent)
         }
     }
+}
+
+// MARK: - 읽히는 글자색
+
+extension Color {
+    /// 글자로 쓸 때의 색: 같은 색조를 밝은 화면에서는 진하게, 어두운 화면에서는 밝게 옮겨 바탕과 4.5:1 을 넘긴다.
+    /// 면 · 그림에는 원래 색을 그대로 쓴다.
+    var readable: Color {
+        let base = UIColor(self)
+        return Color(uiColor: UIColor { traits in
+            let dark = traits.userInterfaceStyle == .dark
+            var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+            base.resolvedColor(with: traits).getRed(&r, green: &g, blue: &b, alpha: &a)
+            func luminance(_ c: [CGFloat]) -> CGFloat {
+                let l = c.map { $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+                return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]
+            }
+            // 옅은 색을 깐 칸(알약 · 회색 바탕) 위에서도 넘도록 조금 넉넉히 잡는다.
+            let target: CGFloat = dark ? 0.31 : 0.125
+            let end: CGFloat = dark ? 1 : 0
+            var c = [r, g, b]
+            for _ in 0..<40 {
+                let l = luminance(c)
+                if dark ? l >= target : l <= target { break }
+                c = c.map { $0 + (end - $0) * 0.05 }
+            }
+            return UIColor(red: c[0], green: c[1], blue: c[2], alpha: 1)
+        })
+    }
+
+    /// 덧붙이는 글자의 회색. 시스템 `.secondary` 는 흰 바탕과 3.4:1 이라 작은 글자에 모자란다.
+    static let subText = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.72, green: 0.72, blue: 0.75, alpha: 1)
+            : UIColor(red: 0.35, green: 0.35, blue: 0.38, alpha: 1)
+    })
 }
 
 #Preview {

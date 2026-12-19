@@ -110,7 +110,7 @@ struct LegacyDDayEditorView: View {
                     .pickerStyle(.segmented)
                     Text(previewText)
                         .font(.system(size: 28, weight: .bold, design: .rounded))
-                        .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
+                        .foregroundStyle((Color(hex: colorHex) ?? .accentColor).readable)
                         .contentTransition(.numericText())
                         .animation(reduceMotion ? nil : .snappy, value: previewText)
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -191,6 +191,7 @@ struct LegacyDDayEditorView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") { dismiss() }
+                        .tint(Color("LegacyAccent"))
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Save") { save() }
@@ -210,11 +211,11 @@ struct LegacyDDayEditorView: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text(nextOccurrenceLabel)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subText)
                     Spacer()
                     Text(preview.countText())
                         .font(.headline)
-                        .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
+                        .foregroundStyle((Color(hex: colorHex) ?? .accentColor).readable)
                         .contentTransition(.numericText())
                         .animation(reduceMotion ? nil : .snappy, value: preview.countText())
                 }
@@ -224,7 +225,7 @@ struct LegacyDDayEditorView: View {
                 if let detail = nextOccurrenceDetail(preview) {
                     Text(detail)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subText)
                 }
             }
             .padding(.vertical, 2)
@@ -232,7 +233,7 @@ struct LegacyDDayEditorView: View {
         } else if preview.dayDifference() < 0 {
             Text("This date has passed. If it's a birthday, turn on Repeat Yearly to see the next one.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subText)
         }
     }
 
@@ -259,7 +260,7 @@ struct LegacyDDayEditorView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(group.title)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.subText)
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
                             ForEach(group.relations, id: \.self) { r in
@@ -290,7 +291,7 @@ struct LegacyDDayEditorView: View {
                 .padding(.vertical, 6)
                 .background(Capsule().fill(selected ? tint.opacity(0.2) : Color.gray.opacity(0.1)))
                 .overlay(Capsule().stroke(selected ? tint : .clear, lineWidth: 1.5))
-                .foregroundStyle(selected ? tint : .primary)
+                .foregroundStyle(selected ? tint.readable : .primary)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -334,10 +335,10 @@ struct LegacyDDayEditorView: View {
 
         HStack {
             Text("Solar")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.subText)
             Spacer()
             Text(solarDateString)
-                .foregroundStyle(Color(hex: colorHex) ?? .accentColor)
+                .foregroundStyle((Color(hex: colorHex) ?? .accentColor).readable)
                 .textSelection(.enabled)
         }
         .font(.subheadline)
