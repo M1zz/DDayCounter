@@ -93,7 +93,7 @@ struct LegacyDDayEditorView: View {
                     Text("Details")
                 } footer: {
                     if isLunar {
-                        Text("Saved as a lunar date.\nWith Repeat Yearly on, it follows the same lunar date\nevery year. (The solar date changes each year.)")
+                        Text("Saved as a lunar date.\nWith Repeat Yearly on, it follows the same lunar date every year. (The solar date changes each year.)")
                             .fixedSize(horizontal: false, vertical: true)
                             .lineSpacing(3)
                     }

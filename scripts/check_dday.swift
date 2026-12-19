@@ -28,6 +28,16 @@ for isLunar in [false, true] {
     }
 }
 
+// 설날은 한국 음력으로. 중국력은 2027 · 2028년 설날을 하루 이르게 낸다.
+for (year, month, day) in [(2026, 2, 17), (2027, 2, 7), (2028, 1, 27)] {
+    let seollal = KoreanLunar.occurrence(month: 1, day: 1, isLeap: false, inGregorianYear: year)
+    if seollal.map({ cal.dateComponents([.year, .month, .day], from: $0) }) != DateComponents(year: year, month: month, day: day) {
+        print("❌ \(year)년 설날이 \(month)월 \(day)일이 아니다: \(String(describing: seollal))")
+        exit(1)
+    }
+}
+print("✅ 설날: 한국 음력과 같음")
+
 if failures > 0 {
     print("❌ 매년 반복 디데이에서 D+ 또는 이상한 값 \(failures)건")
     exit(1)
