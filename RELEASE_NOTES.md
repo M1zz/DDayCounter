@@ -6,15 +6,17 @@
 
 설날이 하루 어긋나던 해를 바로잡았어요
 2027년과 2028년 음력 날짜가 정확해졌어요
+디데이 전날이나 며칠 전에 미리 알려 드려요
+큰 글씨에서도 남은 날이 또렷하게 보여요
 앱 아이콘이 새로워졌어요
-설정에서 친구에게 앱을 소개할 수 있어요
 
-### 앱스토어 (en-US)
+### App Store (en-US)
 
-Fixed years when Lunar New Year was a day off
-Korean lunar dates for 2027 and 2028 are right
+Fixed years when Korean New Year was a day off
+Lunar dates for 2027 and 2028 are now accurate
+Get a reminder the day before or a few days ahead
+Days left are clearer, even with large text
 A fresh new app icon
-Share the app with a friend from Settings
 
 ## 2026.50.2
 
