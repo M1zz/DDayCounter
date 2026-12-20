@@ -709,13 +709,13 @@
         }
       }
     },
-    "Get a notification a week ahead and the day before, so nothing sneaks up on you." : {
+    "Get a notification a week ahead and on the day, so nothing sneaks up on you." : {
       "comment" : "Roadmap item detail: notify.before",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "일주일 전과 하루 전에 알려 줘서 잊지 않게 해요."
+            "value" : "일주일 전과 당일에 알려 줘서 잊지 않게 해요."
           }
         }
       }
@@ -1866,6 +1866,66 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "“음력 계산기 오늘 음력 며칠이야”"
+          }
+        }
+      }
+    },
+    "It's today." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘이에요."
+          }
+        }
+      }
+    },
+    "One week to go: %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일주일 남았어요. %@"
+          }
+        }
+      }
+    },
+    "Day Reminders" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기념일 알림"
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간"
+          }
+        }
+      }
+    },
+    "Notifications are off. Turn them on in Settings." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 꺼져 있어요. 설정에서 켜 주세요."
+          }
+        }
+      }
+    },
+    "Reminds you a week before and on the day, lunar dates included." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일주일 전과 당일에 알려 드려요. 음력 생일도 해마다 맞는 날에 알려요."
           }
         }
       }

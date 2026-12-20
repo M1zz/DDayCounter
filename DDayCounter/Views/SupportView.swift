@@ -15,6 +15,11 @@ struct SupportView: View {
         NavigationStack {
             List {
                 Section {
+                    DayReminderRows()
+                } footer: {
+                    Text("Reminds you a week before and on the day, lunar dates included.")
+                }
+                Section {
                     LeeoTipJarLink<DDayCounterSpec>(tipJar: DDayCounterSpec.tipJar)
                 }
                 Section {

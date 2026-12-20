@@ -68,9 +68,9 @@ enum DDayCounterSpec: LeeoAppSpec {
 // 내보내면 `.shipped("버전")`. id 는 한 번 정하면 바꾸지 않는다. 문구는 사용자 말로, 앱의 모든 언어로 채운다.
 extension DDayCounterSpec {
     static var roadmap: [LeeoRoadmapItem] {[
-        .init(id: "notify.before", status: .planned,
+        .init(id: "notify.before", status: .building,
               title: String(localized: "Reminders before the day", comment: "Roadmap item: notify.before"),
-              detail: String(localized: "Get a notification a week ahead and the day before, so nothing sneaks up on you.", comment: "Roadmap item detail: notify.before")),
+              detail: String(localized: "Get a notification a week ahead and on the day, so nothing sneaks up on you.", comment: "Roadmap item detail: notify.before")),
         .init(id: "calendar.export", status: .planned,
               title: String(localized: "Add to Calendar", comment: "Roadmap item: calendar.export"),
               detail: String(localized: "Put this year's and next year's dates straight into your calendar.", comment: "Roadmap item detail: calendar.export")),
