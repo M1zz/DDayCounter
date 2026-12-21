@@ -2,7 +2,7 @@
 //  SupportView.swift
 //  DDayCounter
 //
-//  의견 보내기 · 리뷰 남기기 · 개인정보 처리방침 · 지원 · 백업 · 버전 — 설정 화면이 없어 목록 위 단추로 연다
+//  요금제와 응원(응원하기 · 내 회원 카드) · 의견 보내기 · 리뷰 남기기 · 개인정보 처리방침 · 지원 · 백업 · 버전 — 설정 화면이 없어 목록 위 단추로 연다
 //
 
 import LeeoKit
@@ -14,13 +14,17 @@ struct SupportView: View {
     var body: some View {
         NavigationStack {
             List {
+                // 요금제와 응원: 개발자 응원하기 → 내 회원 카드(응원한 사람은 브론즈 카드를 받는다)
+                Section {
+                    LeeoTipJarLink<DDayCounterSpec>(tipJar: DDayCounterSpec.tipJar)
+                    LeeoMemberCardRow<DDayCounterSpec>()
+                } header: {
+                    Text(LeeoTipText.planSection)
+                }
                 Section {
                     DayReminderRows()
                 } footer: {
                     Text("Reminds you a week before and on the day, lunar dates included.")
-                }
-                Section {
-                    LeeoTipJarLink<DDayCounterSpec>(tipJar: DDayCounterSpec.tipJar)
                 }
                 Section {
                     // 전부 LeeoKit 이 준다
