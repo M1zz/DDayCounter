@@ -101,6 +101,17 @@ struct DDayEditorView: View {
                     }
                     Rectangle().fill(Night.hairline).frame(height: 1)
 
+                    // 매년 음력 날은 링크로 — 받은 가족은 앱 없이 남은 날을 본다 (→ ClipDay.swift)
+                    if let item, let shared = ClipDay(item: item) {
+                        ShareLink(item: shared.url, message: Text("Days left until \(shared.title)")) {
+                            Label("Send to Family by Link", systemImage: "square.and.arrow.up")
+                                .font(.footnote.weight(.bold))
+                                .foregroundStyle(Night.moon)
+                                .frame(maxWidth: .infinity, minHeight: 44)
+                        }
+                        .padding(.top, 28)
+                    }
+
                     if isEditing {
                         Button {
                             if let item { store.delete(item) }

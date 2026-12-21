@@ -74,8 +74,8 @@ extension DDayCounterSpec {
         .init(id: "calendar.export", status: .planned,
               title: String(localized: "Add to Calendar", comment: "Roadmap item: calendar.export"),
               detail: String(localized: "Put this year's and next year's dates straight into your calendar.", comment: "Roadmap item detail: calendar.export")),
-        .init(id: "share.family", status: .planned,
-              title: String(localized: "Share with family", comment: "Roadmap item: share.family"),
-              detail: String(localized: "Send a day to family so everyone counts down to the same date.", comment: "Roadmap item detail: share.family")),
+        .init(id: "share.family", status: .building,
+              title: String(localized: "Send a lunar birthday to family by link", comment: "Roadmap item: share.family"),
+              detail: String(localized: "Family can open the link and see the days left, even without the app.", comment: "Roadmap item detail: share.family")),
     ]}
 }

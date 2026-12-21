@@ -61,6 +61,11 @@ struct DDayCounterApp: App {
             .leeoSatisfactionCheck(DDayCounterSpec.self)
             // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
             .task { await DDayCounterSpec.tipJar.startStandalone() }
+            // 가족이 링크로 보낸 음력 생일 — 앱이 깔려 있으면 링크가 여기로, 앱 클립에서 왔으면 처음 열 때 (→ ClipDay.swift)
+            .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                if let day = ClipDay(url: activity.webpageURL) { store.keep(day) }
+            }
+            .task { if let day = ClipDay.takeFromClip() { store.keep(day) } }
         }
     }
 

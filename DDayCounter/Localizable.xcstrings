@@ -1279,28 +1279,6 @@
         }
       }
     },
-    "Send a day to family so everyone counts down to the same date." : {
-      "comment" : "Roadmap item detail: share.family",
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "챙길 날을 가족에게 보내 같은 날을 함께 세요."
-          }
-        }
-      }
-    },
-    "Share with family" : {
-      "comment" : "Roadmap item: share.family",
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "가족과 함께 보기"
-          }
-        }
-      }
-    },
     "Shows the screens from before the redesign" : {
       "localizations" : {
         "ko" : {
@@ -1926,6 +1904,58 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "일주일 전과 당일에 알려 드려요. 음력 생일도 해마다 맞는 날에 알려요."
+          }
+        }
+      }
+    },
+    "Days left until %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@까지 남은 날이에요"
+          }
+        }
+      }
+    },
+    "Send to Family by Link" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족에게 링크로 보내기"
+          }
+        }
+      }
+    },
+    "Family can see the days left without the app." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족은 앱 없이도 남은 날을 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Send a lunar birthday to family by link" : {
+      "comment" : "Roadmap item: share.family",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가족에게 링크로 음력 생일 보내기"
+          }
+        }
+      }
+    },
+    "Family can open the link and see the days left, even without the app." : {
+      "comment" : "Roadmap item detail: share.family",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 없어도 링크를 열면 남은 날을 볼 수 있어요."
           }
         }
       }

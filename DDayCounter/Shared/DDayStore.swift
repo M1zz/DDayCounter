@@ -99,6 +99,12 @@ final class DDayStore: ObservableObject {
         if pinnedID == nil { pinnedID = item.id }
     }
 
+    /// 가족이 링크로 보낸 음력 생일을 간직한다 — 같은 이름 · 같은 음력 날이 이미 있으면 그대로 둔다 (→ ClipDay.swift)
+    func keep(_ day: ClipDay) {
+        guard !items.contains(where: { ClipDay(item: $0) == day }), let item = day.item() else { return }
+        add(item)
+    }
+
     func update(_ item: DDayItem) {
         guard let idx = items.firstIndex(where: { $0.id == item.id }) else { return }
         items[idx] = item
