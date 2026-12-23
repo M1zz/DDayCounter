@@ -45,6 +45,7 @@
 		1AF000000000000000000012 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF000000000000000000002 /* SupportView.swift */; };
 		1AF000000000000000000013 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AF000000000000000000021 /* LeeoKit */; };
 		29280A49149C663D12179A6D /* DayReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662DF7F2836B116B1135D159 /* DayReminder.swift */; };
+		CA1E0DA20000000000000001 /* CalendarExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1E0DA20000000000000002 /* CalendarExport.swift */; };
 		35F0EFDC1E26C03BE267546F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */; };
 		8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */; };
 		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
@@ -152,6 +153,7 @@
 		1AF000000000000000000002 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		4436C35D7FC1C2518CFEDDBA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		662DF7F2836B116B1135D159 /* DayReminder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayReminder.swift; sourceTree = "<group>"; };
+		CA1E0DA20000000000000002 /* CalendarExport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarExport.swift; sourceTree = "<group>"; };
 		749EC43A8D1BFD4CDDA18326 /* DayReminderRows.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayReminderRows.swift; sourceTree = "<group>"; };
 		8ACEE9236F2C5BB4FE16615A /* DDayCounterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DDayCounterUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
@@ -282,6 +284,7 @@
 				1A0000000000000000000059 /* Info.plist */,
 				D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */,
 				662DF7F2836B116B1135D159 /* DayReminder.swift */,
+				CA1E0DA20000000000000002 /* CalendarExport.swift */,
 			);
 			path = DDayCounter;
 			sourceTree = "<group>";
@@ -584,6 +587,7 @@
 				1AE000000000000000000011 /* DDayEntity.swift in Sources */,
 				1AE000000000000000000013 /* DDayIntents.swift in Sources */,
 				29280A49149C663D12179A6D /* DayReminder.swift in Sources */,
+				CA1E0DA20000000000000001 /* CalendarExport.swift in Sources */,
 				021DF4F8110ADF1617FD2C54 /* DayReminderRows.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1062,7 +1066,7 @@
 			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 3.95.0;
+				minimumVersion = 3.96.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

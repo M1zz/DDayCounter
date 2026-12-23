@@ -53,7 +53,7 @@ enum DDayCounterSpec: LeeoAppSpec {
             .policyLinks,
             .supportPage,
             .widgets,
-            .minimalPermissions    // 권한을 묻지 않는다
+            .minimalPermissions    // 알림 · 캘린더 쓰기만, 그 기능을 켤 때 묻는다
         ],
         notApplicable: [
             .accountDeletion: "계정이 없다. 로그인도 회원가입도 없다."
@@ -71,9 +71,12 @@ extension DDayCounterSpec {
         .init(id: "notify.before", status: .building,
               title: String(localized: "Reminders before the day", comment: "Roadmap item: notify.before"),
               detail: String(localized: "Get a notification a week ahead and on the day, so nothing sneaks up on you.", comment: "Roadmap item detail: notify.before")),
-        .init(id: "calendar.export", status: .planned,
+        .init(id: "notify.each", status: .building,
+              title: String(localized: "Reminders for each date", comment: "Roadmap item: notify.each"),
+              detail: String(localized: "Turn reminders on or off for each date and choose how many days ahead.", comment: "Roadmap item detail: notify.each")),
+        .init(id: "calendar.export", status: .building,
               title: String(localized: "Add to Calendar", comment: "Roadmap item: calendar.export"),
-              detail: String(localized: "Put this year's and next year's dates straight into your calendar.", comment: "Roadmap item detail: calendar.export")),
+              detail: String(localized: "Put the next 10 years of dates straight into your calendar.", comment: "Roadmap item detail: calendar.export")),
         .init(id: "share.family", status: .building,
               title: String(localized: "Send a lunar birthday to family by link", comment: "Roadmap item: share.family"),
               detail: String(localized: "Family can open the link and see the days left, even without the app.", comment: "Roadmap item detail: share.family")),

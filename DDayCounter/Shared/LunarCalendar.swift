@@ -88,20 +88,29 @@ enum KoreanLunar {
 
     /// 양력 날짜의 음력 구성 요소 (월/일/윤달 여부)
     static func components(from date: Date) -> (month: Int, day: Int, isLeap: Bool) {
+        let c = fullComponents(from: date)
+        return (c.month, c.day, c.isLeap)
+    }
+
+    /// 음력 해까지. 해는 그 음력 해의 설날이 든 양력 연도다 (1963년 1월 15일 → 1962년 12월 20일).
+    static func fullComponents(from date: Date) -> (year: Int, month: Int, day: Int, isLeap: Bool) {
         let solar = gregorian.dateComponents([.year, .month, .day], from: date)
         let number = dayNumber(year: solar.year ?? 0, month: solar.month ?? 1, day: solar.day ?? 1)
         // 설날 전이면 지난 음력 해에 든 날이다
-        let lunarYear = [solar.year ?? 0, (solar.year ?? 0) - 1].lazy.compactMap { year($0) }.first { $0.start <= number }
+        let lunarYear = [solar.year ?? 0, (solar.year ?? 0) - 1].lazy
+            .compactMap { y in year(y).map { (number: y, start: $0.start, months: $0.months) } }
+            .first { $0.start <= number }
         guard let lunarYear else {
             let comps = chinese.dateComponents([.month, .day], from: date)
-            return (comps.month ?? 0, comps.day ?? 0, comps.isLeapMonth ?? false)
+            let beforeNewYear = (comps.month ?? 0) >= 11 && (solar.month ?? 0) <= 2
+            return ((solar.year ?? 0) - (beforeNewYear ? 1 : 0), comps.month ?? 0, comps.day ?? 0, comps.isLeapMonth ?? false)
         }
         var rest = number - lunarYear.start
         for entry in lunarYear.months {
-            if rest < entry.length { return (entry.month, rest + 1, entry.isLeap) }
+            if rest < entry.length { return (lunarYear.number, entry.month, rest + 1, entry.isLeap) }
             rest -= entry.length
         }
-        return (0, 0, false)
+        return (lunarYear.number, 0, 0, false)
     }
 
     /// 그 양력 연도에 설날이 든 음력 해에서, 주어진 음력 월/일의 양력 날짜. 그런 날이 없으면 nil.
@@ -166,6 +175,19 @@ enum KoreanLunar {
         return nil
     }
 
+    /// 해를 묻지 않고 받은 음력 날(매년 반복)을 담아 둘 양력 날짜. 올해 그 달이 29일까지거나 윤달이 없으면
+    /// 그날이 정말 있는 가까운 해를 골라, 30일이 29일로 · 윤달이 평달로 바뀌어 저장되지 않게 한다.
+    static func anchor(month: Int, day: Int, isLeap: Bool, from year: Int) -> Date? {
+        (year...max(year, firstYear + table.count - 1)).lazy.compactMap {
+            solarDate(lunarMonth: month, lunarDay: day, isLeap: isLeap, gregorianYear: $0)
+        }.first ?? occurrence(month: month, day: day, isLeap: isLeap, inGregorianYear: year)
+    }
+
+    /// 그 음력 달이 며칠까지 있는지 (29 또는 30). 표 밖의 해는 30.
+    static func monthLength(month: Int, isLeap: Bool, year: Int) -> Int {
+        self.year(year)?.months.first { $0.month == month && $0.isLeap == isLeap }?.length ?? 30
+    }
+
     /// 해당 양력 연도에 주어진 음력 월의 윤달이 존재하는지 여부
     static func leapMonthExists(month: Int, gregorianYear year: Int) -> Bool {
         guard let d = solarDate(lunarMonth: month, lunarDay: 1, isLeap: true, gregorianYear: year) else {
@@ -181,6 +203,39 @@ enum KoreanLunar {
         return c.isLeap
             ? String(localized: "Lunar leap \(c.month)/\(c.day)", comment: "Lunar date in a leap month, e.g. 음력 윤4월 18일")
             : String(localized: "Lunar \(c.month)/\(c.day)", comment: "Lunar date, e.g. 음력 10월 18일")
+    }
+}
+
+/// 편집 화면에서 고르는 음력 날. 보이는 날과 저장되는 날이 늘 같다.
+struct LunarPick: Equatable {
+    /// 설날이 든 양력 연도
+    var year: Int
+    var month: Int
+    var day: Int
+    var isLeap: Bool
+
+    init(date: Date) {
+        let c = KoreanLunar.fullComponents(from: date)
+        year = c.year
+        month = max(c.month, 1)
+        day = max(c.day, 1)
+        isLeap = c.isLeap
+    }
+
+    var hasLeapMonth: Bool { KoreanLunar.leapMonthExists(month: month, gregorianYear: year) }
+    var monthLength: Int { KoreanLunar.monthLength(month: month, isLeap: isLeap, year: year) }
+
+    /// 그 해에 없는 윤달 · 30일을 고른 채로 두지 않는다
+    var settled: LunarPick {
+        var pick = self
+        if pick.isLeap && !pick.hasLeapMonth { pick.isLeap = false }
+        pick.day = min(pick.day, pick.monthLength)
+        return pick
+    }
+
+    /// 양력 날짜
+    var date: Date? {
+        KoreanLunar.occurrence(month: month, day: day, isLeap: isLeap, inGregorianYear: year)
     }
 }
 

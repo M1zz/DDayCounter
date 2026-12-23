@@ -44,8 +44,13 @@ struct DDayItem: Codable, Identifiable, Hashable {
     var isLunar: Bool
     /// 이 디데이와 관련된 사람과의 관계 (예: "엄마", "친구"). 빈 문자열이면 없음
     var relation: String
+    /// 며칠 전에 알릴지 (0 = 당일). 비어 있으면 이 날은 알리지 않는다
+    var reminderDays: Set<Int>
     /// 생성 시각 (정렬용)
     var createdAt: Date
+
+    /// 따로 고르지 않은 날의 알림: 일주일 전과 당일
+    static let defaultReminderDays: Set<Int> = [7, 0]
 
     init(id: UUID = UUID(),
          title: String,
@@ -56,6 +61,7 @@ struct DDayItem: Codable, Identifiable, Hashable {
          repeatsYearly: Bool = false,
          isLunar: Bool = false,
          relation: String = "",
+         reminderDays: Set<Int> = DDayItem.defaultReminderDays,
          createdAt: Date = Date()) {
         self.id = id
         self.title = title
@@ -66,12 +72,13 @@ struct DDayItem: Codable, Identifiable, Hashable {
         self.repeatsYearly = repeatsYearly
         self.isLunar = isLunar
         self.relation = relation
+        self.reminderDays = reminderDays
         self.createdAt = createdAt
     }
 
-    // 기존에 저장된 데이터(isLunar·relation 필드 없음)와의 호환을 위한 디코딩
+    // 기존에 저장된 데이터(isLunar·relation·reminderDays 필드 없음)와의 호환을 위한 디코딩
     enum CodingKeys: String, CodingKey {
-        case id, title, date, style, colorHex, symbol, repeatsYearly, isLunar, relation, createdAt
+        case id, title, date, style, colorHex, symbol, repeatsYearly, isLunar, relation, reminderDays, createdAt
     }
 
     init(from decoder: Decoder) throws {
@@ -85,6 +92,7 @@ struct DDayItem: Codable, Identifiable, Hashable {
         repeatsYearly = try c.decode(Bool.self, forKey: .repeatsYearly)
         isLunar = try c.decodeIfPresent(Bool.self, forKey: .isLunar) ?? false
         relation = try c.decodeIfPresent(String.self, forKey: .relation) ?? ""
+        reminderDays = try c.decodeIfPresent(Set<Int>.self, forKey: .reminderDays) ?? Self.defaultReminderDays
         createdAt = try c.decode(Date.self, forKey: .createdAt)
     }
 }

@@ -24,7 +24,7 @@ struct SupportView: View {
                 Section {
                     DayReminderRows()
                 } footer: {
-                    Text("Reminds you a week before and on the day, lunar dates included.")
+                    Text("Choose which days to be reminded on when you edit each date. Lunar dates included.")
                 }
                 Section {
                     // 전부 LeeoKit 이 준다

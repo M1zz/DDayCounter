@@ -151,8 +151,9 @@ struct CalendarModeOnboardingView: View {
         let date: Date
         if isLunar {
             let year = Calendar.current.component(.year, from: Date())
-            date = KoreanLunar.occurrence(month: lunarMonth, day: lunarDay, isLeap: false,
-                                          inGregorianYear: year) ?? Date()
+            date = (repeatsYearly
+                    ? KoreanLunar.anchor(month: lunarMonth, day: lunarDay, isLeap: false, from: year)
+                    : KoreanLunar.occurrence(month: lunarMonth, day: lunarDay, isLeap: false, inGregorianYear: year)) ?? Date()
         } else {
             date = solarDate
         }

@@ -26,10 +26,10 @@ struct DDayEditorView: View {
     @State private var pinToWidget: Bool
 
     // 음력 직접 선택용 상태 (양력 date와 동기화됨)
-    @State private var lunarYear: Int
-    @State private var lunarMonth: Int
-    @State private var lunarDay: Int
-    @State private var lunarIsLeap: Bool
+    @State private var lunar: LunarPick
+
+    @State private var reminder: ReminderChoice
+    @State private var notificationsDenied = false
 
     init(item: DDayItem?) {
         self.item = item
@@ -47,17 +47,14 @@ struct DDayEditorView: View {
         _pinToWidget = State(initialValue: item != nil && DDayStore.shared.pinnedID == item?.id)
 
         // 음력 선택 상태를 date로부터 초기화
-        let lunar = KoreanLunar.components(from: initialDate)
-        _lunarYear = State(initialValue: Calendar.current.component(.year, from: initialDate))
-        _lunarMonth = State(initialValue: lunar.month == 0 ? 1 : lunar.month)
-        _lunarDay = State(initialValue: lunar.day == 0 ? 1 : lunar.day)
-        _lunarIsLeap = State(initialValue: lunar.isLeap)
+        _lunar = State(initialValue: LunarPick(date: initialDate))
+        _reminder = State(initialValue: ReminderChoice(item: item))
     }
 
     /// 음력 연도 선택 범위
     private var lunarYearRange: [Int] {
         let current = Calendar.current.component(.year, from: Date())
-        return Array((current - 100)...(current + 30))
+        return Array(min(current - 100, lunar.year)...max(current + 30, lunar.year))
     }
 
     private var isEditing: Bool { item != nil }
@@ -95,11 +92,25 @@ struct DDayEditorView: View {
                         Toggle("Every Year", isOn: $repeatsYearly)
                             .labelsHidden()
                     }
+                    if previewItem.dayDifference() >= 0 { reminderLines }
                     line("Pin to Widget") {
                         Toggle("Pin to Widget", isOn: $pinToWidget)
                             .labelsHidden()
                     }
                     Rectangle().fill(Night.hairline).frame(height: 1)
+
+                    if let item, item.repeatsYearly {
+                        AddToCalendarButton(item: item)
+                            .font(.body.weight(.bold))
+                            .foregroundStyle(Night.moon)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .padding(.top, 28)
+                        Text("Adds the next 10 years to your iPhone calendar.")
+                            .font(.body)
+                            .foregroundStyle(Night.starlight)
+                            .frame(maxWidth: .infinity)
+                            .multilineTextAlignment(.center)
+                    }
 
                     // 매년 음력 날은 링크로 — 받은 가족은 앱 없이 남은 날을 본다 (→ ClipDay.swift)
                     if let item, let shared = ClipDay(item: item) {
@@ -176,7 +187,7 @@ struct DDayEditorView: View {
         return Button {
             guard isLunar != lunar else { return }
             isLunar = lunar
-            if lunar { syncLunarStateFromDate() }
+            if lunar { self.lunar = LunarPick(date: date) }
         } label: {
             Text(label)
                 .font(.subheadline.weight(.bold))
@@ -196,7 +207,7 @@ struct DDayEditorView: View {
         let preview = previewItem
         let count = preview.countParts()
         return HStack(alignment: .center, spacing: 14) {
-            MoonView(lunarDay: isLunar ? lunarDay : nil, size: 60)
+            MoonView(lunarDay: isLunar ? lunar.day : nil, size: 60)
             VStack(alignment: .leading, spacing: 3) {
                 Text(faceDateText)
                     .font(.title3.bold())
@@ -226,9 +237,9 @@ struct DDayEditorView: View {
     /// 달 옆의 큰 날짜 (예: "11월 3일", 윤달이면 "윤4월 3일")
     private var faceDateText: String {
         if isLunar {
-            return lunarIsLeap
-                ? String(localized: "Leap \(lunarMonth)/\(lunarDay)", comment: "Lunar month/day in a leap month, e.g. 윤4월 3일")
-                : String(localized: "\(lunarMonth)/\(lunarDay)", comment: "Lunar month/day, e.g. 11월 3일")
+            return lunar.isLeap
+                ? String(localized: "Leap \(lunar.month)/\(lunar.day)", comment: "Lunar month/day in a leap month, e.g. 윤4월 3일")
+                : String(localized: "\(lunar.month)/\(lunar.day)", comment: "Lunar month/day, e.g. 11월 3일")
         }
         return AppLocale.string(date, ko: "M월 d일", en: "MMMMd")
     }
@@ -266,49 +277,63 @@ struct DDayEditorView: View {
     private var datePickers: some View {
         if isLunar {
             HStack(spacing: 0) {
-                Picker("Lunar Year", selection: $lunarYear) {
+                Picker("Lunar Year", selection: $lunar.year) {
                     ForEach(lunarYearRange, id: \.self) { y in
                         Text("Year \(String(y))").tag(y)
                     }
                 }
-                .onChange(of: lunarYear) { _, _ in recomputeDateFromLunar() }
 
-                Picker("Lunar Month", selection: $lunarMonth) {
+                Picker("Lunar Month", selection: $lunar.month) {
                     ForEach(1...12, id: \.self) { m in
                         Text("Month \(m)").tag(m)
                     }
                 }
-                .onChange(of: lunarMonth) { _, _ in
-                    // 월이 바뀌면 윤달 존재 여부를 다시 확인
-                    if lunarIsLeap && !KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-                        lunarIsLeap = false
-                    }
-                    recomputeDateFromLunar()
-                }
 
-                Picker("Lunar Day", selection: $lunarDay) {
-                    ForEach(1...30, id: \.self) { d in
+                Picker("Lunar Day", selection: $lunar.day) {
+                    ForEach(1...lunar.monthLength, id: \.self) { d in
                         Text("Day \(d)").tag(d)
                     }
                 }
-                .onChange(of: lunarDay) { _, _ in recomputeDateFromLunar() }
 
                 Spacer(minLength: 0)
 
-                if KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-                    Toggle("Leap Month", isOn: $lunarIsLeap)
+                if lunar.hasLeapMonth {
+                    Toggle("Leap Month", isOn: $lunar.isLeap)
                         .fixedSize()
                         .font(.subheadline)
-                        .onChange(of: lunarIsLeap) { _, _ in recomputeDateFromLunar() }
                 }
             }
             .pickerStyle(.menu)
             .tint(.white)
             .padding(.leading, -12)
+            .onChange(of: lunar) { _, _ in lunarChanged() }
         } else {
             DatePicker("Date", selection: $date, displayedComponents: .date)
                 .environment(\.locale, AppLocale.locale)
                 .labelsHidden()
+        }
+    }
+
+    // MARK: - 이 날의 알림
+
+    @ViewBuilder
+    private var reminderLines: some View {
+        line("Reminder") {
+            ReminderToggle(choice: $reminder, denied: $notificationsDenied)
+                .labelsHidden()
+        }
+        if reminder.on {
+            line("When to Remind") { ReminderDaysMenu(choice: $reminder) }
+            if reminder.appWasOff {
+                Text("This also turns on reminders for your other dates. You can turn each one off.")
+                    .font(.body)
+                    .foregroundStyle(Night.starlight)
+                    .padding(.bottom, 14)
+            }
+        }
+        if notificationsDenied {
+            NotificationsOffButton()
+                .frame(minHeight: 44)
         }
     }
 
@@ -327,22 +352,12 @@ struct DDayEditorView: View {
         }
     }
 
-    /// 음력 선택값 → 양력 date 로 변환하여 저장
-    private func recomputeDateFromLunar() {
-        if let d = KoreanLunar.occurrence(month: lunarMonth, day: lunarDay,
-                                          isLeap: lunarIsLeap, inGregorianYear: lunarYear) {
-            date = d
-            DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
-        }
-    }
-
-    /// 현재 date(양력) → 음력 선택 상태로 동기화 (양력→음력 전환 시)
-    private func syncLunarStateFromDate() {
-        let lunar = KoreanLunar.components(from: date)
-        lunarYear = Calendar.current.component(.year, from: date)
-        lunarMonth = lunar.month == 0 ? 1 : lunar.month
-        lunarDay = lunar.day == 0 ? 1 : lunar.day
-        lunarIsLeap = lunar.isLeap
+    /// 음력 선택값 → 양력 date. 그 해에 없는 날을 골랐으면 있는 날로 먼저 맞춘다(그러면 다시 불린다)
+    private func lunarChanged() {
+        guard lunar == lunar.settled else { return lunar = lunar.settled }
+        guard let d = lunar.date, !Calendar.current.isDate(d, inSameDayAs: date) else { return }
+        date = d
+        DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
     }
 
     private var previewItem: DDayItem {
@@ -366,6 +381,7 @@ struct DDayEditorView: View {
             updated.repeatsYearly = repeatsYearly
             updated.isLunar = isLunar
             updated.relation = trimmedRelation
+            updated.reminderDays = reminder.daysToSave
             store.update(updated)
             if pinToWidget {
                 store.pinnedID = updated.id
@@ -377,10 +393,11 @@ struct DDayEditorView: View {
             let newItem = DDayItem(title: trimmed, date: date, style: style,
                                    colorHex: colorHex, symbol: symbol,
                                    repeatsYearly: repeatsYearly, isLunar: isLunar,
-                                   relation: trimmedRelation)
+                                   relation: trimmedRelation, reminderDays: reminder.daysToSave)
             store.add(newItem)
             if pinToWidget { store.pinnedID = newItem.id }
         }
+        reminder.turnOnAppIfNeeded(store.items)
         dismiss()
     }
 }

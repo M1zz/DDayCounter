@@ -47,7 +47,7 @@ struct DDayCounterApp: App {
             .onChange(of: newDesign) { _ in WidgetCenter.shared.reloadAllTimelines() }
             // Siri · Spotlight 가 디데이 이름을 알아듣게 색인 (바뀔 때마다)
             .task(id: store.items) { await DDaySpotlight.reindex(store.items) }
-            // 일주일 전 · 당일 알림도 지금 디데이들로 다시 예약한다 (→ DayReminder.swift)
+            // 기념일마다 고른 알림도 지금 디데이들로 다시 예약한다 (→ DayReminder.swift)
             .task(id: store.items) { await DayReminder.refresh(store.items) }
             // 디데이를 하나 넣었다(편집기 · 첫 안내 어디서든) — 리뷰를 물어도 되는 때의 근거 (LeeoKit)
             .onChange(of: store.items.count) { old, new in

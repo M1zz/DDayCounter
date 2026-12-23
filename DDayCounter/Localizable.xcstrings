@@ -1156,17 +1156,6 @@
         }
       }
     },
-    "Put this year's and next year's dates straight into your calendar." : {
-      "comment" : "Roadmap item detail: calendar.export",
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "올해와 내년 양력 날짜를 캘린더에 바로 넣어요."
-          }
-        }
-      }
-    },
     "Red" : {
       "comment" : "Color name",
       "localizations" : {
@@ -1898,16 +1887,6 @@
         }
       }
     },
-    "Reminds you a week before and on the day, lunar dates included." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "일주일 전과 당일에 알려 드려요. 음력 생일도 해마다 맞는 날에 알려요."
-          }
-        }
-      }
-    },
     "Days left until %@" : {
       "localizations" : {
         "ko" : {
@@ -1956,6 +1935,249 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "앱이 없어도 링크를 열면 남은 날을 볼 수 있어요."
+          }
+        }
+      }
+    },
+    "Choose which days to be reminded on when you edit each date. Lunar dates included." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "며칠 전에 받을지는 기념일마다 편집 화면에서 골라요. 음력 날도 해마다 맞는 날에 알려요."
+          }
+        }
+      }
+    },
+    "It's tomorrow: %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내일이에요. %@"
+          }
+        }
+      }
+    },
+    "%lld days to go: %@." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld일 남았어요. %2$@"
+          }
+        }
+      }
+    },
+    "Reminder" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림"
+          }
+        }
+      }
+    },
+    "When to Remind" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언제 알릴까요"
+          }
+        }
+      }
+    },
+    "On the day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "당일"
+          }
+        }
+      }
+    },
+    "1 day before" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하루 전"
+          }
+        }
+      }
+    },
+    "1 week before" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일주일 전"
+          }
+        }
+      }
+    },
+    "2 weeks before" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2주 전"
+          }
+        }
+      }
+    },
+    "30 days before" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30일 전"
+          }
+        }
+      }
+    },
+    "%lld days before" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일 전"
+          }
+        }
+      }
+    },
+    "This also turns on reminders for your other dates. You can turn each one off." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 기념일 알림도 함께 켜져요. 기념일마다 끌 수 있어요."
+          }
+        }
+      }
+    },
+    "Add to iPhone Calendar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아이폰 캘린더에 넣기"
+          }
+        }
+      }
+    },
+    "Added to Calendar" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캘린더에 넣었어요"
+          }
+        }
+      }
+    },
+    "Adds the next 10 years to your iPhone calendar." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞으로 10년 치 날짜를 아이폰 캘린더에 넣어요."
+          }
+        }
+      }
+    },
+    "Already in your calendar. Add it again?" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이미 캘린더에 넣은 날이에요. 한 번 더 넣을까요?"
+          }
+        }
+      }
+    },
+    "Add Again" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "한 번 더 넣기"
+          }
+        }
+      }
+    },
+    "Calendar access is off. Turn it on in Settings." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캘린더 접근이 꺼져 있어요. 설정에서 켜 주세요."
+          }
+        }
+      }
+    },
+    "Couldn't add to your calendar. Please try again." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "캘린더에 넣지 못했어요. 다시 시도해 주세요."
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 열기"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인"
+          }
+        }
+      }
+    },
+    "Reminders for each date" : {
+      "comment" : "Roadmap item: notify.each",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기념일마다 고르는 알림"
+          }
+        }
+      }
+    },
+    "Turn reminders on or off for each date and choose how many days ahead." : {
+      "comment" : "Roadmap item detail: notify.each",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날마다 알림을 켜고 끄고, 며칠 전에 받을지 골라요."
+          }
+        }
+      }
+    },
+    "Put the next 10 years of dates straight into your calendar." : {
+      "comment" : "Roadmap item detail: calendar.export",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞으로 10년 치 날짜를 캘린더에 바로 넣어요."
           }
         }
       }
