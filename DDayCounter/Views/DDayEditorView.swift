@@ -99,14 +99,6 @@ struct DDayEditorView: View {
                     }
                     Rectangle().fill(Night.hairline).frame(height: 1)
 
-                    if let item {
-                        ShareDayLink(item: item)
-                            .font(.body.weight(.bold))
-                            .foregroundStyle(Night.moon)
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .padding(.top, 28)
-                    }
-
                     if let item, item.repeatsYearly {
                         AddToCalendarButton(item: item)
                             .font(.body.weight(.bold))

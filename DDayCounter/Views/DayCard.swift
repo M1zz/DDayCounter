@@ -2,7 +2,8 @@
 //  DayCard.swift
 //  DDayCounter
 //
-//  가족에게 보내는 남은 날 카드 — 날짜가 아니라 "35일 남았어요" 가 먼저 보인다.
+//  기념일 하나는 카드 한 장이다. 목록에서 누르면 그 카드가 열리고, 보고 있는 그대로 가족에게 보낸다.
+//  날짜가 아니라 "35일 남았어요" 가 먼저 보인다.
 //  받은 사람이 나중에 봐도 헷갈리지 않게 센 날을 아래에 작게 적는다.
 //
 
@@ -51,6 +52,7 @@ struct DayCard: Transferable {
 
 /// 카드 그림 (360×450, 세 배로 그려 1080×1350). 글자 크기는 그림이라 기기 설정을 따르지 않는다.
 struct DayCardView: View {
+    static let size = CGSize(width: 360, height: 450)
     let card: DayCard
 
     var body: some View {
@@ -80,14 +82,20 @@ struct DayCardView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
             Text("Counted on \(AppLocale.string(card.today, ko: "M월 d일", en: "MMMd"))")
-                .font(.system(size: 14))
+                .font(.system(size: 17))
                 .foregroundStyle(Night.starlight)
-                .padding(.top, 6)
+                .padding(.top, 4)
         }
         .foregroundStyle(.white)
-        .padding(28)
-        .frame(width: 360, height: 450)
+        .padding(30)
+        .frame(width: Self.size.width, height: Self.size.height)
         .background(NightSkyBackground())
+        // 인쇄한 카드처럼 안쪽에 두른 금빛 테. 보낸 그림에서도 한 장의 카드로 보인다
+        .overlay {
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(Night.moon.opacity(0.55), lineWidth: 1.5)
+                .padding(12)
+        }
     }
 
     /// 음력 날은 그날 뜨는 달, 양력 날은 고른 그림
@@ -110,15 +118,92 @@ struct DayCardView: View {
     }
 }
 
-/// 남은 날 카드를 보내는 단추. 목록과 편집 화면이 같이 쓴다.
-struct ShareDayLink: View {
-    let item: DDayItem
+/// 간직한 카드들. 누른 기념일의 카드가 가운데 놓이고, 옆으로 넘기면 다른 날의 카드가 나온다.
+struct DayCardDeck: View {
+    @EnvironmentObject private var store: DDayStore
+    @Environment(\.dismiss) private var dismiss
+    /// 가운데 놓인 카드
+    @State private var current: UUID?
+    @State private var editing: DDayItem?
+
+    init(item: DDayItem) {
+        _current = State(initialValue: item.id)
+    }
 
     var body: some View {
-        let card = DayCard(item: item)
-        ShareLink(item: card, message: Text(verbatim: card.message),
-                  preview: SharePreview(card.line, image: card)) {
-            Label("Send Days Left", systemImage: "square.and.arrow.up")
+        NavigationStack {
+            VStack(spacing: 0) {
+                GeometryReader { geo in deck(in: geo.size) }
+                if let item = store.item(with: current) { sendButton(item) }
+            }
+            .background(Color(.systemGroupedBackground))
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Edit") { editing = store.item(with: current) }
+                }
+            }
         }
+        .sheet(item: $editing, onDismiss: {
+            // 편집 화면에서 지웠으면 카드도 없다
+            if store.item(with: current) == nil { dismiss() }
+        }) { item in
+            if NewDesign.isOn {
+                DDayEditorView(item: item)
+            } else {
+                LegacyDDayEditorView(item: item)
+            }
+        }
+    }
+
+    /// 양옆에 다음 카드가 살짝 보이게 놓는다
+    private func deck(in area: CGSize) -> some View {
+        let size = DayCardView.size
+        let scale = max(0.1, min((area.width - 64) / size.width, (area.height - 48) / size.height, 1.5))
+        let width = size.width * scale
+        return ScrollView(.horizontal) {
+            LazyHStack(spacing: 16) {
+                ForEach(store.sortedByUpcoming) { item in
+                    DayCardView(card: DayCard(item: item))
+                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                        .scaleEffect(scale)
+                        .frame(width: width, height: size.height * scale)
+                        .shadow(color: .black.opacity(0.3), radius: 16, y: 8)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(item.spokenSummary())
+                }
+            }
+            .scrollTargetLayout()
+            .frame(height: area.height)
+        }
+        .safeAreaPadding(.horizontal, max(0, (area.width - width) / 2))
+        .scrollTargetBehavior(.viewAligned)
+        .scrollPosition(id: $current)
+        .scrollIndicators(.hidden)
+        .sensoryFeedback(.selection, trigger: current)
+    }
+
+    private func sendButton(_ item: DDayItem) -> some View {
+        let card = DayCard(item: item)
+        return ShareLink(item: card, message: Text(verbatim: card.message),
+                         preview: SharePreview(card.line, image: card)) {
+            Label("Send This Card", systemImage: "square.and.arrow.up")
+                .font(.headline)
+                .foregroundStyle(Night.moon)
+                .frame(maxWidth: 420, minHeight: 54)
+                .background(Night.sky, in: Capsule())
+                .overlay(Capsule().strokeBorder(Night.moon.opacity(0.55), lineWidth: 1.5))
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 16)
+    }
+}
+
+extension View {
+    /// 목록에서 누른 기념일의 카드를 연다. 새 화면 · 옛 화면이 같이 쓴다.
+    func dayCardDeck(_ item: Binding<DDayItem?>) -> some View {
+        fullScreenCover(item: item) { DayCardDeck(item: $0) }
     }
 }

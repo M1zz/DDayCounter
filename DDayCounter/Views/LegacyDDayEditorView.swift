@@ -174,12 +174,6 @@ struct LegacyDDayEditorView: View {
                     Text("When on, Home and Lock Screen widgets show this date by default.")
                 }
 
-                if let item {
-                    Section {
-                        ShareDayLink(item: item)
-                    }
-                }
-
                 if let item, item.repeatsYearly {
                     Section {
                         AddToCalendarButton(item: item)

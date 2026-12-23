@@ -15,6 +15,8 @@ struct LegacyContentView: View {
     @EnvironmentObject var store: DDayStore
     /// 열려 있는 편집 화면 (nil 이면 닫힘). 하나의 값으로 두어 시트가 늘 맞는 항목을 연다
     @State private var editor: EditorTarget?
+    /// 열려 있는 카드 (누른 기념일)
+    @State private var card: DDayItem?
     @AppStorage(DDaySiri.tipKey) private var showsSiriTip = true
 
     var body: some View {
@@ -41,6 +43,7 @@ struct LegacyContentView: View {
                     .accessibilityInputLabels(["Add a Date", "Add", "New Date"])
                 }
             }
+            .dayCardDeck($card)
             .sheet(item: $editor) { target in
                 LegacyDDayEditorView(item: target.item)
                     .environmentObject(store)
@@ -69,7 +72,7 @@ struct LegacyContentView: View {
             Section {
                 ForEach(store.sortedByUpcoming) { item in
                     Button {
-                        editor = .edit(item)
+                        card = item
                     } label: {
                         LegacyDDayRow(item: item, isPinned: store.pinnedID == item.id)
                     }
@@ -90,12 +93,10 @@ struct LegacyContentView: View {
                             Label("Delete", systemImage: "trash")
                         }
                         .tint(.red)
-                        ShareDayLink(item: item)
-                            .tint(.accentColor)
                     }
                 }
             } footer: {
-                Text("Swipe a row left to send the days left. Swipe right to choose the date for the widget, marked 📌.")
+                Text("Tap a date to open its card. Swipe right to choose the date for the widget, marked 📌.")
                     .font(.caption)
                     .foregroundStyle(Color.subText)
             }

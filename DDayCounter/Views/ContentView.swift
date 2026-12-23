@@ -12,6 +12,8 @@ struct ContentView: View {
     @EnvironmentObject var store: DDayStore
     /// 열려 있는 편집 화면 (nil 이면 닫힘). 하나의 값으로 두어 시트가 늘 맞는 항목을 연다
     @State private var editor: EditorTarget?
+    /// 열려 있는 카드 (누른 기념일)
+    @State private var card: DDayItem?
     @AppStorage(DDaySiri.tipKey) private var showsSiriTip = true
 
     var body: some View {
@@ -26,6 +28,7 @@ struct ContentView: View {
                 }
             }
         }
+        .dayCardDeck($card)
         .sheet(item: $editor) { target in
             DDayEditorView(item: target.item)
                 .environmentObject(store)
@@ -84,7 +87,7 @@ struct ContentView: View {
             ForEach(sorted.dropFirst()) { item in
                 row(item) { DDayRow(item: item, isPinned: store.pinnedID == item.id) }
             }
-            Text("Swipe a row left to send the days left or delete it, or right to pin it to the widget.")
+            Text("Tap a date to open its card. Swipe left to delete it, or right to pin it to the widget.")
                 .font(.caption)
                 .foregroundStyle(Night.starlight)
                 .listRowBackground(Color.clear)
@@ -107,17 +110,17 @@ struct ContentView: View {
         .sensoryFeedback(.selection, trigger: store.pinnedID)
     }
 
-    /// 한 줄: 누르면 고치기, 밀어서 위젯 고정 · 지우기
+    /// 한 줄: 누르면 카드, 밀어서 위젯 고정 · 지우기
     private func row<Content: View>(_ item: DDayItem, @ViewBuilder label: () -> Content) -> some View {
         Button {
-            editor = .edit(item)
+            card = item
         } label: {
             label()
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(item.spokenSummary() + (store.pinnedID == item.id ? String(localized: ", pinned to the widget") : ""))
-        .accessibilityHint("Tap to edit")
+        .accessibilityHint("Opens its card")
         .listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
         .listRowBackground(Color.clear)
         .listRowSeparatorTint(Night.hairline)
@@ -136,8 +139,6 @@ struct ContentView: View {
                 Label("Delete", systemImage: "trash")
             }
             .tint(.red)
-            ShareDayLink(item: item)
-                .tint(Night.moonShade)
         }
     }
 }
