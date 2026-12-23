@@ -1,27 +1,8 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "How many days until ${dday} in ${applicationName}" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${dday} 며칠 남았어"
-          }
-        }
-      }
-    },
-    "Check ${dday} in ${applicationName}" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 ${dday} 확인해줘"
-          }
-        }
-      }
-    },
     "${applicationName} days until ${dday}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
@@ -31,47 +12,70 @@
         }
       }
     },
-    "How many days are left in ${applicationName}" : {
+    "Check ${dday} in ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} 디데이 며칠 남았어"
-          }
-        }
-      }
-    },
-    "What's today's lunar date in ${applicationName}" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName} 오늘 음력 며칠이야"
-          }
-        }
-      }
-    },
-    "Today's lunar date in ${applicationName}" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "${applicationName}에서 오늘 음력 날짜 알려줘"
+            "value" : "${applicationName}에서 ${dday} 확인해줘"
           }
         }
       }
     },
     "Convert a date to lunar in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
       "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Convert a date to lunar in ${applicationName}",
+              "Find the lunar date with ${applicationName}"
+            ]
+          }
+        },
         "ko" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "${applicationName}에서 음력으로 바꿔줘"
           }
         }
       }
     },
+    "Convert a lunar date in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Convert a lunar date in ${applicationName}",
+              "Find a lunar date on the calendar with ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${applicationName}에서 음력 날짜 양력으로 바꿔줘"
+          }
+        }
+      }
+    },
+    "Find a lunar date on the calendar with ${applicationName}" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 음력 날짜 양력으로 알려줘"
+          }
+        }
+      }
+    },
     "Find the lunar date with ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
@@ -81,22 +85,66 @@
         }
       }
     },
-    "Convert a lunar date in ${applicationName}" : {
+    "How many days are left in ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName}에서 음력 날짜 양력으로 바꿔줘"
+            "value" : "${applicationName} 디데이 며칠 남았어"
           }
         }
       }
     },
-    "Find a lunar date on the calendar with ${applicationName}" : {
+    "How many days until ${dday} in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "How many days until ${dday} in ${applicationName}",
+              "Check ${dday} in ${applicationName}",
+              "${applicationName} days until ${dday}",
+              "How many days are left in ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${applicationName}에서 ${dday} 며칠 남았어"
+          }
+        }
+      }
+    },
+    "Today's lunar date in ${applicationName}" : {
+      "extractionState" : "stale",
       "localizations" : {
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "${applicationName} 음력 날짜 양력으로 알려줘"
+            "value" : "${applicationName}에서 오늘 음력 날짜 알려줘"
+          }
+        }
+      }
+    },
+    "What's today's lunar date in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "What's today's lunar date in ${applicationName}",
+              "Today's lunar date in ${applicationName}"
+            ]
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "${applicationName} 오늘 음력 며칠이야"
           }
         }
       }
