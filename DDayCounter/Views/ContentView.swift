@@ -84,7 +84,7 @@ struct ContentView: View {
             ForEach(sorted.dropFirst()) { item in
                 row(item) { DDayRow(item: item, isPinned: store.pinnedID == item.id) }
             }
-            Text("Swipe a row right to pin it to the widget, or left to delete it.")
+            Text("Swipe a row left to send the days left or delete it, or right to pin it to the widget.")
                 .font(.caption)
                 .foregroundStyle(Night.starlight)
                 .listRowBackground(Color.clear)
@@ -135,6 +135,9 @@ struct ContentView: View {
             } label: {
                 Label("Delete", systemImage: "trash")
             }
+            .tint(.red)
+            ShareDayLink(item: item)
+                .tint(Night.moonShade)
         }
     }
 }

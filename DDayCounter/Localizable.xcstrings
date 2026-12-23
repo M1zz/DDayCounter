@@ -1348,26 +1348,6 @@
         }
       }
     },
-    "Swipe a row right to choose the date for the widget. The one marked 📌 shows on the widget." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "행을 오른쪽으로 밀어 위젯에 고정할 디데이를 선택할 수 있어요. 📌 표시가 위젯에 나타납니다."
-          }
-        }
-      }
-    },
-    "Swipe a row right to pin it to the widget, or left to delete it." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "줄을 오른쪽으로 밀면 위젯에 고정하고, 왼쪽으로 밀면 지웁니다."
-          }
-        }
-      }
-    },
     "Tap Edit in the top-left corner, then Add Widget." : {
       "localizations" : {
         "ko" : {
@@ -1887,16 +1867,6 @@
         }
       }
     },
-    "Days left until %@" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@까지 남은 날이에요"
-          }
-        }
-      }
-    },
     "Send to Family by Link" : {
       "localizations" : {
         "ko" : {
@@ -2178,6 +2148,97 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "앞으로 10년 치 날짜를 캘린더에 바로 넣어요."
+          }
+        }
+      }
+    },
+    "" : {},
+    "%@ is today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 바로 오늘이에요"
+          }
+        }
+      }
+    },
+    "%@ is tomorrow" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, 바로 내일이에요"
+          }
+        }
+      }
+    },
+    "%lld days until %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@까지 %1$lld일 남았어요"
+          }
+        }
+      }
+    },
+    "Counted on %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에 셌어요"
+          }
+        }
+      }
+    },
+    "day to go" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남았어요"
+          }
+        }
+      }
+    },
+    "days to go" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남았어요"
+          }
+        }
+      }
+    },
+    "Send Days Left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 날 보내기"
+          }
+        }
+      }
+    },
+    "Swipe a row left to send the days left or delete it, or right to pin it to the widget." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "줄을 왼쪽으로 밀면 남은 날을 보내거나 지우고, 오른쪽으로 밀면 위젯에 고정합니다."
+          }
+        }
+      }
+    },
+    "Swipe a row left to send the days left. Swipe right to choose the date for the widget, marked 📌." : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "줄을 왼쪽으로 밀면 남은 날을 보낼 수 있어요. 오른쪽으로 밀면 위젯에 표시할 날을 고르고, 고른 날에는 📌가 붙어요."
           }
         }
       }

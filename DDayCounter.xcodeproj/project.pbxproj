@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 70;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -44,22 +44,23 @@
 		1AF000000000000000000011 /* DDayCounterSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF000000000000000000001 /* DDayCounterSpec.swift */; };
 		1AF000000000000000000012 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AF000000000000000000002 /* SupportView.swift */; };
 		1AF000000000000000000013 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1AF000000000000000000021 /* LeeoKit */; };
-		29280A49149C663D12179A6D /* DayReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662DF7F2836B116B1135D159 /* DayReminder.swift */; };
-		CA1E0DA20000000000000001 /* CalendarExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1E0DA20000000000000002 /* CalendarExport.swift */; };
-		35F0EFDC1E26C03BE267546F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */; };
-		8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */; };
-		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
-		EF1DD4B9DF9A7CFF46F9F9A8 /* DDayCounterClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 207E067B84D7BDA4561D15B0 /* DDayCounterClip.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		AC2C79F5380CA4FADC84CD18 /* ClipDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCAD7A9F78C9729974E1CA9 /* ClipDay.swift */; };
-		59C4356444AA711543778230 /* ClipDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCAD7A9F78C9729974E1CA9 /* ClipDay.swift */; };
-		9AD7800FA9A2D68D11BD6DEC /* ClipDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCAD7A9F78C9729974E1CA9 /* ClipDay.swift */; };
 		22C1084D42DB8D23BBB3406E /* LunarCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000068 /* LunarCalendar.swift */; };
-		559364363F1C6D64865F3607 /* DDayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000053 /* DDayItem.swift */; };
-		8550430FF52EFFEDCD6772C6 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000054 /* Color+Hex.swift */; };
-		C030D62A8C224B8C5F838F38 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000A1 /* Moon.swift */; };
 		2886D6F7DBE7514171AB718C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000056 /* Assets.xcassets */; };
+		29280A49149C663D12179A6D /* DayReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 662DF7F2836B116B1135D159 /* DayReminder.swift */; };
+		35F0EFDC1E26C03BE267546F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */; };
 		3FFBF0B496E705E2DEBB5E1B /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
+		559364363F1C6D64865F3607 /* DDayItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000053 /* DDayItem.swift */; };
+		59C4356444AA711543778230 /* ClipDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCAD7A9F78C9729974E1CA9 /* ClipDay.swift */; };
+		8550430FF52EFFEDCD6772C6 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0000000000000000000054 /* Color+Hex.swift */; };
+		8EDC98F2BD16940FB2C59F6A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */; };
+		9AD7800FA9A2D68D11BD6DEC /* ClipDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCAD7A9F78C9729974E1CA9 /* ClipDay.swift */; };
+		A1C0DE5E1C0A11CE00000002 /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */; };
+		AC2C79F5380CA4FADC84CD18 /* ClipDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBCAD7A9F78C9729974E1CA9 /* ClipDay.swift */; };
 		AD9CB9056191E4695DAE23EC /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4436C35D7FC1C2518CFEDDBA /* Foundation.framework */; };
+		C030D62A8C224B8C5F838F38 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AD0000000000000000000A1 /* Moon.swift */; };
+		CA1E0DA20000000000000001 /* CalendarExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1E0DA20000000000000002 /* CalendarExport.swift */; };
+		CA1E0DA20000000000000003 /* DayCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1E0DA20000000000000004 /* DayCard.swift */; };
+		EF1DD4B9DF9A7CFF46F9F9A8 /* DDayCounterClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = 207E067B84D7BDA4561D15B0 /* DDayCounterClip.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -119,6 +120,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0BFDD0C33BE3A9C17541E6E2 /* DDayCounterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DDayCounterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		1A0000000000000000000050 /* DDayCounterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayCounterApp.swift; sourceTree = "<group>"; };
 		1A0000000000000000000051 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		1A0000000000000000000052 /* DDayEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayEditorView.swift; sourceTree = "<group>"; };
@@ -151,21 +153,21 @@
 		1AE0000000000000000000E1 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		1AF000000000000000000001 /* DDayCounterSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayCounterSpec.swift; sourceTree = "<group>"; };
 		1AF000000000000000000002 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
+		207E067B84D7BDA4561D15B0 /* DDayCounterClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DDayCounterClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4436C35D7FC1C2518CFEDDBA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		662DF7F2836B116B1135D159 /* DayReminder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayReminder.swift; sourceTree = "<group>"; };
-		CA1E0DA20000000000000002 /* CalendarExport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarExport.swift; sourceTree = "<group>"; };
 		749EC43A8D1BFD4CDDA18326 /* DayReminderRows.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayReminderRows.swift; sourceTree = "<group>"; };
 		8ACEE9236F2C5BB4FE16615A /* DDayCounterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DDayCounterUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1C0DE5E1C0A11CE00000001 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
-		D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		207E067B84D7BDA4561D15B0 /* DDayCounterClip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DDayCounterClip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA1E0DA20000000000000002 /* CalendarExport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarExport.swift; sourceTree = "<group>"; };
+		CA1E0DA20000000000000004 /* DayCard.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayCard.swift; sourceTree = "<group>"; };
+		D08F95434E5BC71EA0033035 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		DBCAD7A9F78C9729974E1CA9 /* ClipDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipDay.swift; sourceTree = "<group>"; };
-		0BFDD0C33BE3A9C17541E6E2 /* DDayCounterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DDayCounterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2E5F06850B34D5BE09F01AF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		BAFE68E1E40A4E012D2B930F /* Exceptions for "DDayCounterClip" folder in "DDayCounterClip" target */ = {
+		BAFE68E1E40A4E012D2B930F /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -175,28 +177,9 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		7A024D59ED126993FC03B917 /* DDayCounterUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = DDayCounterUITests;
-			sourceTree = "<group>";
-		};
-		93859C828554878C96275CA3 /* DDayCounterClip */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				BAFE68E1E40A4E012D2B930F /* Exceptions for "DDayCounterClip" folder in "DDayCounterClip" target */,
-			);
-			path = DDayCounterClip;
-			sourceTree = "<group>";
-		};
-		29D137D9CA0FF073DDE07F3E /* DDayCounterTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
-			path = DDayCounterTests;
-			sourceTree = "<group>";
-		};
+		29D137D9CA0FF073DDE07F3E /* DDayCounterTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = DDayCounterTests; sourceTree = "<group>"; };
+		7A024D59ED126993FC03B917 /* DDayCounterUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = DDayCounterUITests; sourceTree = "<group>"; };
+		93859C828554878C96275CA3 /* DDayCounterClip */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (BAFE68E1E40A4E012D2B930F /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = DDayCounterClip; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -215,6 +198,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1D6244ECB6D41C8D5B7F66D3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AD9CB9056191E4695DAE23EC /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		BD4730BA938BE63D348BF927 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -227,14 +218,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		1D6244ECB6D41C8D5B7F66D3 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				AD9CB9056191E4695DAE23EC /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -299,6 +282,7 @@
 				1A0000000000000000000069 /* CalendarModeOnboardingView.swift */,
 				1AF000000000000000000002 /* SupportView.swift */,
 				749EC43A8D1BFD4CDDA18326 /* DayReminderRows.swift */,
+				CA1E0DA20000000000000004 /* DayCard.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -516,6 +500,13 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		10CC2497D7B10E45BBE213C1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		1A00000000000000000000A2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -556,16 +547,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		10CC2497D7B10E45BBE213C1 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		13662FB4A322ED9C8A634D36 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-/* End PBXResourcesBuildPhase section */
-
-/* Begin PBXSourcesBuildPhase section */
 		1A00000000000000000000A0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -589,6 +580,7 @@
 				29280A49149C663D12179A6D /* DayReminder.swift in Sources */,
 				CA1E0DA20000000000000001 /* CalendarExport.swift in Sources */,
 				021DF4F8110ADF1617FD2C54 /* DayReminderRows.swift in Sources */,
+				CA1E0DA20000000000000003 /* DayCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -630,13 +622,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		13662FB4A322ED9C8A634D36 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -651,17 +636,17 @@
 			target = 1A0000000000000000000011 /* DDayWidgetExtension */;
 			targetProxy = 1A00000000000000000000B1 /* PBXContainerItemProxy */;
 		};
-		E5D7044D310CEF7173ACE35E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			platformFilter = ios;
-			target = 90B9E5F97562DEEC608CCBDE /* DDayCounterClip */;
-			targetProxy = 5EEBE3D1603C6CADC36D2EC9 /* PBXContainerItemProxy */;
-		};
 		C7C051D7171F75B2E6FF4BD9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = DDayCounter;
 			target = 1A0000000000000000000010 /* DDayCounter */;
 			targetProxy = C27B1D9958E01F33CCD59E76 /* PBXContainerItemProxy */;
+		};
+		E5D7044D310CEF7173ACE35E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = 90B9E5F97562DEEC608CCBDE /* DDayCounterClip */;
+			targetProxy = 5EEBE3D1603C6CADC36D2EC9 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -876,6 +861,39 @@
 			};
 			name = Release;
 		};
+		3F9259960FD01266A69BF678 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = DDayCounterClip/DDayCounterClip.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DDayCounterClip/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Lunar Calc";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2026.51.1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.DDayCounter.Clip;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		545E5B58EB1DC96DDB4C092E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -895,39 +913,6 @@
 			};
 			name = Release;
 		};
-		3F9259960FD01266A69BF678 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = DDayCounterClip/DDayCounterClip.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
-				DEVELOPMENT_TEAM = QGAQ3AY3R3;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = DDayCounterClip/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Lunar Calc";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 2026.51.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.DDayCounter.Clip;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-			};
-			name = Debug;
-		};
 		5993A4341BD399DC98B34C4A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -945,6 +930,10 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
 				MARKETING_VERSION = 2026.51.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.DDayCounter.Clip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -954,30 +943,6 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		CB4F6860F7FEBF59D87F3087 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = QGAQ3AY3R3;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.DDayCounter.tests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DDayCounter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DDayCounter";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -985,6 +950,7 @@
 		7555FB44BCAC7EC4BFED7058 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_OBJC_WEAK = NO;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = QGAQ3AY3R3;
@@ -996,10 +962,29 @@
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DDayCounter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DDayCounter";
 			};
 			name = Debug;
+		};
+		CB4F6860F7FEBF59D87F3087 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.DDayCounter.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DDayCounter.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DDayCounter";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -1031,20 +1016,20 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		4F4631000ADE7A40F55FBE13 /* Build configuration list for PBXNativeTarget "DDayCounterUITests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				545E5B58EB1DC96DDB4C092E /* Release */,
-				0D6C695D8049E668ADB32BFC /* Debug */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		41FE3F7D2EC22FD7C6CB00F8 /* Build configuration list for PBXNativeTarget "DDayCounterClip" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				3F9259960FD01266A69BF678 /* Debug */,
 				5993A4341BD399DC98B34C4A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4F4631000ADE7A40F55FBE13 /* Build configuration list for PBXNativeTarget "DDayCounterUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				545E5B58EB1DC96DDB4C092E /* Release */,
+				0D6C695D8049E668ADB32BFC /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

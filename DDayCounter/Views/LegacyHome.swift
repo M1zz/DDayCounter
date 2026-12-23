@@ -89,10 +89,13 @@ struct LegacyContentView: View {
                         } label: {
                             Label("Delete", systemImage: "trash")
                         }
+                        .tint(.red)
+                        ShareDayLink(item: item)
+                            .tint(.accentColor)
                     }
                 }
             } footer: {
-                Text("Swipe a row right to choose the date for the widget. The one marked 📌 shows on the widget.")
+                Text("Swipe a row left to send the days left. Swipe right to choose the date for the widget, marked 📌.")
                     .font(.caption)
                     .foregroundStyle(Color.subText)
             }

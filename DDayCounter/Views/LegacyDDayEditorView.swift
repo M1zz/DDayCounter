@@ -174,6 +174,12 @@ struct LegacyDDayEditorView: View {
                     Text("When on, Home and Lock Screen widgets show this date by default.")
                 }
 
+                if let item {
+                    Section {
+                        ShareDayLink(item: item)
+                    }
+                }
+
                 if let item, item.repeatsYearly {
                     Section {
                         AddToCalendarButton(item: item)
@@ -185,7 +191,7 @@ struct LegacyDDayEditorView: View {
                 // 매년 음력 날은 링크로 — 받은 가족은 앱 없이 남은 날을 본다 (→ ClipDay.swift)
                 if let item, let shared = ClipDay(item: item) {
                     Section {
-                        ShareLink(item: shared.url, message: Text("Days left until \(shared.title)")) {
+                        ShareLink(item: shared.url, message: Text(verbatim: DayCard(item: item).line)) {
                             Label("Send to Family by Link", systemImage: "square.and.arrow.up")
                         }
                     } footer: {
