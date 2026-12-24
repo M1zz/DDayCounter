@@ -29,10 +29,10 @@ struct LegacyDDayEditorView: View {
     @State private var pinToWidget: Bool
 
     // 음력 직접 선택용 상태 (양력 date와 동기화됨)
-    @State private var lunarYear: Int
-    @State private var lunarMonth: Int
-    @State private var lunarDay: Int
-    @State private var lunarIsLeap: Bool
+    @State private var lunar: LunarPick
+
+    @State private var reminder: ReminderChoice
+    @State private var notificationsDenied = false
 
     init(item: DDayItem?) {
         self.item = item
@@ -50,17 +50,14 @@ struct LegacyDDayEditorView: View {
         _pinToWidget = State(initialValue: false)
 
         // 음력 선택 상태를 date로부터 초기화
-        let lunar = KoreanLunar.components(from: initialDate)
-        _lunarYear = State(initialValue: Calendar.current.component(.year, from: initialDate))
-        _lunarMonth = State(initialValue: lunar.month == 0 ? 1 : lunar.month)
-        _lunarDay = State(initialValue: lunar.day == 0 ? 1 : lunar.day)
-        _lunarIsLeap = State(initialValue: lunar.isLeap)
+        _lunar = State(initialValue: LunarPick(date: initialDate))
+        _reminder = State(initialValue: ReminderChoice(item: item))
     }
 
     /// 음력 연도 선택 범위
     private var lunarYearRange: [Int] {
         let current = Calendar.current.component(.year, from: Date())
-        return Array((current - 100)...(current + 30))
+        return Array(min(current - 100, lunar.year)...max(current + 30, lunar.year))
     }
 
     private var isEditing: Bool { item != nil }
@@ -76,8 +73,9 @@ struct LegacyDDayEditorView: View {
                     }
                     .pickerStyle(.segmented)
                     .onChange(of: isLunar) { _, nowLunar in
-                        if nowLunar { syncLunarStateFromDate() }
+                        if nowLunar { lunar = LunarPick(date: date) }
                     }
+                    .onChange(of: lunar) { _, _ in lunarChanged() }
 
                     if isLunar {
                         lunarDatePickers
@@ -86,18 +84,20 @@ struct LegacyDDayEditorView: View {
                             .environment(\.locale, AppLocale.locale)
                     }
 
-                    Toggle("Repeat Yearly (birthdays, anniversaries)", isOn: $repeatsYearly)
+                    YearlyPicker(repeatsYearly: $repeatsYearly)
 
                     nextOccurrenceRow
                 } header: {
                     Text("Details")
                 } footer: {
-                    if isLunar {
-                        Text("Saved as a lunar date.\nWith Repeat Yearly on, it follows the same lunar date every year. (The solar date changes each year.)")
+                    if isLunar && repeatsYearly {
+                        Text("Saved as a lunar date.\nIt follows the same lunar date every year. (The solar date changes each year.)")
                             .fixedSize(horizontal: false, vertical: true)
                             .lineSpacing(3)
                     }
                 }
+
+                if previewItem.dayDifference() >= 0 { reminderSection }
 
                 relationSection
 
@@ -174,10 +174,18 @@ struct LegacyDDayEditorView: View {
                     Text("When on, Home and Lock Screen widgets show this date by default.")
                 }
 
+                if let item, item.repeatsYearly {
+                    Section {
+                        AddToCalendarButton(item: item)
+                    } footer: {
+                        Text("Adds the next 10 years to your iPhone calendar.")
+                    }
+                }
+
                 // 매년 음력 날은 링크로 — 받은 가족은 앱 없이 남은 날을 본다 (→ ClipDay.swift)
                 if let item, let shared = ClipDay(item: item) {
                     Section {
-                        ShareLink(item: shared.url, message: Text("Days left until \(shared.title)")) {
+                        ShareLink(item: shared.url, message: Text(verbatim: DayCard(item: item).line)) {
                             Label("Send to Family by Link", systemImage: "square.and.arrow.up")
                         }
                     } footer: {
@@ -242,8 +250,8 @@ struct LegacyDDayEditorView: View {
             .padding(.vertical, 2)
             .accessibilityElement(children: .combine)
         } else if preview.dayDifference() < 0 {
-            Text("This date has passed. If it's a birthday, turn on Repeat Yearly to see the next one.")
-                .font(.footnote)
+            Text("This date has passed, so it counts up. To count down to the next one, choose Next Year (D-).")
+                .font(.body)
                 .foregroundStyle(Color.subText)
         }
     }
@@ -260,6 +268,22 @@ struct LegacyDDayEditorView: View {
         if let lunar = preview.lunarText() { parts.append(lunar) }
         if let n = preview.nextAnniversaryCount() { parts.append(AppLocale.ordinal(n)) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
+    // MARK: - 이 날의 알림
+
+    private var reminderSection: some View {
+        Section {
+            ReminderToggle(choice: $reminder, denied: $notificationsDenied)
+            if reminder.on {
+                LabeledContent("When to Remind") { ReminderDaysMenu(choice: $reminder) }
+            }
+            if notificationsDenied { NotificationsOffButton() }
+        } footer: {
+            if reminder.on && reminder.appWasOff {
+                Text("This also turns on reminders for your other dates. You can turn each one off.")
+            }
+        }
     }
 
     // MARK: - 관계 선택 UI
@@ -312,36 +336,26 @@ struct LegacyDDayEditorView: View {
 
     @ViewBuilder
     private var lunarDatePickers: some View {
-        Picker("Lunar Year", selection: $lunarYear) {
+        Picker("Lunar Year", selection: $lunar.year) {
             ForEach(lunarYearRange, id: \.self) { y in
                 Text("Year \(String(y))").tag(y)
             }
         }
-        .onChange(of: lunarYear) { _, _ in recomputeDateFromLunar() }
 
-        Picker("Lunar Month", selection: $lunarMonth) {
+        Picker("Lunar Month", selection: $lunar.month) {
             ForEach(1...12, id: \.self) { m in
                 Text("Month \(m)").tag(m)
             }
         }
-        .onChange(of: lunarMonth) { _, _ in
-            // 월이 바뀌면 윤달 존재 여부를 다시 확인
-            if lunarIsLeap && !KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-                lunarIsLeap = false
-            }
-            recomputeDateFromLunar()
-        }
 
-        Picker("Lunar Day", selection: $lunarDay) {
-            ForEach(1...30, id: \.self) { d in
+        Picker("Lunar Day", selection: $lunar.day) {
+            ForEach(1...lunar.monthLength, id: \.self) { d in
                 Text("Day \(d)").tag(d)
             }
         }
-        .onChange(of: lunarDay) { _, _ in recomputeDateFromLunar() }
 
-        if KoreanLunar.leapMonthExists(month: lunarMonth, gregorianYear: lunarYear) {
-            Toggle("Leap Month", isOn: $lunarIsLeap)
-                .onChange(of: lunarIsLeap) { _, _ in recomputeDateFromLunar() }
+        if lunar.hasLeapMonth {
+            Toggle("Leap Month", isOn: $lunar.isLeap)
         }
 
         HStack {
@@ -359,22 +373,12 @@ struct LegacyDDayEditorView: View {
         AppLocale.string(date, ko: "yyyy년 M월 d일 (E)", en: "yMMMdEEE")
     }
 
-    /// 음력 선택값 → 양력 date 로 변환하여 저장
-    private func recomputeDateFromLunar() {
-        if let d = KoreanLunar.occurrence(month: lunarMonth, day: lunarDay,
-                                          isLeap: lunarIsLeap, inGregorianYear: lunarYear) {
-            date = d
-            DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
-        }
-    }
-
-    /// 현재 date(양력) → 음력 선택 상태로 동기화 (양력→음력 전환 시)
-    private func syncLunarStateFromDate() {
-        let lunar = KoreanLunar.components(from: date)
-        lunarYear = Calendar.current.component(.year, from: date)
-        lunarMonth = lunar.month == 0 ? 1 : lunar.month
-        lunarDay = lunar.day == 0 ? 1 : lunar.day
-        lunarIsLeap = lunar.isLeap
+    /// 음력 선택값 → 양력 date. 그 해에 없는 날을 골랐으면 있는 날로 먼저 맞춘다(그러면 다시 불린다)
+    private func lunarChanged() {
+        guard lunar == lunar.settled else { return lunar = lunar.settled }
+        guard let d = lunar.date, !Calendar.current.isDate(d, inSameDayAs: date) else { return }
+        date = d
+        DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
     }
 
     private var previewItem: DDayItem {
@@ -400,16 +404,18 @@ struct LegacyDDayEditorView: View {
             updated.repeatsYearly = repeatsYearly
             updated.isLunar = isLunar
             updated.relation = trimmedRelation
+            updated.reminderDays = reminder.daysToSave
             store.update(updated)
             if pinToWidget { store.pinnedID = updated.id }
         } else {
             let newItem = DDayItem(title: trimmed, date: date, style: style,
                                    colorHex: colorHex, symbol: symbol,
                                    repeatsYearly: repeatsYearly, isLunar: isLunar,
-                                   relation: trimmedRelation)
+                                   relation: trimmedRelation, reminderDays: reminder.daysToSave)
             store.add(newItem)
             if pinToWidget { store.pinnedID = newItem.id }
         }
+        reminder.turnOnAppIfNeeded(store.items)
         dismiss()
     }
 }

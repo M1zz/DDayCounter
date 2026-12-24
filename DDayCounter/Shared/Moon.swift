@@ -79,24 +79,6 @@ struct MoonView: View {
     }
 }
 
-enum MoonName {
-    /// 음력 일 → 그날 뜨는 달을 부르는 말 (예: 3 → "초사흘 달이 뜨는 날")
-    static func phrase(lunarDay: Int) -> String {
-        switch lunarDay {
-        case 1: return String(localized: "New moon, first of the month")
-        case 3: return String(localized: "A thin crescent moon rises")
-        case 2...5: return String(localized: "A crescent moon rises")
-        case 6...9: return String(localized: "A first quarter moon rises")
-        case 10...13: return String(localized: "A waxing moon rises")
-        case 14...16: return String(localized: "A full moon rises")
-        case 17...21: return String(localized: "A waning moon rises")
-        case 22...24: return String(localized: "A last quarter moon rises")
-        case 25...28: return String(localized: "A waning crescent rises")
-        default: return String(localized: "New moon, end of the month")
-        }
-    }
-}
-
 // MARK: - 그 날을 보여 줄 때 쓰는 말
 
 extension DDayItem {
@@ -127,8 +109,8 @@ extension DDayItem {
     /// 목록 한 줄의 설명 (예: "음 11.3 → 12월 11일 금", 양력이면 "양력 · 4월 27일 화")
     func shortDateLine(reference: Date = Date()) -> String {
         let target = effectiveDate(reference: reference)
-        let sameYear = Calendar.current.component(.year, from: target) == Calendar.current.component(.year, from: reference)
-        let solar = sameYear
+        // 한 해 안에 오는 날은 해를 적지 않아도 헷갈리지 않는다
+        let solar = (0...366).contains(dayDifference(reference: reference))
             ? AppLocale.string(target, ko: "M월 d일 E", en: "MMMdEEE")
             : AppLocale.string(target, ko: "yyyy년 M월 d일 E", en: "yMMMdEEE")
         guard isLunar else { return String(localized: "Solar · \(solar)") }

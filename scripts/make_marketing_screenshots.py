@@ -20,27 +20,31 @@ GOLD = "#ffcd60"    # 아이콘의 초승달
 # (원본, 배치, 헤드라인, 서브카피)
 IPHONE = [
     ("01-list.png", "night", "음력 생신,<br>다시 찾아보지 마세요", "음력으로 한 번만 적으면 해마다 날짜를 알아서"),
-    ("02-editor.png", "light", "지나도 D+ 없이<br>바로 다음 해로", "매년 돌아오는 날은 다시 남은 날을 세어요"),
-    ("03-onboarding.png", "light", "음력도 양력도<br>원하는 달력으로", "설날 추석 음력 생일까지 정확하게"),
-    ("04-list-dark.png", "night", "누구의 날인지<br>한눈에", "엄마 아빠 할머니, 관계를 붙여 두세요"),
+    ("02-card.png", "night", "기념일 하나를<br>카드 한 장으로", "뒤집으면 앞으로 다섯 번의 날짜가 나와요"),
+    ("03-editor.png", "light", "지나도 D+ 없이<br>바로 다음 해로", "매년 돌아오는 날은 다시 남은 날을 세어요"),
+    ("04-onboarding.png", "light", "음력도 양력도<br>원하는 달력으로", "설날 추석 음력 생일까지 정확하게"),
+    ("05-list-dark.png", "night", "누구의 날인지<br>한눈에", "엄마 아빠 할머니, 관계를 붙여 두세요"),
 ]
 IPAD = [
     ("ipad/01-list.png", "night", "음력 생신, 다시 찾아보지 마세요", "음력으로 한 번만 적으면 해마다 날짜를 알아서"),
-    ("ipad/02-editor.png", "light", "지나도 D+ 없이 바로 다음 해로", "매년 돌아오는 날은 다시 남은 날을 세어요"),
-    ("ipad/03-onboarding.png", "light", "음력도 양력도 원하는 달력으로", "설날 추석 음력 생일까지 정확하게"),
+    ("ipad/02-card.png", "night", "기념일 하나를 카드 한 장으로", "뒤집으면 앞으로 다섯 번의 날짜가 나와요"),
+    ("ipad/03-editor.png", "light", "지나도 D+ 없이 바로 다음 해로", "매년 돌아오는 날은 다시 남은 날을 세어요"),
+    ("ipad/04-onboarding.png", "light", "음력도 양력도 원하는 달력으로", "설날 추석 음력 생일까지 정확하게"),
 ]
 
 # 영어(미국): 원본은 raw/en-US/ (capture_screenshots.sh … en-US), 출력은 marketing/en-US/
 IPHONE_EN = [
     ("01-list.png", "night", "Stop looking up<br>lunar birthdays", "Enter the lunar date once, every year is covered"),
-    ("02-editor.png", "light", "Day passed?<br>On to next year", "Yearly dates start counting down again"),
-    ("03-onboarding.png", "light", "Lunar or solar,<br>your calendar", "Lunar New Year, Chuseok and lunar birthdays"),
-    ("04-list-dark.png", "night", "See whose day<br>it is at a glance", "Label dates for Mom, Dad or Grandma"),
+    ("02-card.png", "night", "Every day gets<br>its own card", "Flip it to see the next five dates"),
+    ("03-editor.png", "light", "Day passed?<br>On to next year", "Yearly dates start counting down again"),
+    ("04-onboarding.png", "light", "Lunar or solar,<br>your calendar", "Lunar New Year, Chuseok and lunar birthdays"),
+    ("05-list-dark.png", "night", "See whose day<br>it is at a glance", "Label dates for Mom, Dad or Grandma"),
 ]
 IPAD_EN = [
     ("ipad/01-list.png", "night", "Stop looking up lunar birthdays", "Enter the lunar date once, every year is covered"),
-    ("ipad/02-editor.png", "light", "Day passed? On to next year", "Yearly dates start counting down again"),
-    ("ipad/03-onboarding.png", "light", "Lunar or solar, your calendar", "Lunar New Year, Chuseok and lunar birthdays"),
+    ("ipad/02-card.png", "night", "Every day gets its own card", "Flip it to see the next five dates"),
+    ("ipad/03-editor.png", "light", "Day passed? On to next year", "Yearly dates start counting down again"),
+    ("ipad/04-onboarding.png", "light", "Lunar or solar, your calendar", "Lunar New Year, Chuseok and lunar birthdays"),
 ]
 
 DEVICES = {

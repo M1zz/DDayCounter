@@ -53,6 +53,15 @@ final class DDayStore: ObservableObject {
         didSet { defaults?.set(hasChosenCalendarMode, forKey: AppGroup.calendarModeChosenKey) }
     }
 
+    /// 새 화면(그날 뜨는 달) 미리 써 보기. 기본은 쓰던 화면이다.
+    /// 열쇠 이름에 점이 있어 @AppStorage 는 다른 화면의 변화를 알아채지 못한다 — 여기 한 곳에서 알린다
+    @Published var newDesign = NewDesign.isOn {
+        didSet {
+            NewDesign.defaults.set(newDesign, forKey: NewDesign.key)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
     private let defaults = UserDefaults(suiteName: AppGroup.identifier)
 
     private init() {
@@ -79,7 +88,7 @@ final class DDayStore: ObservableObject {
             mom,
             DDayItem(title: t("할아버지 제사", "Grandpa's Memorial"), date: lunar(2015, 12, 20), colorHex: "#7950F2", symbol: "🕯️",
                      repeatsYearly: true, isLunar: true, relation: t("할아버지", "Grandpa")),
-            DDayItem(title: t("아빠 생신", "Dad's Birthday"), date: lunar(1959, 2, 14), colorHex: "#4C6EF5", symbol: "🎁",
+            DDayItem(title: t("아빠 생신", "Dad's Birthday"), date: lunar(1959, 12, 8), colorHex: "#4C6EF5", symbol: "🎁",
                      repeatsYearly: true, isLunar: true, relation: t("아빠", "Dad")),
             DDayItem(title: t("결혼기념일", "Wedding Anniversary"), date: solar(2019, 4, 27), colorHex: "#F59F00", symbol: "💍",
                      repeatsYearly: true, relation: t("아내", "Wife")),

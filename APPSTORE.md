@@ -33,6 +33,17 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 윤달도 고를 수 있고, 그해에 윤달이 없으면 평달로 맞춰 계산합니다.
 양력으로 챙기는 날도 같은 목록에서 함께 셀 수 있습니다.
 
+기념일 하나를 카드 한 장으로 간직합니다
+날을 누르면 남은 날이 크게 적힌 카드가 열립니다. 뒤집으면 앞으로 다섯 번의 양력 날짜가 나옵니다.
+보고 있는 카드를 그림으로 가족에게 보낼 수 있습니다.
+
+미리 알리고 캘린더에도 넣어 둡니다
+기념일마다 알림을 켜고 며칠 전에 받을지 고릅니다.
+앞으로 10년 치 양력 날짜를 아이폰 캘린더에 한 번에 넣을 수 있습니다.
+
+앱이 없는 가족에게도 보냅니다
+음력 생일을 링크로 보내면 가족은 앱을 받지 않고도 남은 날을 볼 수 있습니다.
+
 누구의 날인지 적어 둡니다
 엄마, 아빠, 할머니, 친구처럼 관계를 붙여 두면 목록과 위젯에 함께 나옵니다.
 생년월일을 넣으면 다음 생일이 몇 번째인지도 알려 줍니다.
@@ -93,6 +104,17 @@ Lunar and solar side by side
 Every date shows its lunar date next to this year's solar date.
 Leap months are supported, and when a year has no matching leap month, the regular month is used.
 You can count solar dates in the same list too.
+
+A card for every day
+Tap a date to open its card, with the days left in big numbers. Flip it to see the next five solar dates.
+Send the card you're looking at to your family as a picture.
+
+Reminders and your calendar
+Turn on reminders for each date and choose how many days ahead to hear about it.
+Add the next 10 years of solar dates to your iPhone calendar in one go.
+
+Share with family who don't have the app
+Send a lunar birthday as a link, and they can see the days left without installing anything.
 
 Note whose day it is
 Add a label such as Mom, Dad, Grandma or a friend, and it appears in the list and on widgets.

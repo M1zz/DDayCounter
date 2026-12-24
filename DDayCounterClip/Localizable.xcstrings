@@ -1,336 +1,329 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "A crescent moon rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "초승달이 뜨는 날"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "Black" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "검정"
           }
         }
       }
     },
-    "A first quarter moon rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "상현달이 뜨는 날"
+    "Convert a Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "날짜 바꿔 보기"
           }
         }
       }
     },
-    "A full moon rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "보름달이 뜨는 날"
+    "Day %lld" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld일"
           }
         }
       }
     },
-    "A last quarter moon rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "하현달이 뜨는 날"
+    "day ago" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 지남"
           }
         }
       }
     },
-    "A thin crescent moon rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "초사흘 달이 뜨는 날"
+    "day left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 남음"
           }
         }
       }
     },
-    "A waning crescent rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "그믐달이 뜨는 날"
+    "day so far" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일째"
           }
         }
       }
     },
-    "A waning moon rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "기우는 달이 뜨는 날"
+    "day to start" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 뒤 시작"
           }
         }
       }
     },
-    "A waxing moon rises": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "차오르는 달이 뜨는 날"
+    "days ago" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 지남"
           }
         }
       }
     },
-    "Day %lld": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld일"
+    "days left" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 남음"
           }
         }
       }
     },
-    "Days Since (Day 1, 2…)": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "지난 날 (며칠째)"
+    "Days Since (Day 1, 2…)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난 날 (며칠째)"
           }
         }
       }
     },
-    "Days Until (D-day)": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "남은 날 (D-day)"
+    "days so far" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일째"
           }
         }
       }
     },
-    "Exam Day": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "수능"
+    "days to start" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일 뒤 시작"
           }
         }
       }
     },
-    "Lunar %lld/%lld": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "음력 %lld월 %lld일"
+    "Days Until (D-day)" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 날 (D-day)"
           }
         }
       }
     },
-    "Lunar %lld/%lld → %@": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "음 %1$lld.%2$lld → %3$@"
+    "Exam Day" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수능"
           }
         }
       }
     },
-    "Lunar leap %lld/%lld": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "음력 윤%lld월 %lld일"
+    "Get the App for Reminders" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱 받고 알림 받기"
           }
         }
       }
     },
-    "Lunar leap %lld/%lld → %@": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "음 윤%1$lld.%2$lld → %3$@"
+    "Green" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초록"
           }
         }
       }
     },
-    "New moon, end of the month": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "달이 숨는 그믐"
+    "Indigo" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남색"
           }
         }
       }
     },
-    "New moon, first of the month": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "달이 숨는 초하루"
+    "Lunar %lld/%lld" : {
+      "comment" : "Lunar date, e.g. 음력 10월 18일",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 %lld월 %lld일"
           }
         }
       }
     },
-    "S": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "양"
+    "Lunar %lld/%lld → %@" : {
+      "comment" : "음 11.3 → 12월 11일 금",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음 %1$lld.%2$lld → %3$@"
           }
         }
       }
     },
-    "Solar · %@": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "양력 · %@"
+    "Lunar Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 날짜"
           }
         }
       }
     },
-    "Today": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "오늘"
+    "Lunar leap %lld/%lld" : {
+      "comment" : "Lunar date in a leap month, e.g. 음력 윤4월 18일",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음력 윤%lld월 %lld일"
           }
         }
       }
     },
-    "day ago": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일 지남"
+    "Lunar leap %lld/%lld → %@" : {
+      "comment" : "음 윤4.3 → 5월 9일 금",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "음 윤%1$lld.%2$lld → %3$@"
           }
         }
       }
     },
-    "day left": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일 남음"
+    "Orange" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "주황"
           }
         }
       }
     },
-    "day so far": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일째"
+    "Pink" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분홍"
           }
         }
       }
     },
-    "day to start": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일 뒤 시작"
+    "Purple" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보라"
           }
         }
       }
     },
-    "days ago": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일 지남"
+    "Red" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빨강"
           }
         }
       }
     },
-    "days left": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일 남음"
+    "S" : {
+      "comment" : "Mark for a date counted on the solar calendar (한국어: 양)",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양"
           }
         }
       }
     },
-    "days so far": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일째"
+    "Solar · %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양력 · %@"
           }
         }
       }
     },
-    "days to start": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "일 뒤 시작"
+    "Solar Date" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "양력 날짜"
           }
         }
       }
     },
-    "Solar Date": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "양력 날짜"
+    "Teal" : {
+      "comment" : "Color name",
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "청록"
           }
         }
       }
     },
-    "Lunar Date": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "음력 날짜"
-          }
-        }
-      }
-    },
-    "Convert a Date": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "날짜 바꿔 보기"
-          }
-        }
-      }
-    },
-    "Get the App for Reminders": {
-      "localizations": {
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "앱 받고 알림 받기"
+    "Today" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘"
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }

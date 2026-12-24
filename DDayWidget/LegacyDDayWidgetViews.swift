@@ -41,7 +41,7 @@ struct LegacyHomeSmallView: View {
 
     var body: some View {
         if let item = entry.item {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text(item.symbol).font(.title3)
                     Spacer()
@@ -49,20 +49,22 @@ struct LegacyHomeSmallView: View {
                         LegacyWidgetRelationTag(item: item)
                     }
                 }
-                Spacer()
+                Spacer(minLength: 0)
                 Text(item.title)
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.7)
                 Text(item.countText(reference: entry.date))
                     .font(.system(size: 34, weight: .heavy, design: .rounded))
                     .foregroundStyle(item.color)
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
-                Text(item.dateText(reference: entry.date))
+                Text(item.dateLines(reference: entry.date))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
             .containerBackground(for: .widget) { item.color.opacity(0.10) }
@@ -95,16 +97,18 @@ struct LegacyHomeMediumView: View {
                         Text(item.title)
                             .font(.headline)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.7)
                     }
                     Text(item.countText(reference: entry.date))
                         .font(.system(size: 42, weight: .heavy, design: .rounded))
                         .foregroundStyle(item.color)
                         .minimumScaleFactor(0.6)
                         .lineLimit(1)
-                    Text(item.dateText(reference: entry.date))
+                    Text(item.dateLines(reference: entry.date))
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)
             }
@@ -157,13 +161,15 @@ struct LegacyLockRectangularView: View {
                     Text(item.title)
                         .font(.headline)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                     Text(item.countText(reference: entry.date))
                         .font(.system(.title3, design: .rounded).weight(.bold))
                         .lineLimit(1)
-                    Text(item.dateText(reference: entry.date))
+                    Text(item.shortDateLine(reference: entry.date))
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)
             }

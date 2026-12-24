@@ -2,118 +2,13 @@
 //  LegacyHome.swift
 //  DDayCounter
 //
-//  디데이 목록 메인 화면
+//  첫 화면의 옛 부품 — 행 · 빈 화면
 //
 
 //  ⚠️ 옛 화면 — 새 디자인(그날 뜨는 달)을 모두에게 내는 배포에서 이 파일을 지운다.
 //
 
-import AppIntents
 import SwiftUI
-
-struct LegacyContentView: View {
-    @EnvironmentObject var store: DDayStore
-    /// 열려 있는 편집 화면 (nil 이면 닫힘). 하나의 값으로 두어 시트가 늘 맞는 항목을 연다
-    @State private var editor: EditorTarget?
-    @AppStorage(DDaySiri.tipKey) private var showsSiriTip = true
-
-    var body: some View {
-        NavigationStack {
-            Group {
-                if store.items.isEmpty {
-                    LegacyEmptyStateView { editor = .new }
-                } else {
-                    listContent
-                }
-            }
-            .navigationTitle("Countdowns")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    SupportButton()
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        editor = .new
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("Add a Date")
-                    .accessibilityInputLabels(["Add a Date", "Add", "New Date"])
-                }
-            }
-            .sheet(item: $editor) { target in
-                LegacyDDayEditorView(item: target.item)
-                    .environmentObject(store)
-            }
-            #if DEBUG
-            .onAppear {
-                // 스토어 스크린샷용: 첫 디데이 편집 화면을 바로 연다
-                if ProcessInfo.processInfo.arguments.contains("-ScreenshotEditor") {
-                    editor = store.sortedByUpcoming.first { $0.isLunar }.map { .edit($0) }
-                }
-            }
-            #endif
-        }
-    }
-
-    private var listContent: some View {
-        List {
-            // Siri 에게 오늘 음력을 물을 수 있다고 한 번 알린다 (디데이가 생긴 뒤라 첫 안내와 겹치지 않는다)
-            if showsSiriTip, !store.showsOnboarding {
-                Section {
-                    SiriTipView(intent: TodayLunarDateIntent(), isVisible: $showsSiriTip)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
-            }
-            Section {
-                ForEach(store.sortedByUpcoming) { item in
-                    Button {
-                        editor = .edit(item)
-                    } label: {
-                        LegacyDDayRow(item: item, isPinned: store.pinnedID == item.id)
-                    }
-                    .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                    .swipeActions(edge: .leading) {
-                        Button {
-                            store.pinnedID = item.id
-                        } label: {
-                            Label("Pin to Widget", systemImage: "pin.fill")
-                        }
-                        .tint(.orange)
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            store.delete(item)
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                    }
-                }
-            } footer: {
-                Text("Swipe a row right to choose the date for the widget. The one marked 📌 shows on the widget.")
-                    .font(.caption)
-                    .foregroundStyle(Color.subText)
-            }
-            // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
-            Section {
-                DDaySiri.phraseList
-                ShortcutsLink()
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
-            } header: {
-                Text("Siri & Shortcuts")
-                    .foregroundStyle(Color.subText)
-            } footer: {
-                Text("Say these to Siri without opening the app, or use them in the Shortcuts app.")
-                    .foregroundStyle(Color.subText)
-            }
-        }
-        .listStyle(.insetGrouped)
-        .sensoryFeedback(.selection, trigger: store.pinnedID)
-    }
-}
 
 /// 목록의 한 행
 struct LegacyDDayRow: View {
@@ -138,6 +33,7 @@ struct LegacyDDayRow: View {
                         .frame(width: 52, height: 52)
                     Text(item.symbol)
                         .font(.system(size: 26))
+                        .accessibilityHidden(true)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -251,12 +147,4 @@ extension Color {
             ? UIColor(red: 0.72, green: 0.72, blue: 0.75, alpha: 1)
             : UIColor(red: 0.35, green: 0.35, blue: 0.38, alpha: 1)
     })
-}
-
-#Preview {
-    let store = DDayStore.shared
-    DDayItem.samples.forEach { item in
-        if !store.items.contains(where: { $0.id == item.id }) { store.items.append(item) }
-    }
-    return LegacyContentView().environmentObject(store)
 }

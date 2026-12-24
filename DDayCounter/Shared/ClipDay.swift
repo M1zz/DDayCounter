@@ -65,12 +65,10 @@ struct ClipDay: Equatable {
         return parts.url!
     }
 
-    /// 앱이 간직할 디데이 — 매년 음력으로. 그날의 기준 날짜는 올해 그 음력 날이다.
+    /// 앱이 간직할 디데이 — 매년 음력으로. 그날의 기준 날짜는 올해(그날이 없으면 있는 가까운 해) 그 음력 날이다.
     func item(reference: Date = Date()) -> DDayItem? {
         let year = Calendar.current.component(.year, from: reference)
-        guard let date = (year...year + 2).lazy.compactMap({
-            KoreanLunar.occurrence(month: month, day: day, isLeap: isLeap, inGregorianYear: $0)
-        }).first else { return nil }
+        guard let date = KoreanLunar.anchor(month: month, day: day, isLeap: isLeap, from: year) else { return nil }
         return DDayItem(title: title, date: date, colorHex: "#FF6B6B", symbol: "🎂", repeatsYearly: true, isLunar: true)
     }
 

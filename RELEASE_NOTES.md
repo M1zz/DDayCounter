@@ -1,5 +1,23 @@
 # 음력 계산기 릴리즈 노트
 
+## 2026.52.1
+
+### 앱스토어 (한국어)
+
+지난 생일이 다음 생일까지 남은 날로 바뀌어요
+기념일마다 알림을 켜고 받을 날을 골라요
+앞으로 10년 치 날짜를 캘린더에 넣어요
+기념일을 카드 한 장으로 간직하고 보내요
+음력 날짜를 고칠 때 다른 날로 바뀌지 않아요
+
+### App Store (en-US)
+
+Past birthdays now count to the next one
+Set reminders for each date, your way
+Add the next 10 years to your calendar
+Keep each date as a card to send family
+Lunar dates no longer shift when you edit them
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어)

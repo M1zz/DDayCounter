@@ -38,14 +38,21 @@ struct DDayItem: Codable, Identifiable, Hashable {
     var colorHex: String
     /// 이모지 아이콘
     var symbol: String
-    /// 매년 반복 여부 (생일, 기념일 등)
+    /// 날이 지나면 다음 해로 넘어가는지 (D-). 끄면 그날부터 지난 날을 센다 (D+)
     var repeatsYearly: Bool
+    /// repeatsYearly 가 고른 값이라는 표시. 이 표시 없이 저장된 옛 데이터만 읽을 때 바로잡는다
+    private(set) var yearlyChosen = true
     /// 음력 날짜 여부 (true면 date를 음력으로 해석·표시하고, 반복 시 음력 기준으로 계산)
     var isLunar: Bool
     /// 이 디데이와 관련된 사람과의 관계 (예: "엄마", "친구"). 빈 문자열이면 없음
     var relation: String
+    /// 며칠 전에 알릴지 (0 = 당일). 비어 있으면 이 날은 알리지 않는다
+    var reminderDays: Set<Int>
     /// 생성 시각 (정렬용)
     var createdAt: Date
+
+    /// 따로 고르지 않은 날의 알림: 일주일 전과 당일
+    static let defaultReminderDays: Set<Int> = [7, 0]
 
     init(id: UUID = UUID(),
          title: String,
@@ -56,6 +63,7 @@ struct DDayItem: Codable, Identifiable, Hashable {
          repeatsYearly: Bool = false,
          isLunar: Bool = false,
          relation: String = "",
+         reminderDays: Set<Int> = DDayItem.defaultReminderDays,
          createdAt: Date = Date()) {
         self.id = id
         self.title = title
@@ -66,12 +74,13 @@ struct DDayItem: Codable, Identifiable, Hashable {
         self.repeatsYearly = repeatsYearly
         self.isLunar = isLunar
         self.relation = relation
+        self.reminderDays = reminderDays
         self.createdAt = createdAt
     }
 
-    // 기존에 저장된 데이터(isLunar·relation 필드 없음)와의 호환을 위한 디코딩
+    // 기존에 저장된 데이터(isLunar·relation·reminderDays 필드 없음)와의 호환을 위한 디코딩
     enum CodingKeys: String, CodingKey {
-        case id, title, date, style, colorHex, symbol, repeatsYearly, isLunar, relation, createdAt
+        case id, title, date, style, colorHex, symbol, repeatsYearly, yearlyChosen, isLunar, relation, reminderDays, createdAt
     }
 
     init(from decoder: Decoder) throws {
@@ -82,10 +91,29 @@ struct DDayItem: Codable, Identifiable, Hashable {
         style = try c.decode(DDayCountStyle.self, forKey: .style)
         colorHex = try c.decode(String.self, forKey: .colorHex)
         symbol = try c.decode(String.self, forKey: .symbol)
-        repeatsYearly = try c.decode(Bool.self, forKey: .repeatsYearly)
         isLunar = try c.decodeIfPresent(Bool.self, forKey: .isLunar) ?? false
+        repeatsYearly = try c.decode(Bool.self, forKey: .repeatsYearly)
+        // 고른 적 없이 꺼져 있던 날만 D- 로 옮긴다. 다시 저장하면 표시가 남아, 그 뒤에 고른 D+ 는 지킨다 (앱 · 위젯 공통)
+        if !repeatsYearly, style == .dday, try c.decodeIfPresent(Bool.self, forKey: .yearlyChosen) == nil {
+            repeatsYearly = Self.looksYearly(title: title, symbol: symbol, isLunar: isLunar)
+        }
         relation = try c.decodeIfPresent(String.self, forKey: .relation) ?? ""
+        reminderDays = try c.decodeIfPresent(Set<Int>.self, forKey: .reminderDays) ?? Self.defaultReminderDays
         createdAt = try c.decode(Date.self, forKey: .createdAt)
+    }
+}
+
+// MARK: - 예전에 저장한 날
+
+extension DDayItem {
+    /// 첫 버전은 매년 반복이 기본으로 꺼져 있었다. 그때 저장한 날 가운데 해마다 돌아올 날:
+    /// 음력으로 넣은 날 모두, 양력은 이름이나 그림이 생일 · 기념일인 날. "100일 기념일" 처럼 한 번뿐인 날은 아니다.
+    private static func looksYearly(title: String, symbol: String, isLunar: Bool) -> Bool {
+        if isLunar || symbol == "🎂" { return true }
+        guard title.range(of: #"\d\s*일|\d[\s-]*days?\b"#, options: [.regularExpression, .caseInsensitive]) == nil else { return false }
+        // "기일" 은 "만기일 · 납기일" 에도 들어 있어 따로 선 말일 때만 본다
+        return ["생일", "생신", "기념일", "제사", "birthday", "anniversary", "memorial"].contains { title.localizedCaseInsensitiveContains($0) }
+            || title.split(separator: " ").contains("기일")
     }
 }
 
@@ -179,6 +207,11 @@ extension DDayItem {
             return "\(lunar) · \(solar)"
         }
         return solar
+    }
+
+    /// 좁은 자리에서 잘리지 않게 두 줄로 (예: "음력 8월 15일" / "2026년 9월 25일 (금)")
+    func dateLines(reference: Date = Date()) -> String {
+        [lunarText(reference: reference), solarDateText(reference: reference)].compactMap { $0 }.joined(separator: "\n")
     }
 
     var color: Color {
