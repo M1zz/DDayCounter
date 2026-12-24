@@ -14,10 +14,18 @@ for y in stride(from: 1950, through: 2030, by: 7) {
 }
 
 var failures = 0
-// 매년 반복을 켠 날과, 반복이 꺼진 채 저장된 생일
-for (title, repeats, isLunar) in [("검사", true, false), ("검사", true, true), ("생일", false, false), ("생일", false, true)] {
+/// 반복이 꺼진 채 저장된 옛 날을 읽는다 (고른 표시 yearlyChosen 이 없다)
+func readOld(_ item: DDayItem) -> DDayItem {
+    var json = try! JSONSerialization.jsonObject(with: JSONEncoder().encode(item)) as! [String: Any]
+    json["yearlyChosen"] = nil
+    return try! JSONDecoder().decode(DDayItem.self, from: JSONSerialization.data(withJSONObject: json))
+}
+
+// 매년 반복을 켠 날과, 반복이 꺼진 채 저장된 옛 생일
+for (isLunar, old) in [(false, false), (true, false), (false, true), (true, true)] {
     for original in originals {
-        let item = DDayItem(title: title, date: original, repeatsYearly: repeats, isLunar: isLunar)
+        let made = DDayItem(title: "생일", date: original, repeatsYearly: !old, isLunar: isLunar)
+        let item = old ? readOld(made) : made
         for offset in stride(from: 0, to: 365 * 3, by: 3) {
             let ref = cal.date(byAdding: .day, value: offset, to: start)!.addingTimeInterval(13 * 3600)
             let diff = item.dayDifference(reference: ref)

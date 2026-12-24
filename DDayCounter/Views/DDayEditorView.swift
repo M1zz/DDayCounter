@@ -88,10 +88,10 @@ struct DDayEditorView: View {
                         .pickerStyle(.menu)
                         .tint(.white)
                     }
-                    line("Every Year") {
-                        Toggle("Every Year", isOn: alwaysYearly ? .constant(true) : $repeatsYearly)
-                            .labelsHidden()
-                            .disabled(alwaysYearly)
+                    line("When It Passes") {
+                        YearlyPicker(repeatsYearly: $repeatsYearly)
+                            .pickerStyle(.menu)
+                            .tint(.white)
                     }
                     if previewItem.dayDifference() >= 0 { reminderLines }
                     line("Pin to Widget") {
@@ -248,10 +248,10 @@ struct DDayEditorView: View {
     /// 다가오는 날 두 번 (예: ["올해는 12월 11일 금요일 · 65번째", "내년은 11월 30일 화요일"])
     private func comingLines(_ preview: DDayItem) -> [String] {
         let cal = Calendar.current
-        guard preview.repeatsYearly else {
+        guard repeatsYearly else {
             var lines = [AppLocale.string(date, ko: "yyyy년 M월 d일 EEEE", en: "yMMMMdEEEE")]
             if preview.dayDifference() < 0 {
-                lines.append(String(localized: "This date has passed. If it comes every year, turn on Every Year below."))
+                lines.append(String(localized: "This date has passed, so it counts up. To count down to the next one, choose Next Year (D-)."))
             }
             return lines
         }
@@ -358,11 +358,8 @@ struct DDayEditorView: View {
         guard lunar == lunar.settled else { return lunar = lunar.settled }
         guard let d = lunar.date, !Calendar.current.isDate(d, inSameDayAs: date) else { return }
         date = d
-        DDayItem.announceConverted(date: d, repeatsYearly: previewItem.repeatsYearly)
+        DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
     }
-
-    /// 이름이 생일 · 기념일이면 매년 반복은 늘 켜져 있다
-    private var alwaysYearly: Bool { DDayItem.alwaysYearly(title: title, symbol: symbol, style: style) }
 
     private var previewItem: DDayItem {
         DDayItem(title: title, date: date, style: style,
@@ -382,7 +379,7 @@ struct DDayEditorView: View {
             updated.style = style
             updated.colorHex = colorHex
             updated.symbol = symbol
-            updated.repeatsYearly = previewItem.repeatsYearly
+            updated.repeatsYearly = repeatsYearly
             updated.isLunar = isLunar
             updated.relation = trimmedRelation
             updated.reminderDays = reminder.daysToSave
@@ -403,6 +400,18 @@ struct DDayEditorView: View {
         }
         reminder.turnOnAppIfNeeded(store.items)
         dismiss()
+    }
+}
+
+/// 날이 지나면 다음 해까지 셀지(D-, 기본) 지난 날을 셀지(D+). 두 편집 화면이 같이 쓴다.
+struct YearlyPicker: View {
+    @Binding var repeatsYearly: Bool
+
+    var body: some View {
+        Picker("When It Passes", selection: $repeatsYearly) {
+            Text("Next Year (D-)").tag(true)
+            Text("Keep Counting (D+)").tag(false)
+        }
     }
 }
 

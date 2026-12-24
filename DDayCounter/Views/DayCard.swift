@@ -125,9 +125,12 @@ struct DayCardDeck: View {
     /// 가운데 놓인 카드
     @State private var current: UUID?
     @State private var editing: DDayItem?
+    /// 열 때의 순서. 고쳐서 남은 날이 바뀌어도 보던 카드가 제자리에 있게 한다
+    @State private var order: [UUID]
 
     init(item: DDayItem) {
         _current = State(initialValue: item.id)
+        _order = State(initialValue: DDayStore.shared.sortedByUpcoming.map(\.id))
     }
 
     var body: some View {
@@ -165,7 +168,7 @@ struct DayCardDeck: View {
         let width = size.width * scale
         return ScrollView(.horizontal) {
             LazyHStack(spacing: 16) {
-                ForEach(store.sortedByUpcoming) { item in
+                ForEach(order.compactMap { store.item(with: $0) }) { item in
                     DayCardView(card: DayCard(item: item))
                         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
                         .scaleEffect(scale)
