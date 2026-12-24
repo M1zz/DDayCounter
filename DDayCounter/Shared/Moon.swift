@@ -79,24 +79,6 @@ struct MoonView: View {
     }
 }
 
-enum MoonName {
-    /// 음력 일 → 그날 뜨는 달을 부르는 말 (예: 3 → "초사흘 달이 뜨는 날")
-    static func phrase(lunarDay: Int) -> String {
-        switch lunarDay {
-        case 1: return String(localized: "New moon, first of the month")
-        case 3: return String(localized: "A thin crescent moon rises")
-        case 2...5: return String(localized: "A crescent moon rises")
-        case 6...9: return String(localized: "A first quarter moon rises")
-        case 10...13: return String(localized: "A waxing moon rises")
-        case 14...16: return String(localized: "A full moon rises")
-        case 17...21: return String(localized: "A waning moon rises")
-        case 22...24: return String(localized: "A last quarter moon rises")
-        case 25...28: return String(localized: "A waning crescent rises")
-        default: return String(localized: "New moon, end of the month")
-        }
-    }
-}
-
 // MARK: - 그 날을 보여 줄 때 쓰는 말
 
 extension DDayItem {

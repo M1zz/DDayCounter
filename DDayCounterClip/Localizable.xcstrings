@@ -1,86 +1,6 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "A crescent moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "초승달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A first quarter moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "상현달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A full moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보름달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A last quarter moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "하현달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A thin crescent moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "초사흘 달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A waning crescent rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "그믐달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A waning moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기우는 달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A waxing moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "차오르는 달이 뜨는 날"
-          }
-        }
-      }
-    },
     "Black" : {
       "comment" : "Color name",
       "localizations" : {
@@ -304,26 +224,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "음 윤%1$lld.%2$lld → %3$@"
-          }
-        }
-      }
-    },
-    "New moon, end of the month" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "달이 숨는 그믐"
-          }
-        }
-      }
-    },
-    "New moon, first of the month" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "달이 숨는 초하루"
           }
         }
       }

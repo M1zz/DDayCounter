@@ -2,79 +2,13 @@
 //  LegacyHome.swift
 //  DDayCounter
 //
-//  모든 기념일 목록
+//  첫 화면의 옛 부품 — 행 · 빈 화면
 //
 
 //  ⚠️ 옛 화면 — 새 디자인(그날 뜨는 달)을 모두에게 내는 배포에서 이 파일을 지운다.
 //
 
 import SwiftUI
-
-struct LegacyContentView: View {
-    @EnvironmentObject var store: DDayStore
-    /// 열려 있는 편집 화면 (nil 이면 닫힘). 하나의 값으로 두어 시트가 늘 맞는 항목을 연다
-    @State private var editor: EditorTarget?
-    /// 열려 있는 카드 (누른 기념일)
-    @State private var card: DDayItem?
-
-    var body: some View {
-        Group {
-            if store.items.isEmpty {
-                LegacyEmptyStateView { editor = .new }
-            } else {
-                listContent
-            }
-        }
-        .navigationTitle("All Dates")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                SupportButton()
-                AddDateButton { editor = .new }
-            }
-        }
-        .dayCardDeck($card)
-        .sheet(item: $editor) { LegacyDDayEditorView(item: $0.item) }
-    }
-
-    private var listContent: some View {
-        List {
-            Section {
-                ForEach(store.sortedByUpcoming) { item in
-                    Button {
-                        card = item
-                    } label: {
-                        LegacyDDayRow(item: item, isPinned: store.pinnedID == item.id)
-                    }
-                    .buttonStyle(.plain)
-                    .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
-                    .swipeActions(edge: .leading) {
-                        Button {
-                            store.pinnedID = item.id
-                        } label: {
-                            Label("Pin to Widget", systemImage: "pin.fill")
-                        }
-                        .tint(.orange)
-                    }
-                    .swipeActions(edge: .trailing) {
-                        Button(role: .destructive) {
-                            store.delete(item)
-                        } label: {
-                            Label("Delete", systemImage: "trash")
-                        }
-                        .tint(.red)
-                    }
-                }
-            } footer: {
-                Text("Tap a date to open its card. Swipe right to choose the date for the widget, marked 📌.")
-                    .font(.caption)
-                    .foregroundStyle(Color.subText)
-            }
-        }
-        .listStyle(.insetGrouped)
-        .sensoryFeedback(.selection, trigger: store.pinnedID)
-    }
-}
 
 /// 목록의 한 행
 struct LegacyDDayRow: View {
@@ -213,12 +147,4 @@ extension Color {
             ? UIColor(red: 0.72, green: 0.72, blue: 0.75, alpha: 1)
             : UIColor(red: 0.35, green: 0.35, blue: 0.38, alpha: 1)
     })
-}
-
-#Preview {
-    let store = DDayStore.shared
-    DDayItem.samples.forEach { item in
-        if !store.items.contains(where: { $0.id == item.id }) { store.items.append(item) }
-    }
-    return NavigationStack { LegacyContentView() }.environmentObject(store)
 }

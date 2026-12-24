@@ -2,92 +2,10 @@
 //  ContentView.swift
 //  DDayCounter
 //
-//  모든 기념일 목록 (새 화면)
+//  첫 화면의 새 부품 — 밤하늘 · 행 · 빈 화면
 //
 
 import SwiftUI
-
-struct ContentView: View {
-    @EnvironmentObject var store: DDayStore
-    /// 열려 있는 편집 화면 (nil 이면 닫힘). 하나의 값으로 두어 시트가 늘 맞는 항목을 연다
-    @State private var editor: EditorTarget?
-    /// 열려 있는 카드 (누른 기념일)
-    @State private var card: DDayItem?
-
-    var body: some View {
-        Group {
-            if store.items.isEmpty {
-                EmptyStateView { editor = .new }
-            } else {
-                listContent
-            }
-        }
-        .background(NightSkyBackground())
-        .navigationTitle("All Dates")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                SupportButton()
-                AddDateButton { editor = .new }
-            }
-        }
-        .dayCardDeck($card)
-        .sheet(item: $editor) { DDayEditorView(item: $0.item) }
-    }
-
-    private var listContent: some View {
-        let sorted = store.sortedByUpcoming
-        return List {
-            if let first = sorted.first {
-                row(first) { NearestDayView(item: first, isPinned: store.pinnedID == first.id) }
-                    .listRowSeparator(.hidden, edges: .top)
-            }
-            ForEach(sorted.dropFirst()) { item in
-                row(item) { DDayRow(item: item, isPinned: store.pinnedID == item.id) }
-            }
-            Text("Tap a date to open its card. Swipe left to delete it, or right to pin it to the widget.")
-                .font(.caption)
-                .foregroundStyle(Night.starlight)
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden, edges: .bottom)
-        }
-        .listStyle(.plain)
-        .scrollContentBackground(.hidden)
-        .sensoryFeedback(.selection, trigger: store.pinnedID)
-    }
-
-    /// 한 줄: 누르면 카드, 밀어서 위젯 고정 · 지우기
-    private func row<Content: View>(_ item: DDayItem, @ViewBuilder label: () -> Content) -> some View {
-        Button {
-            card = item
-        } label: {
-            label()
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(item.spokenSummary() + (store.pinnedID == item.id ? String(localized: ", pinned to the widget") : ""))
-        .accessibilityHint("Opens its card")
-        .listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 10, trailing: 20))
-        .listRowBackground(Color.clear)
-        .listRowSeparatorTint(Night.hairline)
-        .swipeActions(edge: .leading) {
-            Button {
-                store.pinnedID = item.id
-            } label: {
-                Label("Pin to Widget", systemImage: "pin.fill")
-            }
-            .tint(Night.moonShade)
-        }
-        .swipeActions(edge: .trailing) {
-            Button(role: .destructive) {
-                store.delete(item)
-            } label: {
-                Label("Delete", systemImage: "trash")
-            }
-            .tint(.red)
-        }
-    }
-}
 
 /// 바탕: 아이콘과 같은 밤하늘과 별 몇 개
 struct NightSkyBackground: View {
@@ -133,51 +51,6 @@ enum EditorTarget: Identifiable {
     }
 }
 
-/// 가장 가까운 날 하나: 그날 뜨는 달과 함께 크게
-struct NearestDayView: View {
-    let item: DDayItem
-    let isPinned: Bool
-
-    var body: some View {
-        let count = item.countParts()
-        VStack(spacing: 4) {
-            MoonView(lunarDay: item.moonDay(), size: 96)
-                .padding(.bottom, 8)
-            Text(item.moonDay().map(MoonName.phrase(lunarDay:)) ?? String(localized: "Counted on the solar calendar"))
-                .font(.footnote.weight(.heavy))
-                .kerning(1)
-                .foregroundStyle(item.isLunar ? Night.moon : Night.starlight)
-            TitleLine(item: item, isPinned: isPinned, font: .title2.bold())
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(count.number)
-                    .font(.system(size: 56, weight: .black))
-                    .foregroundStyle(Night.coral)
-                    .monospacedDigit()
-                Text(count.unit)
-                    .font(.headline)
-                    .foregroundStyle(.white)
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
-            Text(longDateLine)
-                .font(.footnote)
-                .foregroundStyle(Night.starlight)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 4)
-        .padding(.bottom, 10)
-        .contentShape(Rectangle())
-    }
-
-    /// 예: "음력 11월 3일 → 2026년 12월 11일 금요일"
-    private var longDateLine: String {
-        let solar = AppLocale.string(item.effectiveDate(), ko: "yyyy년 M월 d일 EEEE", en: "yMMMMdEEEE")
-        if let lunar = item.lunarText() { return "\(lunar) → \(solar)" }
-        return solar
-    }
-}
-
 /// 목록의 한 행: 왼쪽은 그날의 달, 오른쪽은 남은 날
 struct DDayRow: View {
     let item: DDayItem
@@ -197,6 +70,8 @@ struct DDayRow: View {
                     Text(item.shortDateLine())
                         .font(.subheadline)
                         .foregroundStyle(Night.starlight)
+                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                        .minimumScaleFactor(0.8)
                 }
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
@@ -274,12 +149,4 @@ struct EmptyStateView: View {
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
-}
-
-#Preview {
-    let store = DDayStore.shared
-    DDayItem.samples.forEach { item in
-        if !store.items.contains(where: { $0.id == item.id }) { store.items.append(item) }
-    }
-    return NavigationStack { ContentView() }.environmentObject(store)
 }

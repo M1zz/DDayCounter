@@ -4,16 +4,6 @@
     "" : {
       "shouldTranslate" : false
     },
-    ", pinned to the widget" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : ", 위젯에 고정됨"
-          }
-        }
-      }
-    },
     "%@" : {
       "shouldTranslate" : false
     },
@@ -176,86 +166,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "30일 전"
-          }
-        }
-      }
-    },
-    "A crescent moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "초승달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A first quarter moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "상현달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A full moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "보름달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A last quarter moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "하현달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A thin crescent moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "초사흘 달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A waning crescent rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "그믐달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A waning moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기우는 달이 뜨는 날"
-          }
-        }
-      }
-    },
-    "A waxing moon rises" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "차오르는 달이 뜨는 날"
           }
         }
       }
@@ -599,16 +509,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "디데이 (잠금화면)"
-          }
-        }
-      }
-    },
-    "Counted on the solar calendar" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "양력으로 세는 날"
           }
         }
       }
@@ -1229,26 +1129,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "디데이를 추가할 때 기본으로 적용됩니다.\n각 디데이마다 나중에 바꿀 수 있어요."
-          }
-        }
-      }
-    },
-    "New moon, end of the month" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "달이 숨는 그믐"
-          }
-        }
-      }
-    },
-    "New moon, first of the month" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "달이 숨는 초하루"
           }
         }
       }
@@ -2112,16 +1992,6 @@
         }
       }
     },
-    "Close" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "닫기"
-          }
-        }
-      }
-    },
     "Edit" : {
       "localizations" : {
         "ko" : {
@@ -2148,26 +2018,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "카드 열기"
-          }
-        }
-      }
-    },
-    "Tap a date to open its card. Swipe left to delete it, or right to pin it to the widget." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기념일을 누르면 카드가 열려요. 왼쪽으로 밀면 지우고, 오른쪽으로 밀면 위젯에 고정합니다."
-          }
-        }
-      }
-    },
-    "Tap a date to open its card. Swipe right to choose the date for the widget, marked 📌." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "기념일을 누르면 카드가 열려요. 오른쪽으로 밀면 위젯에 표시할 날을 고르고, 고른 날에는 📌가 붙어요."
           }
         }
       }
@@ -2218,26 +2068,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "음력 날짜로 저장돼요.\n매해 같은 음력 날짜에 맞춰 자동으로 계산돼요. (양력 날짜는 매년 달라져요)"
-          }
-        }
-      }
-    },
-    "All Dates" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "모든 기념일"
-          }
-        }
-      }
-    },
-    "Tap to edit" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "눌러서 고치기"
           }
         }
       }
