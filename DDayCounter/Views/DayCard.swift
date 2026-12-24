@@ -118,7 +118,141 @@ struct DayCardView: View {
     }
 }
 
-/// 간직한 카드들. 누른 기념일의 카드가 가운데 놓이고, 옆으로 넘기면 다른 날의 카드가 나온다.
+/// 앱의 첫 화면: 가장 가까운 기념일 카드 한 장. 나머지는 왼쪽 위 목록에 있다.
+struct CardHome: View {
+    @EnvironmentObject private var store: DDayStore
+    /// 앱으로 돌아올 때 남은 날을 다시 센다
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var editor: EditorTarget?
+
+    var body: some View {
+        let _ = scenePhase
+        NavigationStack {
+            Group {
+                if let item = store.sortedByUpcoming.first {
+                    VStack(spacing: 0) {
+                        GeometryReader { geo in
+                            Button { editor = .edit(item) } label: {
+                                DayCardFace(item: item, scale: DayCardFace.scale(in: geo.size))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Tap to edit")
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        }
+                        // 카드는 그림이라 글자가 커지지 않는다. 큰 글씨를 쓰면 날짜를 글자로 한 번 더 보인다
+                        if typeSize.isAccessibilitySize {
+                            Text(item.dateText())
+                                .font(.body.weight(.semibold))
+                                .multilineTextAlignment(.center)
+                                .padding([.horizontal, .bottom], 16)
+                        }
+                        SendCardButton(item: item)
+                    }
+                } else if store.newDesign {
+                    EmptyStateView { editor = .new }
+                } else {
+                    LegacyEmptyStateView { editor = .new }
+                }
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Today · \(KoreanLunar.lunarString(from: Date()))")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    NavigationLink {
+                        AllDates()
+                    } label: {
+                        Image(systemName: "list.bullet")
+                    }
+                    .accessibilityLabel("All Dates")
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    AddDateButton { editor = .new }
+                }
+            }
+        }
+        .sheet(item: $editor) { target in
+            if store.newDesign {
+                DDayEditorView(item: target.item)
+            } else {
+                LegacyDDayEditorView(item: target.item)
+            }
+        }
+        #if DEBUG
+        .onAppear {
+            // 스토어 스크린샷용: 첫 디데이 편집 화면을 바로 연다
+            if ProcessInfo.processInfo.arguments.contains("-ScreenshotEditor") {
+                editor = store.sortedByUpcoming.first { $0.isLunar }.map { .edit($0) }
+            }
+        }
+        #endif
+    }
+}
+
+/// 모든 기념일 목록 — 새 화면 · 옛 화면 가운데 고른 것
+private struct AllDates: View {
+    @EnvironmentObject private var store: DDayStore
+
+    var body: some View {
+        if store.newDesign { ContentView() } else { LegacyContentView() }
+    }
+}
+
+/// 첫 화면과 목록이 같이 쓰는 날 넣기 단추
+struct AddDateButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { Image(systemName: "plus") }
+            .accessibilityLabel("Add a Date")
+            .accessibilityInputLabels(["Add a Date", "Add", "New Date"])
+    }
+}
+
+/// 화면에 놓인 카드 한 장 (둥근 모서리와 그림자)
+struct DayCardFace: View {
+    let item: DDayItem
+    let scale: CGFloat
+
+    static func scale(in area: CGSize) -> CGFloat {
+        max(0.1, min((area.width - 64) / DayCardView.size.width, (area.height - 48) / DayCardView.size.height, 1.5))
+    }
+
+    var body: some View {
+        DayCardView(card: DayCard(item: item))
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .scaleEffect(scale)
+            .frame(width: DayCardView.size.width * scale, height: DayCardView.size.height * scale)
+            .shadow(color: .black.opacity(0.3), radius: 16, y: 8)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(item.spokenSummary())
+            .accessibilityIdentifier("DayCard")
+    }
+}
+
+/// 보고 있는 카드를 그대로 보낸다
+struct SendCardButton: View {
+    let item: DDayItem
+
+    var body: some View {
+        let card = DayCard(item: item)
+        ShareLink(item: card, message: Text(verbatim: card.message),
+                  preview: SharePreview(card.line, image: card)) {
+            Label("Send This Card", systemImage: "square.and.arrow.up")
+                .font(.headline)
+                .foregroundStyle(Night.moon)
+                .padding(.vertical, 8)
+                .frame(maxWidth: 420, minHeight: 54)
+                .background(Night.sky, in: Capsule())
+                .overlay(Capsule().strokeBorder(Night.moon.opacity(0.55), lineWidth: 1.5))
+        }
+        .padding(.horizontal, 24)
+        .padding(.bottom, 16)
+    }
+}
+
+/// 간직한 카드들. 목록에서 누른 기념일의 카드가 가운데 놓이고, 옆으로 넘기면 다른 날의 카드가 나온다.
 struct DayCardDeck: View {
     @EnvironmentObject private var store: DDayStore
     @Environment(\.dismiss) private var dismiss
@@ -137,7 +271,7 @@ struct DayCardDeck: View {
         NavigationStack {
             VStack(spacing: 0) {
                 GeometryReader { geo in deck(in: geo.size) }
-                if let item = store.item(with: current) { sendButton(item) }
+                if let item = store.item(with: current) { SendCardButton(item: item) }
             }
             .background(Color(.systemGroupedBackground))
             .toolbar {
@@ -153,7 +287,7 @@ struct DayCardDeck: View {
             // 편집 화면에서 지웠으면 카드도 없다
             if store.item(with: current) == nil { dismiss() }
         }) { item in
-            if NewDesign.isOn {
+            if store.newDesign {
                 DDayEditorView(item: item)
             } else {
                 LegacyDDayEditorView(item: item)
@@ -163,19 +297,12 @@ struct DayCardDeck: View {
 
     /// 양옆에 다음 카드가 살짝 보이게 놓는다
     private func deck(in area: CGSize) -> some View {
-        let size = DayCardView.size
-        let scale = max(0.1, min((area.width - 64) / size.width, (area.height - 48) / size.height, 1.5))
-        let width = size.width * scale
+        let scale = DayCardFace.scale(in: area)
+        let width = DayCardView.size.width * scale
         return ScrollView(.horizontal) {
             LazyHStack(spacing: 16) {
                 ForEach(order.compactMap { store.item(with: $0) }) { item in
-                    DayCardView(card: DayCard(item: item))
-                        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                        .scaleEffect(scale)
-                        .frame(width: width, height: size.height * scale)
-                        .shadow(color: .black.opacity(0.3), radius: 16, y: 8)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(item.spokenSummary())
+                    DayCardFace(item: item, scale: scale)
                 }
             }
             .scrollTargetLayout()
@@ -186,21 +313,6 @@ struct DayCardDeck: View {
         .scrollPosition(id: $current)
         .scrollIndicators(.hidden)
         .sensoryFeedback(.selection, trigger: current)
-    }
-
-    private func sendButton(_ item: DDayItem) -> some View {
-        let card = DayCard(item: item)
-        return ShareLink(item: card, message: Text(verbatim: card.message),
-                         preview: SharePreview(card.line, image: card)) {
-            Label("Send This Card", systemImage: "square.and.arrow.up")
-                .font(.headline)
-                .foregroundStyle(Night.moon)
-                .frame(maxWidth: 420, minHeight: 54)
-                .background(Night.sky, in: Capsule())
-                .overlay(Capsule().strokeBorder(Night.moon.opacity(0.55), lineWidth: 1.5))
-        }
-        .padding(.horizontal, 24)
-        .padding(.bottom, 16)
     }
 }
 

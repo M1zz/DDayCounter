@@ -46,6 +46,9 @@ struct ScreenAudit {
         open(app)
         let screen = app.windows.firstMatch.frame
         let bars = [app.navigationBars.firstMatch, app.tabBars.firstMatch, app.searchFields.firstMatch].filter(\.exists).map(\.frame)
+        // 카드는 보낼 그림 그대로라 글자가 커지지 않는다(큰 글씨에서는 날짜가 카드 아래에 글자로 나온다). 대비는 그대로 본다.
+        let card = app.descendants(matching: .any)["DayCard"].firstMatch
+        let picture = card.exists ? card.frame : .null
         var found: [String] = [], suspects: [String: CGFloat] = [:]
         try app.performAccessibilityAudit { issue in
             // 가리키는 요소가 없는 대비 · 잘림은 시스템 막대 뒤로 비친 글자라 고칠 자리가 없다.
@@ -54,6 +57,7 @@ struct ScreenAudit {
                 return true
             }
             let frame = element.frame
+            if [.dynamicType, .textClipped].contains(issue.auditType), picture.contains(frame) { return true }
             // 막대와 그 안 · 뒤의 것, 꺼진 단추, Siri 소개와 단축어 단추는 시스템이 그린다.
             if bars.contains(where: { $0.intersects(frame) }) || !element.isEnabled
                 || element.identifier.contains("SiriTip") || element.identifier.contains("ShortcutsLink") { return true }

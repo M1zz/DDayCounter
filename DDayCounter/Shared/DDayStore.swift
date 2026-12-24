@@ -53,6 +53,15 @@ final class DDayStore: ObservableObject {
         didSet { defaults?.set(hasChosenCalendarMode, forKey: AppGroup.calendarModeChosenKey) }
     }
 
+    /// 새 화면(그날 뜨는 달) 미리 써 보기. 기본은 쓰던 화면이다.
+    /// 열쇠 이름에 점이 있어 @AppStorage 는 다른 화면의 변화를 알아채지 못한다 — 여기 한 곳에서 알린다
+    @Published var newDesign = NewDesign.isOn {
+        didSet {
+            NewDesign.defaults.set(newDesign, forKey: NewDesign.key)
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+    }
+
     private let defaults = UserDefaults(suiteName: AppGroup.identifier)
 
     private init() {

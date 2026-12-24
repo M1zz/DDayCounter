@@ -2,10 +2,9 @@
 //  ContentView.swift
 //  DDayCounter
 //
-//  디데이 목록 메인 화면
+//  모든 기념일 목록 (새 화면)
 //
 
-import AppIntents
 import SwiftUI
 
 struct ContentView: View {
@@ -14,72 +13,31 @@ struct ContentView: View {
     @State private var editor: EditorTarget?
     /// 열려 있는 카드 (누른 기념일)
     @State private var card: DDayItem?
-    @AppStorage(DDaySiri.tipKey) private var showsSiriTip = true
 
     var body: some View {
-        ZStack {
-            NightSkyBackground()
-            VStack(spacing: 0) {
-                header
-                if store.items.isEmpty {
-                    EmptyStateView { editor = .new }
-                } else {
-                    listContent
-                }
+        Group {
+            if store.items.isEmpty {
+                EmptyStateView { editor = .new }
+            } else {
+                listContent
+            }
+        }
+        .background(NightSkyBackground())
+        .navigationTitle("All Dates")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                SupportButton()
+                AddDateButton { editor = .new }
             }
         }
         .dayCardDeck($card)
-        .sheet(item: $editor) { target in
-            DDayEditorView(item: target.item)
-                .environmentObject(store)
-        }
-        #if DEBUG
-        .onAppear {
-            // 스토어 스크린샷용: 첫 디데이 편집 화면을 바로 연다
-            if ProcessInfo.processInfo.arguments.contains("-ScreenshotEditor") {
-                editor = store.sortedByUpcoming.first { $0.isLunar }.map { .edit($0) }
-            }
-        }
-        #endif
-    }
-
-    /// 맨 위 한 줄: 오늘의 음력 날짜와 날 넣기
-    private var header: some View {
-        HStack {
-            Text("Today · \(KoreanLunar.lunarString(from: Date()))")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Night.starlight)
-            Spacer()
-            SupportButton()
-                .font(.title3)
-                .foregroundStyle(Night.starlight)
-                .frame(width: 44, height: 44)
-                .contentShape(Rectangle())
-            Button {
-                editor = .new
-            } label: {
-                Image(systemName: "plus")
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Night.moon)
-                    .frame(width: 44, height: 44)
-                    .contentShape(Rectangle())
-            }
-            .accessibilityLabel("Add a Date")
-            .accessibilityInputLabels(["Add a Date", "Add", "New Date"])
-        }
-        .padding(.leading, 20)
-        .padding(.trailing, 8)
+        .sheet(item: $editor) { DDayEditorView(item: $0.item) }
     }
 
     private var listContent: some View {
         let sorted = store.sortedByUpcoming
         return List {
-            // Siri 에게 오늘 음력을 물을 수 있다고 한 번 알린다 (디데이가 생긴 뒤라 첫 안내와 겹치지 않는다)
-            if showsSiriTip, !store.showsOnboarding {
-                SiriTipView(intent: TodayLunarDateIntent(), isVisible: $showsSiriTip)
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-            }
             if let first = sorted.first {
                 row(first) { NearestDayView(item: first, isPinned: store.pinnedID == first.id) }
                     .listRowSeparator(.hidden, edges: .top)
@@ -92,18 +50,6 @@ struct ContentView: View {
                 .foregroundStyle(Night.starlight)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden, edges: .bottom)
-            // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
-            VStack(alignment: .leading, spacing: 8) {
-                Text("Siri & Shortcuts")
-                    .font(.caption.weight(.bold))
-                DDaySiri.phraseList
-                    .font(.caption)
-                ShortcutsLink()
-                    .frame(maxWidth: .infinity)
-            }
-            .foregroundStyle(Night.starlight)
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
@@ -139,25 +85,6 @@ struct ContentView: View {
                 Label("Delete", systemImage: "trash")
             }
             .tint(.red)
-        }
-    }
-}
-
-/// Siri · 단축어 소개. 설정 화면이 없어 두 목록(새 · 옛 화면) 맨 아래에 같은 말을 둔다.
-enum DDaySiri {
-    /// 첫 소개(SiriTipView)를 닫았는지
-    static let tipKey = "siriTip.todayLunar"
-
-    /// Siri 에게 할 수 있는 말 (→ DDayIntents.swift 의 DDayShortcuts 문구, 앱 이름은 InfoPlist.xcstrings 의 언어별 이름)
-    static let phrases: [LocalizedStringKey] = [
-        "“What's today's lunar date in Lunar Calc”",
-        "“How many days are left in Lunar Calc”",
-        "“Convert a date to lunar in Lunar Calc”"
-    ]
-
-    static var phraseList: some View {
-        ForEach(phrases.indices, id: \.self) { index in
-            Label(phrases[index], systemImage: "waveform")
         }
     }
 }
@@ -354,5 +281,5 @@ struct EmptyStateView: View {
     DDayItem.samples.forEach { item in
         if !store.items.contains(where: { $0.id == item.id }) { store.items.append(item) }
     }
-    return ContentView().environmentObject(store)
+    return NavigationStack { ContentView() }.environmentObject(store)
 }

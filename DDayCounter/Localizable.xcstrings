@@ -14,36 +14,6 @@
         }
       }
     },
-    "“Convert a date to lunar in Lunar Calc”" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“음력 계산기에서 음력으로 바꿔줘”"
-          }
-        }
-      }
-    },
-    "“How many days are left in Lunar Calc”" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“음력 계산기 디데이 며칠 남았어”"
-          }
-        }
-      }
-    },
-    "“What's today's lunar date in Lunar Calc”" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“음력 계산기 오늘 음력 며칠이야”"
-          }
-        }
-      }
-    },
     "%@" : {
       "shouldTranslate" : false
     },
@@ -629,16 +599,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "디데이 (잠금화면)"
-          }
-        }
-      }
-    },
-    "Countdowns" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "디데이"
           }
         }
       }
@@ -1611,16 +1571,6 @@
         }
       }
     },
-    "Say these to Siri without opening the app, or use them in the Shortcuts app." : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "앱을 열지 않고 Siri에게 이렇게 말하거나, 단축어 앱에서 바로 쓸 수 있어요."
-          }
-        }
-      }
-    },
     "See the days left until the dates that matter, right on your Home Screen." : {
       "localizations" : {
         "ko" : {
@@ -1668,16 +1618,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "새로 바뀌기 전 화면을 다시 봅니다"
-          }
-        }
-      }
-    },
-    "Siri & Shortcuts" : {
-      "localizations" : {
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siri와 단축어"
           }
         }
       }
@@ -2278,6 +2218,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "음력 날짜로 저장돼요.\n매해 같은 음력 날짜에 맞춰 자동으로 계산돼요. (양력 날짜는 매년 달라져요)"
+          }
+        }
+      }
+    },
+    "All Dates" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 기념일"
+          }
+        }
+      }
+    },
+    "Tap to edit" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "눌러서 고치기"
           }
         }
       }

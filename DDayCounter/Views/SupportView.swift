@@ -10,6 +10,7 @@ import SwiftUI
 
 struct SupportView: View {
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var store: DDayStore
 
     var body: some View {
         NavigationStack {
@@ -25,6 +26,13 @@ struct SupportView: View {
                     DayReminderRows()
                 } footer: {
                     Text("Choose which days to be reminded on when you edit each date. Lunar dates included.")
+                }
+                // 새 화면을 켜 보거나 쓰던 화면으로 돌아간다
+                Section {
+                    Button(store.newDesign ? LocalizedStringKey("Back to the Classic Look") : "Try the New Look") {
+                        store.newDesign.toggle()
+                    }
+                    .accessibilityHint(store.newDesign ? LocalizedStringKey("Shows the screens from before the redesign") : "Previews the redesigned moon-themed screens. You can switch back anytime")
                 }
                 Section {
                     // 전부 LeeoKit 이 준다

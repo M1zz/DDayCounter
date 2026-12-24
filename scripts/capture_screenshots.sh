@@ -35,7 +35,7 @@ t 60 xcrun simctl uninstall $DEV $BUNDLE 2>/dev/null
 t 300 xcrun simctl install $DEV $APP || { echo "설치 실패"; exit 1; }
 
 for scene in $SCENES; do
-  args=(-ScreenshotSeed -siriTip.todayLunar NO)   # Siri 소개 칸은 시스템 언어로 그려져 섞이므로 감춘다
+  args=(-ScreenshotSeed)
   look=light
   case $scene in
     02-editor) args+=(-ScreenshotEditor) ;;

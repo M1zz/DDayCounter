@@ -2,13 +2,12 @@
 //  LegacyHome.swift
 //  DDayCounter
 //
-//  디데이 목록 메인 화면
+//  모든 기념일 목록
 //
 
 //  ⚠️ 옛 화면 — 새 디자인(그날 뜨는 달)을 모두에게 내는 배포에서 이 파일을 지운다.
 //
 
-import AppIntents
 import SwiftUI
 
 struct LegacyContentView: View {
@@ -17,58 +16,29 @@ struct LegacyContentView: View {
     @State private var editor: EditorTarget?
     /// 열려 있는 카드 (누른 기념일)
     @State private var card: DDayItem?
-    @AppStorage(DDaySiri.tipKey) private var showsSiriTip = true
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if store.items.isEmpty {
-                    LegacyEmptyStateView { editor = .new }
-                } else {
-                    listContent
-                }
+        Group {
+            if store.items.isEmpty {
+                LegacyEmptyStateView { editor = .new }
+            } else {
+                listContent
             }
-            .navigationTitle("Countdowns")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    SupportButton()
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        editor = .new
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("Add a Date")
-                    .accessibilityInputLabels(["Add a Date", "Add", "New Date"])
-                }
-            }
-            .dayCardDeck($card)
-            .sheet(item: $editor) { target in
-                LegacyDDayEditorView(item: target.item)
-                    .environmentObject(store)
-            }
-            #if DEBUG
-            .onAppear {
-                // 스토어 스크린샷용: 첫 디데이 편집 화면을 바로 연다
-                if ProcessInfo.processInfo.arguments.contains("-ScreenshotEditor") {
-                    editor = store.sortedByUpcoming.first { $0.isLunar }.map { .edit($0) }
-                }
-            }
-            #endif
         }
+        .navigationTitle("All Dates")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                SupportButton()
+                AddDateButton { editor = .new }
+            }
+        }
+        .dayCardDeck($card)
+        .sheet(item: $editor) { LegacyDDayEditorView(item: $0.item) }
     }
 
     private var listContent: some View {
         List {
-            // Siri 에게 오늘 음력을 물을 수 있다고 한 번 알린다 (디데이가 생긴 뒤라 첫 안내와 겹치지 않는다)
-            if showsSiriTip, !store.showsOnboarding {
-                Section {
-                    SiriTipView(intent: TodayLunarDateIntent(), isVisible: $showsSiriTip)
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                }
-            }
             Section {
                 ForEach(store.sortedByUpcoming) { item in
                     Button {
@@ -100,19 +70,6 @@ struct LegacyContentView: View {
                     .font(.caption)
                     .foregroundStyle(Color.subText)
             }
-            // Siri와 단축어 — 설정 화면이 없어 목록 맨 아래에 둔다
-            Section {
-                DDaySiri.phraseList
-                ShortcutsLink()
-                    .frame(maxWidth: .infinity)
-                    .listRowBackground(Color.clear)
-            } header: {
-                Text("Siri & Shortcuts")
-                    .foregroundStyle(Color.subText)
-            } footer: {
-                Text("Say these to Siri without opening the app, or use them in the Shortcuts app.")
-                    .foregroundStyle(Color.subText)
-            }
         }
         .listStyle(.insetGrouped)
         .sensoryFeedback(.selection, trigger: store.pinnedID)
@@ -142,6 +99,7 @@ struct LegacyDDayRow: View {
                         .frame(width: 52, height: 52)
                     Text(item.symbol)
                         .font(.system(size: 26))
+                        .accessibilityHidden(true)
                 }
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -262,5 +220,5 @@ extension Color {
     DDayItem.samples.forEach { item in
         if !store.items.contains(where: { $0.id == item.id }) { store.items.append(item) }
     }
-    return LegacyContentView().environmentObject(store)
+    return NavigationStack { LegacyContentView() }.environmentObject(store)
 }
