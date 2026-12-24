@@ -209,6 +209,11 @@ extension DDayItem {
         return solar
     }
 
+    /// 좁은 자리에서 잘리지 않게 두 줄로 (예: "음력 8월 15일" / "2026년 9월 25일 (금)")
+    func dateLines(reference: Date = Date()) -> String {
+        [lunarText(reference: reference), solarDateText(reference: reference)].compactMap { $0 }.joined(separator: "\n")
+    }
+
     var color: Color {
         Color(hex: colorHex) ?? Color(hex: "#4C6EF5")!
     }

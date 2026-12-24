@@ -136,4 +136,26 @@ final class DayReminderTests: XCTestCase {
         let read = try JSONDecoder().decode(DDayItem.self, from: JSONEncoder().encode(item))
         XCTAssertEqual(read.countText(reference: today), "D+4")
     }
+
+    // MARK: 카드 뒷면
+
+    func testCardBackListsWhatComesNext() throws {
+        let today = day(2026, 12, 24)
+        // 매년 음력: 해마다 다른 양력 날짜, 첫해부터 몇 번째인지
+        let dad = DDayItem(title: "아빠 생신", date: try XCTUnwrap(KoreanLunar.anchor(month: 2, day: 14, isLeap: false, from: 1959)),
+                           repeatsYearly: true, isLunar: true)
+        let yearly = DayCard(item: dad, today: today)
+        XCTAssertEqual(yearly.coming.count, 5)
+        XCTAssertEqual(Set(yearly.coming.map(\.day)).count, 5)
+        XCTAssertTrue(yearly.coming[0].name.contains("2027") && yearly.coming[0].name.contains("68"))
+        XCTAssertNotNil(yearly.since)
+        // 며칠째: 첫날이 1일째라 100일째는 99일 뒤
+        let met = DayCard(item: DDayItem(title: "만난 날", date: today, style: .cumulative), today: today)
+        XCTAssertTrue(met.coming[0].name.contains("100"))
+        XCTAssertTrue(met.coming[0].day.contains("2027") && met.coming[0].day.contains("2"))
+        XCTAssertEqual(met.coming[0].day, DayCard(item: DDayItem(title: "a", date: day(2026, 12, 23)), today: today).coming[0].day)
+        // 한 번뿐인 날: 남은 고비만, 당일이 내일이면 없다
+        XCTAssertEqual(DayCard(item: DDayItem(title: "수능", date: day(2027, 1, 3)), today: today).coming.map(\.name), ["D-7", "D-3", "D-1"])
+        XCTAssertTrue(DayCard(item: DDayItem(title: "수능", date: day(2026, 12, 25)), today: today).coming.isEmpty)
+    }
 }

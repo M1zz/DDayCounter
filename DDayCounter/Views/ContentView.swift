@@ -70,8 +70,6 @@ struct DDayRow: View {
                     Text(item.shortDateLine())
                         .font(.subheadline)
                         .foregroundStyle(Night.starlight)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                        .minimumScaleFactor(0.8)
                 }
             }
             if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
@@ -116,8 +114,6 @@ struct TitleLine: View {
                     .foregroundStyle(Night.starlight)
             }
         }
-        .lineLimit(1)
-        .allowsTightening(true)
     }
 }
 

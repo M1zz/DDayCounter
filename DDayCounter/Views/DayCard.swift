@@ -13,6 +13,48 @@ import UniformTypeIdentifiers
 struct DayCard: Transferable {
     let item: DDayItem
     var today = Date()
+    /// 뒷면(앞으로의 날)을 보고 있으면 그 면을 보낸다
+    var showsBack = false
+
+    /// 뒷면의 한 줄 (예: "2027년 · 68번째" / "3월 21일 (일)")
+    struct Coming: Hashable {
+        let name: String
+        let day: String
+    }
+
+    /// 뒷면에 적는 앞으로의 날 다섯. 매년 오는 날은 해마다, 며칠째 세는 날은 다가오는 100일 · 1000일, 한 번뿐인 날은 남은 고비.
+    var coming: [Coming] {
+        let cal = Calendar.current
+        func after(_ days: Int, _ from: Date) -> Date { cal.date(byAdding: .day, value: days, to: from) ?? from }
+        func full(_ d: Date) -> String { AppLocale.string(d, ko: "yyyy년 M월 d일 (E)", en: "yMMMdEEE") }
+        if item.style == .dday, item.repeatsYearly {
+            return CalendarExport.days(item, from: today, count: 5).map { d in
+                let nth = item.nextAnniversaryCount(reference: d).map { " · " + AppLocale.ordinal($0) } ?? ""
+                return Coming(name: AppLocale.string(d, ko: "yyyy년", en: "yyyy") + nth, day: AppLocale.string(d, ko: "M월 d일 (E)", en: "MMMdEEE"))
+            }
+        }
+        let start = cal.startOfDay(for: item.date)
+        let passed = cal.dateComponents([.day], from: start, to: cal.startOfDay(for: today)).day ?? 0
+        guard passed >= 0 else {
+            return [100, 50, 30, 14, 7, 3, 1].filter { $0 < -passed }.prefix(5).map {
+                Coming(name: "D-\($0)", day: full(after(-$0, start)))
+            }
+        }
+        // 며칠째로 세면 첫날이 1일째다
+        let counted = item.style == .cumulative
+        let now = passed + (counted ? 1 : 0)
+        let step = now < 1000 ? 100 : 1000
+        return (1...5).map { (now / step + $0) * step }.map { n in
+            Coming(name: counted ? String(localized: "Day \(n)") : "D+\(n)", day: full(after(counted ? n - 1 : n, start)))
+        }
+    }
+
+    /// 뒷면 아래의 첫날 (예: "1959년 3월 22일부터"). 해를 모르고 넣은 매년 오는 날에는 없다
+    var since: String? {
+        let passed = Calendar.current.dateComponents([.day], from: item.date, to: today).day ?? 0
+        guard passed > (item.style == .dday && item.repeatsYearly ? 366 : 0) else { return nil }
+        return String(localized: "Since \(AppLocale.string(item.date, ko: "yyyy년 M월 d일", en: "yMMMMd"))")
+    }
 
     /// 함께 보내는 한 줄 (예: "할아버지 제사까지 35일 남았어요")
     var line: String {
@@ -99,9 +141,59 @@ struct DayCardView: View {
                 .foregroundStyle(Night.starlight)
                 .padding(.top, 4)
         }
-        .foregroundStyle(.white)
+        .cardPaper()
+    }
+}
+
+/// 카드 뒷면: 앞으로의 날
+private struct DayCardBack: View {
+    let card: DayCard
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text(card.item.title)
+                .font(.system(size: 26, weight: .bold))
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+                .multilineTextAlignment(.center)
+            Text(card.item.lunarText(reference: card.today) ?? String(localized: "Coming Up"))
+                .font(.system(size: 18, weight: .semibold))
+                .foregroundStyle(Night.moon)
+                .padding(.top, 4)
+            Spacer(minLength: 8)
+            ForEach(card.coming, id: \.self) { row in
+                HStack {
+                    Text(row.name)
+                        .foregroundStyle(Night.starlight)
+                    Spacer(minLength: 8)
+                    Text(row.day)
+                        .fontWeight(.bold)
+                }
+                .font(.system(size: 19, weight: .medium))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .frame(height: 48)
+                .overlay(alignment: .bottom) {
+                    if row != card.coming.last { Night.hairline.frame(height: 1) }
+                }
+            }
+            Spacer(minLength: 8)
+            if let since = card.since {
+                Text(since)
+                    .font(.system(size: 17))
+                    .foregroundStyle(Night.starlight)
+            }
+        }
+        .cardPaper()
+    }
+}
+
+private extension View {
+    /// 앞뒷면이 같이 쓰는 종이: 밤하늘 바탕과 금빛 테
+    func cardPaper() -> some View {
+        foregroundStyle(.white)
         .padding(30)
-        .frame(width: Self.size.width, height: Self.size.height)
+        .frame(width: DayCardView.size.width, height: DayCardView.size.height)
         .background {
             // 왼쪽 위가 밝고 오른쪽 아래가 어둡다
             NightSkyBackground().overlay(LinearGradient(colors: [.white.opacity(0.17), .white.opacity(0.02), .black.opacity(0.4)],
@@ -314,7 +406,9 @@ struct DayCardFace: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 28, style: .continuous)
-        DayCardView(card: card)
+        Group {
+            if card.showsBack { DayCardBack(card: card) } else { DayCardView(card: card) }
+        }
             .clipShape(shape)
             // 빛을 받는 위쪽 모서리와 그늘진 아래쪽 모서리
             .overlay {
@@ -352,10 +446,9 @@ private struct DayCardPicture: View {
 
 /// 보고 있는 카드를 그대로 보낸다
 struct SendCardButton: View {
-    let item: DDayItem
+    let card: DayCard
 
     var body: some View {
-        let card = DayCard(item: item)
         ShareLink(item: card, message: Text(verbatim: card.message),
                   preview: SharePreview(card.line, image: card)) {
             Label("Send This Card", systemImage: "square.and.arrow.up")
@@ -375,22 +468,33 @@ struct SendCardButton: View {
 private struct DayCardPage: View {
     @EnvironmentObject private var store: DDayStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var editing: DDayItem?
+    /// 카드를 반 바퀴씩 돌린 횟수. 홀수면 뒷면
+    @State private var turns = 0
     let id: UUID
 
     var body: some View {
         VStack(spacing: 0) {
             if let item = store.item(with: id) {
+                let card = DayCard(item: item, showsBack: !turns.isMultiple(of: 2))
                 GeometryReader { geo in
-                    TiltingCard(card: DayCard(item: item), scale: DayCardFace.scale(in: geo.size))
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(item.spokenSummary())
+                    TurningCard(item: item, scale: DayCardFace.scale(in: geo.size), turns: $turns)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                SendCardButton(item: item)
+                Button {
+                    withAnimation(reduceMotion ? nil : TurningCard.spring) { turns += 1 }
+                } label: {
+                    Label("Flip Card", systemImage: "arrow.left.arrow.right")
+                        .font(.body.weight(.semibold))
+                        .frame(minHeight: 44)
+                }
+                .padding(.bottom, 8)
+                SendCardButton(card: card)
             }
         }
         .background(Color(.systemGroupedBackground))
+        .sensoryFeedback(.selection, trigger: turns)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
@@ -410,33 +514,76 @@ private struct DayCardPage: View {
     }
 }
 
-/// 손가락으로 끌면 기울고 빛이 따라 움직이는 카드. 놓으면 제자리로 돌아온다.
-private struct TiltingCard: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @GestureState(resetTransaction: Transaction(animation: .spring(duration: 0.6, bounce: 0.35))) private var drag = CGSize.zero
-    let card: DayCard
-    let scale: CGFloat
+/// 뒤집는 카드. 누르거나 옆으로 끌면 돌아가고, 놓으면 가까운 면으로 선다.
+private struct TurningCard: View {
+    static let spring = Animation.spring(duration: 0.7, bounce: 0.25)
 
-    /// -1...1
-    private var tilt: CGSize {
-        CGSize(width: max(-1, min(1, drag.width / 160)), height: max(-1, min(1, drag.height / 160)))
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @GestureState(resetTransaction: Transaction(animation: TurningCard.spring)) private var drag = CGSize.zero
+    let item: DDayItem
+    let scale: CGFloat
+    @Binding var turns: Int
+
+    var body: some View {
+        let width = DayCardView.size.width * scale
+        let back = DayCard(item: item, showsBack: true)
+        CardSides(front: DayCard(item: item), back: back, scale: scale,
+                  angle: Double(turns) * 180 + degrees(drag.width, width),
+                  lean: max(-1, min(1, drag.height / 160)) * -14)
+            // 조금 끈 것이 누르기로도 읽혀 두 번 뒤집히지 않게 둘 중 하나만 받는다
+            .gesture(DragGesture(minimumDistance: reduceMotion ? .infinity : 8)
+                .updating($drag) { value, state, _ in state = value.translation }
+                .onEnded { value in
+                    // 반의반 바퀴를 넘겼거나 세게 튕겼으면 그쪽으로 넘어간다
+                    let end = degrees(value.predictedEndTranslation.width, width)
+                    guard abs(end) > 90 else { return }
+                    withAnimation(Self.spring) { turns += end > 0 ? 1 : -1 }
+                }
+                .exclusively(before: TapGesture().onEnded {
+                    withAnimation(reduceMotion ? nil : Self.spring) { turns += 1 }
+                }))
+            .accessibilityElement(children: .ignore)
+            .accessibilityIdentifier("DayCard")
+            .accessibilityLabel(turns.isMultiple(of: 2)
+                                ? item.spokenSummary()
+                                : ([item.title] + back.coming.map { "\($0.name), \($0.day)" }).joined(separator: ". "))
+    }
+
+    private func degrees(_ x: CGFloat, _ width: CGFloat) -> Double { max(-180, min(180, x / width * 180)) }
+}
+
+/// 돌아간 각도에 맞는 면을 보인다. 도는 동안에도 매 순간 다시 고르도록 각도를 움직이는 값으로 둔다.
+private struct CardSides: View, Animatable {
+    let front: DayCard
+    let back: DayCard
+    let scale: CGFloat
+    var angle: Double
+    var lean: Double
+
+    var animatableData: AnimatablePair<Double, Double> {
+        get { AnimatablePair(angle, lean) }
+        set { (angle, lean) = (newValue.first, newValue.second) }
     }
 
     var body: some View {
-        let size = CGSize(width: DayCardView.size.width * scale, height: DayCardView.size.height * scale)
-        DayCardFace(card: card, scale: scale)
-            .overlay {
-                // 기울인 쪽으로 미끄러지는 빛
-                RadialGradient(colors: [.white.opacity(0.28), .white.opacity(0)],
-                               center: UnitPoint(x: 0.5 + tilt.width * 0.6, y: 0.5 + tilt.height * 0.6),
-                               startRadius: 0, endRadius: size.width * 0.7)
-                    .clipShape(RoundedRectangle(cornerRadius: 28 * scale, style: .continuous))
-                    .opacity(min(1, abs(tilt.width) + abs(tilt.height)))
-                    .allowsHitTesting(false)
-            }
-            .rotation3DEffect(.degrees(tilt.width * 18), axis: (0, 1, 0), perspective: 0.6)
-            .rotation3DEffect(.degrees(-tilt.height * 18), axis: (1, 0, 0), perspective: 0.6)
-            .gesture(DragGesture(minimumDistance: 4).updating($drag) { value, state, _ in state = value.translation },
-                     including: reduceMotion ? .none : .all)
+        let turned = angle * .pi / 180
+        let showsBack = cos(turned) < 0
+        ZStack {
+            DayCardFace(card: front, scale: scale).opacity(showsBack ? 0 : 1)
+            DayCardFace(card: back, scale: scale).opacity(showsBack ? 1 : 0)
+        }
+        .overlay {
+            // 돌리는 쪽으로 미끄러지는 빛
+            RadialGradient(colors: [.white.opacity(0.3), .white.opacity(0)],
+                           center: UnitPoint(x: 0.5 + sin(turned) * (showsBack ? -0.6 : 0.6), y: 0.35),
+                           startRadius: 0, endRadius: DayCardView.size.width * scale * 0.7)
+                .clipShape(RoundedRectangle(cornerRadius: 28 * scale, style: .continuous))
+                .opacity(min(1, abs(sin(turned)) * 2))
+                .allowsHitTesting(false)
+        }
+        // 뒷면의 글자가 거울처럼 뒤집히지 않게 반 바퀴를 뺀다
+        .rotation3DEffect(.degrees(showsBack ? angle - 180 : angle), axis: (0, 1, 0), perspective: 0.5)
+        .rotation3DEffect(.degrees(lean), axis: (1, 0, 0), perspective: 0.5)
+        .contentShape(Rectangle())
     }
 }

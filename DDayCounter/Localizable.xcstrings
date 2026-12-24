@@ -2071,6 +2071,36 @@
           }
         }
       }
+    },
+    "Coming Up" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞으로의 날"
+          }
+        }
+      }
+    },
+    "Flip Card" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "카드 뒤집기"
+          }
+        }
+      }
+    },
+    "Since %@" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@부터"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
