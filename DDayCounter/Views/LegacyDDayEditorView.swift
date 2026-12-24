@@ -84,7 +84,8 @@ struct LegacyDDayEditorView: View {
                             .environment(\.locale, AppLocale.locale)
                     }
 
-                    Toggle("Repeat Yearly (birthdays, anniversaries)", isOn: $repeatsYearly)
+                    Toggle("Repeat Yearly (birthdays, anniversaries)", isOn: alwaysYearly ? .constant(true) : $repeatsYearly)
+                        .disabled(alwaysYearly)
 
                     nextOccurrenceRow
                 } header: {
@@ -226,7 +227,7 @@ struct LegacyDDayEditorView: View {
     @ViewBuilder
     private var nextOccurrenceRow: some View {
         let preview = previewItem
-        if repeatsYearly {
+        if preview.repeatsYearly {
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text(nextOccurrenceLabel)
@@ -378,8 +379,11 @@ struct LegacyDDayEditorView: View {
         guard lunar == lunar.settled else { return lunar = lunar.settled }
         guard let d = lunar.date, !Calendar.current.isDate(d, inSameDayAs: date) else { return }
         date = d
-        DDayItem.announceConverted(date: d, repeatsYearly: repeatsYearly)
+        DDayItem.announceConverted(date: d, repeatsYearly: previewItem.repeatsYearly)
     }
+
+    /// 이름이 생일 · 기념일이면 매년 반복은 늘 켜져 있다
+    private var alwaysYearly: Bool { DDayItem.alwaysYearly(title: title, symbol: symbol, style: style) }
 
     private var previewItem: DDayItem {
         DDayItem(title: title, date: date, style: style,
@@ -401,7 +405,7 @@ struct LegacyDDayEditorView: View {
             updated.style = style
             updated.colorHex = colorHex
             updated.symbol = symbol
-            updated.repeatsYearly = repeatsYearly
+            updated.repeatsYearly = previewItem.repeatsYearly
             updated.isLunar = isLunar
             updated.relation = trimmedRelation
             updated.reminderDays = reminder.daysToSave

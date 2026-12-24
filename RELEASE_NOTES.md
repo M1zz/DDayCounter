@@ -4,16 +4,16 @@
 
 ### 앱스토어 (한국어)
 
-기념일마다 알림을 켜고 끌 수 있어요
-한 달 전부터 당일까지 받을 날을 골라요
+지난 생일이 다음 생일까지 남은 날로 바뀌어요
+기념일마다 알림을 켜고 받을 날을 골라요
 앞으로 10년 치 날짜를 캘린더에 넣어요
 기념일을 카드 한 장으로 간직하고 보내요
 음력 날짜를 고칠 때 다른 날로 바뀌지 않아요
 
 ### App Store (en-US)
 
-Turn reminders on or off for each date
-Pick when to be reminded, up to 30 days ahead
+Past birthdays now count to the next one
+Set reminders for each date, your way
 Add the next 10 years to your calendar
 Keep each date as a card to send family
 Lunar dates no longer shift when you edit them

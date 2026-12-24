@@ -26,7 +26,7 @@ final class ClipDayTests: XCTestCase {
                        Calendar.current.startOfDay(for: mom.effectiveDate()))
         // 양력 날 · 한 번뿐인 날은 보내지 않는다.
         XCTAssertNil(ClipDay(item: DDayItem(title: "수능", date: Date(), repeatsYearly: true)))
-        XCTAssertNil(ClipDay(item: DDayItem(title: "제사", date: date, isLunar: true)))
+        XCTAssertNil(ClipDay(item: DDayItem(title: "이사", date: date, isLunar: true)))
     }
 
     func testTurnsAwayOddLinks() {

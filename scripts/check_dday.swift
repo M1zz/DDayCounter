@@ -14,9 +14,10 @@ for y in stride(from: 1950, through: 2030, by: 7) {
 }
 
 var failures = 0
-for isLunar in [false, true] {
+// 매년 반복을 켠 날과, 반복이 꺼진 채 저장된 생일
+for (title, repeats, isLunar) in [("검사", true, false), ("검사", true, true), ("생일", false, false), ("생일", false, true)] {
     for original in originals {
-        let item = DDayItem(title: "검사", date: original, repeatsYearly: true, isLunar: isLunar)
+        let item = DDayItem(title: title, date: original, repeatsYearly: repeats, isLunar: isLunar)
         for offset in stride(from: 0, to: 365 * 3, by: 3) {
             let ref = cal.date(byAdding: .day, value: offset, to: start)!.addingTimeInterval(13 * 3600)
             let diff = item.dayDifference(reference: ref)

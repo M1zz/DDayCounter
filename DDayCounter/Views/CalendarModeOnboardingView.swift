@@ -146,12 +146,15 @@ struct CalendarModeOnboardingView: View {
                (String(localized: "Exam Day"), "📚")]
     }
 
+    /// 이름이 생일 · 기념일이면 매년 반복은 늘 켜져 있다
+    private var alwaysYearly: Bool { DDayItem.alwaysYearly(title: title, symbol: symbol, style: .dday) }
+
     /// 입력값으로 만든 디데이 — 앱의 실제 계산 코드로 D-day 와 양력 날짜를 낸다
     private var draft: DDayItem {
         let date: Date
         if isLunar {
             let year = Calendar.current.component(.year, from: Date())
-            date = (repeatsYearly
+            date = (repeatsYearly || alwaysYearly
                     ? KoreanLunar.anchor(month: lunarMonth, day: lunarDay, isLeap: false, from: year)
                     : KoreanLunar.occurrence(month: lunarMonth, day: lunarDay, isLeap: false, inGregorianYear: year)) ?? Date()
         } else {
@@ -202,7 +205,8 @@ struct CalendarModeOnboardingView: View {
                     .environment(\.locale, AppLocale.locale)
             }
 
-            Toggle("Repeat Yearly (birthdays, anniversaries)", isOn: $repeatsYearly)
+            Toggle("Repeat Yearly (birthdays, anniversaries)", isOn: alwaysYearly ? .constant(true) : $repeatsYearly)
+                .disabled(alwaysYearly)
 
             resultCard(draft)
 

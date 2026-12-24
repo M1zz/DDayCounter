@@ -11,8 +11,8 @@ final class DayReminderTests: XCTestCase {
     // MARK: 알림
 
     func testEachDateRemindsOnItsOwnDays() {
-        let memorial = DDayItem(title: "제사", date: day(2027, 3, 20), reminderDays: [14, 3])
-        let birthday = DDayItem(title: "생일", date: day(2027, 3, 20))
+        let memorial = DDayItem(title: "시험", date: day(2027, 3, 20), reminderDays: [14, 3])
+        let birthday = DDayItem(title: "여행", date: day(2027, 3, 20))
         let silent = DDayItem(title: "조용히", date: day(2027, 3, 20), reminderDays: [])
         let plan = DayReminder.plan([memorial, birthday, silent], after: day(2027, 3, 1), minutes: 9 * 60)
         XCTAssertEqual(plan.filter { $0.item.id == memorial.id }.map(\.fire), [day(2027, 3, 6, hour: 9), day(2027, 3, 17, hour: 9)])
@@ -34,7 +34,7 @@ final class DayReminderTests: XCTestCase {
     }
 
     func testChoice() {
-        let item = DDayItem(title: "제사", date: day(2027, 3, 20), reminderDays: [3])
+        let item = DDayItem(title: "시험", date: day(2027, 3, 20), reminderDays: [3])
         var choice = ReminderChoice(item: item, appOn: true)
         choice.toggle(14)
         XCTAssertEqual(choice.daysToSave, [14, 3])
@@ -103,5 +103,27 @@ final class DayReminderTests: XCTestCase {
             let c = KoreanLunar.components(from: d)
             XCTAssertEqual([c.month, c.day], [11, 3])
         }
+    }
+
+    // MARK: 생일은 언제나 D-
+
+    /// 반복을 끈 채 저장된 생일 · 기념일(첫 버전의 기본값)도 읽으면 다음 해로 넘어간다.
+    func testPastBirthdaysCountToTheNextOne() throws {
+        let past = day(2026, 12, 20), today = day(2026, 12, 24)
+        for isLunar in [false, true] {
+            for title in ["엄마 생일", "아빠 생신", "결혼기념일", "할아버지 제사", "할머니 기일", "Mom's Birthday"] {
+                var old = DDayItem(title: title, date: past, isLunar: isLunar)
+                old.repeatsYearly = false
+                XCTAssertEqual(old.countText(reference: today), "D+4")
+                let read = try JSONDecoder().decode(DDayItem.self, from: JSONEncoder().encode(old))
+                XCTAssertGreaterThan(read.dayDifference(reference: today), 300, title)
+                XCTAssertTrue(read.countText(reference: today).hasPrefix("D-"), title)
+            }
+        }
+        // 한 번뿐인 날과 며칠째 세는 날은 그대로
+        for title in ["수능", "적금 만기일", "아기 100일 기념일", "100-Day Anniversary"] {
+            XCTAssertEqual(DDayItem(title: title, date: past).countText(reference: today), "D+4", title)
+        }
+        XCTAssertFalse(DDayItem(title: "우리 기념일", date: past, style: .cumulative).repeatsYearly)
     }
 }
