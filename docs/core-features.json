@@ -1,0 +1,58 @@
+{
+  "features": [
+    {
+      "id": "lunar-yearly",
+      "title": "음력 생일이 해마다 다음 날짜로 넘어감",
+      "test": "DDayCounterTests/DayReminderTests/testOldDatesMoveToTheNextYear",
+      "steps": [
+        "지난 생일이나 제사를 목록에서 본다"
+      ],
+      "expect": "D+ 로 쌓이지 않고 다음 해 그날까지 남은 날이 보인다"
+    },
+    {
+      "id": "lunar-saved",
+      "title": "음력 날짜를 고쳐도 그 날 그대로",
+      "test": "DDayCounterTests/DayReminderTests/testAnchorKeepsTheLunarDay",
+      "steps": [
+        "음력 생일을 열어 이름만 고치고 저장한다"
+      ],
+      "expect": "음력 월 · 일과 태어난 해가 바뀌지 않는다"
+    },
+    {
+      "id": "reminders",
+      "title": "기념일마다 고른 날에 알림",
+      "test": "DDayCounterTests/DayReminderTests/testEachDateRemindsOnItsOwnDays",
+      "steps": [
+        "기념일의 알림을 켜고 며칠 전을 고른다"
+      ],
+      "expect": "고른 날에만 그 기념일의 알림이 잡힌다"
+    },
+    {
+      "id": "calendar",
+      "title": "10년 치 날짜를 캘린더에",
+      "test": "DDayCounterTests/DayReminderTests/testCalendarGetsTheLunarDayEveryYear",
+      "steps": [
+        "음력 생일에서 캘린더에 넣기를 누른다"
+      ],
+      "expect": "해마다 다른 양력 날짜 열 개가 들어간다"
+    },
+    {
+      "id": "card",
+      "title": "카드 뒷면에 앞으로의 날",
+      "test": "DDayCounterTests/DayReminderTests/testCardBackListsWhatComesNext",
+      "steps": [
+        "날을 눌러 카드를 열고 뒤집는다"
+      ],
+      "expect": "앞으로 다섯 번의 날짜와 몇 번째인지가 보인다"
+    },
+    {
+      "id": "family-link",
+      "title": "링크로 음력 생일 보내기",
+      "test": "DDayCounterTests/ClipDayTests",
+      "steps": [
+        "음력 생일을 링크로 보내고 다른 기기에서 연다"
+      ],
+      "expect": "이름과 음력 날이 그대로 열리고 앱을 받으면 목록에 한 번만 들어간다"
+    }
+  ]
+}

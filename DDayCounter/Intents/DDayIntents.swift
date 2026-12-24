@@ -47,7 +47,11 @@ struct DaysUntilIntent: AppIntent {
         guard let item = DDayStore.loadItemsForWidget().first(where: { $0.id == dday.id }) else {
             throw DDayIntentError.notFound
         }
-        let days = item.dayDifference()
+        // 며칠째는 해마다 넘어가지 않고 첫날부터 센다
+        let cal = Calendar.current
+        let days = item.style == .cumulative
+            ? cal.dateComponents([.day], from: cal.startOfDay(for: Date()), to: cal.startOfDay(for: item.date)).day ?? 0
+            : item.dayDifference()
         let when = item.effectiveDate().formatted(.dateTime.month().day().weekday(.wide))
         let fullWhen = item.isLunar ? "\(when), \(LunarText.of(item.effectiveDate()))" : when
         let title = item.title

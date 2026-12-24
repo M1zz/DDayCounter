@@ -262,6 +262,10 @@ struct CardHome: View {
             if ProcessInfo.processInfo.arguments.contains("-ScreenshotEditor") {
                 editor = store.sortedByUpcoming.first { $0.isLunar }.map { .edit($0) }
             }
+            // 가장 가까운 날의 카드를 바로 연다
+            if ProcessInfo.processInfo.arguments.contains("-ScreenshotCard") {
+                path = store.sortedByUpcoming.prefix(1).map(\.id)
+            }
         }
         #endif
     }

@@ -68,16 +68,16 @@ enum DDayCounterSpec: LeeoAppSpec {
 // 내보내면 `.shipped("버전")`. id 는 한 번 정하면 바꾸지 않는다. 문구는 사용자 말로, 앱의 모든 언어로 채운다.
 extension DDayCounterSpec {
     static var roadmap: [LeeoRoadmapItem] {[
-        .init(id: "notify.before", status: .building,
+        .init(id: "notify.before", status: .shipped("2026.52.1"),
               title: String(localized: "Reminders before the day", comment: "Roadmap item: notify.before"),
               detail: String(localized: "Get a notification a week ahead and on the day, so nothing sneaks up on you.", comment: "Roadmap item detail: notify.before")),
-        .init(id: "notify.each", status: .building,
+        .init(id: "notify.each", status: .shipped("2026.52.1"),
               title: String(localized: "Reminders for each date", comment: "Roadmap item: notify.each"),
               detail: String(localized: "Turn reminders on or off for each date and choose how many days ahead.", comment: "Roadmap item detail: notify.each")),
-        .init(id: "calendar.export", status: .building,
+        .init(id: "calendar.export", status: .shipped("2026.52.1"),
               title: String(localized: "Add to Calendar", comment: "Roadmap item: calendar.export"),
               detail: String(localized: "Put the next 10 years of dates straight into your calendar.", comment: "Roadmap item detail: calendar.export")),
-        .init(id: "share.family", status: .building,
+        .init(id: "share.family", status: .shipped("2026.52.1"),
               title: String(localized: "Send a lunar birthday to family by link", comment: "Roadmap item: share.family"),
               detail: String(localized: "Family can open the link and see the days left, even without the app.", comment: "Roadmap item detail: share.family")),
     ]}

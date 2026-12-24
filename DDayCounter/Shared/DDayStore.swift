@@ -88,7 +88,7 @@ final class DDayStore: ObservableObject {
             mom,
             DDayItem(title: t("할아버지 제사", "Grandpa's Memorial"), date: lunar(2015, 12, 20), colorHex: "#7950F2", symbol: "🕯️",
                      repeatsYearly: true, isLunar: true, relation: t("할아버지", "Grandpa")),
-            DDayItem(title: t("아빠 생신", "Dad's Birthday"), date: lunar(1959, 2, 14), colorHex: "#4C6EF5", symbol: "🎁",
+            DDayItem(title: t("아빠 생신", "Dad's Birthday"), date: lunar(1959, 12, 8), colorHex: "#4C6EF5", symbol: "🎁",
                      repeatsYearly: true, isLunar: true, relation: t("아빠", "Dad")),
             DDayItem(title: t("결혼기념일", "Wedding Anniversary"), date: solar(2019, 4, 27), colorHex: "#F59F00", symbol: "💍",
                      repeatsYearly: true, relation: t("아내", "Wife")),
