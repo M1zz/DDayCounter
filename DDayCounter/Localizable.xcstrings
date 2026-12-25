@@ -508,7 +508,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "디데이 (잠금화면)"
+            "value" : "디데이 (잠금 화면)"
           }
         }
       }
@@ -1128,7 +1128,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "디데이를 추가할 때 기본으로 적용됩니다.\n각 디데이마다 나중에 바꿀 수 있어요."
+            "value" : "디데이를 추가할 때 기본으로 적용됩니다.\n디데이마다 나중에 바꿀 수 있어요."
           }
         }
       }
@@ -1817,7 +1817,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "켜면 홈·잠금 화면 위젯의 기본 표시가 이 디데이로 설정됩니다."
+            "value" : "켜면 홈 화면과 잠금 화면 위젯에 이 디데이가 기본으로 보여요."
           }
         }
       }
@@ -1967,7 +1967,13 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@에 셌어요"
+            "value" : "%@ 기준이에요"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As of %@"
           }
         }
       }
