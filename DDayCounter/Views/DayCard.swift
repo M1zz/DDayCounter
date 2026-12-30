@@ -7,6 +7,7 @@
 //  받은 사람이 나중에 봐도 헷갈리지 않게 센 날을 아래에 작게 적는다.
 //
 
+import LeeoKit
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -119,7 +120,7 @@ struct DayCardView: View {
                 .padding(.top, 18)
             Text(card.count.big)
                 .font(.system(size: 128, weight: .black))
-                .monospacedDigit()
+                .leeoRolling(card.count.big)
                 .foregroundStyle(Night.coral)
                 // 카드에서 도드라진 숫자
                 .shadow(color: .black.opacity(0.7), radius: 0, y: 3)
@@ -343,7 +344,7 @@ private struct NearestDay: View {
                 .multilineTextAlignment(.center)
             Text(card.count.big)
                 .font(.system(size: numberSize, weight: .black))
-                .monospacedDigit()
+                .leeoRolling(card.count.big)
                 .foregroundStyle(store.newDesign ? Night.coral : Self.lightCoral)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)

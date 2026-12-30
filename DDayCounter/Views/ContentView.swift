@@ -5,6 +5,7 @@
 //  첫 화면의 새 부품 — 밤하늘 · 행 · 빈 화면
 //
 
+import LeeoKit
 import SwiftUI
 
 /// 바탕: 아이콘과 같은 밤하늘과 별 몇 개
@@ -76,7 +77,7 @@ struct DDayRow: View {
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text(count.number)
                     .font(.title2.weight(.bold))
-                    .monospacedDigit()
+                    .leeoRolling(count.number)
                     .foregroundStyle(.white)
                 if item.style != .dday || item.dayDifference() < 0 {
                     Text(count.unit)

@@ -7,6 +7,7 @@
 //
 
 import EventKit
+import LeeoKit
 import SwiftUI
 
 enum CalendarExport {
@@ -68,6 +69,8 @@ struct AddToCalendarButton: View {
     let item: DDayItem
 
     @State private var added = false
+    /// 캘린더에 넣는 동안 — 단추 그림이 기다림을 보여 준다
+    @State private var adding = false
     @State private var asksAgain = false
     @State private var problem: CalendarExport.Outcome?
 
@@ -75,8 +78,11 @@ struct AddToCalendarButton: View {
         Button {
             if added { asksAgain = true } else { add() }
         } label: {
-            Label(added ? LocalizedStringKey("Added to Calendar") : "Add to iPhone Calendar",
-                  systemImage: added ? "checkmark" : "calendar.badge.plus")
+            Label {
+                Text(added ? LocalizedStringKey("Added to Calendar") : "Add to iPhone Calendar")
+            } icon: {
+                LeeoPhaseIcon(adding ? .loading : added ? .done : .idle, idle: "calendar.badge.plus")
+            }
         }
         .onAppear { added = CalendarExport.hasAdded(item) }
         .sensoryFeedback(.success, trigger: added) { old, new in !old && new && problem == nil }
@@ -97,7 +103,9 @@ struct AddToCalendarButton: View {
 
     private func add() {
         Task {
+            adding = true
             let outcome = await CalendarExport.add(item)
+            adding = false
             if outcome == .added { added = true } else { problem = outcome }
         }
     }

@@ -8,6 +8,7 @@
 //  ⚠️ 옛 화면 — 새 디자인(그날 뜨는 달)을 모두에게 내는 배포에서 이 파일을 지운다.
 //
 
+import LeeoKit
 import SwiftUI
 
 /// 목록의 한 행
@@ -70,6 +71,7 @@ struct LegacyDDayRow: View {
             Text(item.countText())
                 .font(.title3.weight(.bold))
                 .fontDesign(.rounded)
+                .leeoRolling(item.countText())
                 .foregroundStyle(item.color.readable)
         }
         .padding(.vertical, 4)
