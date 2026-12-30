@@ -236,6 +236,8 @@ struct CardHome: View {
             .background {
                 if store.newDesign { NightSkyBackground() } else { Color(.systemGroupedBackground).ignoresSafeArea() }
             }
+            // 조명 변화: 오늘이 그날이면 화면에 따뜻한 빛이 든다
+            .leeoWarmth(store.items.contains { $0.dayDifference() == 0 })
             .navigationDestination(for: UUID.self) { id in
                 DayCardPage(id: id).cardOpens(from: id, in: cards)
             }
