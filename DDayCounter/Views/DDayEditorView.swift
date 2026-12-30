@@ -69,6 +69,8 @@ struct DDayEditorView: View {
                     dateFace
                         .padding(.top, 18)
                     datePickers
+                        // 옆으로 돌리기: 음력 ↔ 양력 고르개가 옆자리에서 들어온다
+                        .leeoPan(isLunar ? 0 : 1)
                         .padding(.top, 12)
                         .padding(.bottom, 18)
 

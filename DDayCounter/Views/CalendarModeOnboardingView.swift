@@ -97,6 +97,8 @@ struct CalendarModeOnboardingView: View {
                     .multilineTextAlignment(.center)
             }
             .padding(.top, 24)
+            // 컷의 호흡: 앱 이름과 물음이 먼저, 고를 것이 그다음
+            .leeoStagger(0)
 
             VStack(spacing: 12) {
                 Button { choose(.solar) } label: {
@@ -109,6 +111,7 @@ struct CalendarModeOnboardingView: View {
                 }
                 .buttonStyle(.plain)
             }
+            .leeoStagger(1)
         }
     }
 
