@@ -46,6 +46,8 @@ struct DDayCounterApp: App {
             .sensoryFeedback(.success, trigger: store.items.count) { old, new in new > old }
             // 감사 · 축하 · 새 버전 안내 (LeeoKit)
             .leeoCelebrations(appName: DDayCounterSpec.displayName)
+            // 보낸 의견에 답장이 오면 앱을 열 때 알려 준다
+            .leeoFeedbackReplyNotice(DDayCounterSpec.self)
             // 디데이를 넣어 본 뒤 즐겁게 쓰는지 한 번 묻는다 (만족 → 리뷰, 아쉬움 → 의견, LeeoKit)
             .leeoSatisfactionCheck(DDayCounterSpec.self)
             // 팁 상품을 불러오고 끝나지 않은 팁을 마저 센다.
